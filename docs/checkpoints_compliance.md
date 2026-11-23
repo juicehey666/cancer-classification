@@ -1,0 +1,14 @@
+# 预训练权重合规审计登记表（ISICDM 2026 Challenge 2）
+
+> **官方合规红线**：除“比赛启动日（2026-10-10）前已开源、每个参赛队均可公开获取的非医学预训练模型权重”外，禁止使用任何外部数据参与训练；禁止用外部数据对权重做额外预训练或微调；仅可使用比赛官方数据集 A 微调或继续训练。
+
+本表按**具体 Checkpoint 文件**逐项登记，任何权重进入训练前必须完成以下字段核验：
+
+| 阶段 | 权重文件名 | 框架/来源 | 官方发布链接 | 公开发布日期 | 预训练数据集（非医学核验） | SHA256 校验值 | 合规状态 |
+| :--- | :--- | :--- | :--- | :---: | :--- | :--- | :---: |
+| Stage 1 基线检测器 | `yolo11m.pt` | Ultralytics YOLO11 (`v8.3.0`) | https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11m.pt | 2024-09-30 | MS COCO 2017（通用自然场景目标检测，无医学图像） | `d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95` | ✅ 合规已核验 |
+| Stage 2 候选分类器 | `convnext_small.fb_in22k_ft_in1k_384` | Meta AI / `timm` | https://huggingface.co/timm/convnext_small.fb_in22k_ft_in1k_384 | 2022-03-03 | ImageNet-22K → ImageNet-1K（通用自然图像分类，无医学图像） | `17e4aa3c6ba437a7ba160dc2792c86ec35a22d4a9d51443f0422e97e14f49097` | ✅ 合规已核验 |
+
+## 审计规范
+1. 每次实验运行日志（`outputs/<run_name>/run_meta.json`）必须自动记录实际加载的 checkpoint 路径及其 SHA256。
+2. 禁止加载任何医学预训练权重（如 MedSAM、SAMUS、BiomedCLIP、RadImageNet、BUSI/BUSBRA/TN3K 微调权重等）或来源不明的第三方混合训练权重。

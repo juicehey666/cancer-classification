@@ -1,0 +1,15 @@
+img1,img2,cls1,cls2,size1,size2,exact_rgb,inner_cos,inner_mad,box_iou
+benign (100).Jpg,benign (101).Jpg,0,0,768x576,768x576,1,1.0,0.0,0.8656
+benign (100).Jpg,benign (102).Jpg,0,0,768x576,768x576,1,1.0,0.0,0.8013
+benign (101).Jpg,benign (102).Jpg,0,0,768x576,768x576,1,1.0,0.0,0.9238
+malignant (111).Jpg,malignant (98).Jpg,1,1,1552x873,1552x873,1,1.0,0.0,0.9471
+malignant (53).Jpg,malignant (54).Jpg,1,1,1552x873,1552x873,1,1.0,0.0,0.9687
+malignant (71).Jpg,malignant (72).Jpg,1,1,1552x873,1552x873,1,1.0,0.0,0.9054
+benign (304).Jpg,benign (305).Jpg,0,0,768x576,768x576,0,1.0,0.0,0.8883
+benign (350).Jpg,benign (418).Jpg,0,0,1552x873,1552x873,0,1.0,0.0,0.972
+benign (351).Jpg,benign (417).Jpg,0,0,1552x873,1552x873,0,1.0,0.0,0.9452
+benign (352).Jpg,benign (423).Jpg,0,0,1260x910,1260x910,0,1.0,0.0,0.8595
+benign (222).Jpg,benign (563).Jpg,0,0,768x576,768x576,0,0.99958,0.195,0.8938
+malignant (128).Jpg,malignant (129).Jpg,1,1,768x576,768x576,0,0.93252,12.017,0.9172
+benign (91).Jpg,benign (92).Jpg,0,0,768x576,768x576,0,0.90437,10.568,0.449
+benign (228).Jpg,benign (318).Jpg,0,0,768x576,768x576,0,0.88809,7.887,0.06

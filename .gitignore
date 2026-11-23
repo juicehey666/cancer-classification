@@ -1,0 +1,24 @@
+# Competition datasets
+/datasetA_train/
+/datasetB_test/
+/data/
+/datasets/
+
+# Training outputs and model weights
+/runs/
+/outputs/
+/weights/
+/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/.venv/
+/venv/
+.env
+.env.*
