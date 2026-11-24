@@ -18,9 +18,10 @@
   - `checkpoints_compliance.md`：预训练权重逐文件合规审计登记表（SHA256、发布链接、日期与非医学数据集核验）
   - `round1_experiment_report.md`：首轮（Round 1）5-Fold 无泄露完整对照实验报告
 
-## 当前进展（Round 1 已完成）
+## 当前进展（Round 1 & Round 2 已完成）
 
-- 已完成 637 张训练图去重/疑似同源分组核查与固定 5-Fold 无泄露划分（各折恶性数 `28/27/27/28/28`）。
-- 已完成 Stage 1 双类别 `YOLO11m-640` 5-Fold 基线与恶性误差三分解（定位召回 `99.22%`、中位 IoU `0.9088`，分类混淆占绝对主导）。
-- 已完成 Stage 2 `ConvNeXt-Small` 三组等面积上下文消融（`Tight / Sym / Asym`）及原图像素宽高比单因素消融。
-- 零调参固定 50/50 全局+局部融合在严格单框单类口径下实现 **5/5 折全线一致提升**（`mAP@50: 0.8323 → 0.8693`，`MalAP@50: 0.7470 → 0.7984`，分类总错数 `52 → 37`）。详见 [`docs/round1_experiment_report.md`](docs/round1_experiment_report.md)。
+- **Round 1**：完成 637 张训练图去重/疑似同源分组核查与固定 5-Fold 分组划分（各折恶性数 `28/27/27/28/28`）、Stage 1 `YOLO11m-640` 基线与恶性误差三分解、Stage 2 `ConvNeXt-Small` 三组等面积上下文（`Tight / Sym / Asym`）与像素宽高比消融。详见 [`docs/round1_experiment_report.md`](docs/round1_experiment_report.md)。
+- **Round 2**：
+  - **Priority #1（保留 ✅）**：修正融合模块检测器输入为 **Cluster-Max Pre-NMS 两类连续分**（二值框 `848/913 → 0/913`），严格每框单类下全面反超原始双框 YOLO 并削减一半以上恶性误检；
+  - **Priority #2（否决 ❌）**：外层训练集 `pos_weight = sqrt(N_良/N_恶)` 重训在融合后 5/5 折回退，保留 `pw=1.0`；
+  - **Priority #3（否决 ❌）**：严格无选轮泄露 `last.pt`（80 轮末轮权重）的 `640` vs `1024` 完整 5 折与分尺度配对对照显示 `1024` 在 3/5 折及小病灶上高 IoU 退化，锁定 **`640 last.pt + Cluster-Max Pre-NMS + ConvNeXt-Small Tight (pw=1.0)`** 为当前最优零泄露基线（`mAP@50 = 0.8775`, `mAP@50:95 = 0.6820`, `MalAP@50 = 0.8078`, `Mal P/R = 0.8571/0.8696`, `FP@120 = 20`）。详见 [`docs/round2_experiment_report.md`](docs/round2_experiment_report.md)。

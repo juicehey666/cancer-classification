@@ -285,6 +285,8 @@ def main():
     parser.add_argument("--lr-head", type=float, default=5e-4)
     parser.add_argument("--weight-decay", type=float, default=1e-2)
     parser.add_argument("--label-smoothing", type=float, default=0.03)
+    parser.add_argument("--pos-weight-mode", choices=["none", "sqrt"], default="none",
+                        help="none: pos_weight=1.0; sqrt: pre-fixed sqrt(N_ben_tr / N_mal_tr) per outer train fold")
     parser.add_argument("--nms-iou", type=float, default=0.55)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--hflip-tta", action="store_true", default=True)
@@ -358,7 +360,11 @@ def main():
 
         scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
         scaler = torch.amp.GradScaler("cuda")
-        bce = nn.BCEWithLogitsLoss()
+        n_pos_tr = sum(1 for it in tr_items if it["label"] == 1)
+        n_neg_tr = len(tr_items) - n_pos_tr
+        pw_val = math.sqrt(n_neg_tr / max(n_pos_tr, 1)) if args.pos_weight_mode == "sqrt" else 1.0
+        print(f"  [Train fold {fold}] n_ben={n_neg_tr}, n_mal={n_pos_tr}, pos_weight={pw_val:.4f} (mode={args.pos_weight_mode})")
+        bce = nn.BCEWithLogitsLoss(pos_weight=torch.tensor([pw_val], dtype=torch.float32, device=device))
 
         if torch.cuda.is_available():
             torch.cuda.reset_peak_memory_stats()

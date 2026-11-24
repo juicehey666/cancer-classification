@@ -86,6 +86,10 @@ def main():
     parser.add_argument("--mosaic", type=float, default=0.5)
     parser.add_argument("--close-mosaic", type=int, default=15)
     parser.add_argument("--cache", default="False", help="Ultralytics cache option: False, ram, or disk")
+    parser.add_argument("--weight-name", default="best.pt", choices=["best.pt", "last.pt"],
+                        help="Checkpoint filename used for OOF validation inference (use last.pt for zero epoch-selection leakage)")
+    parser.add_argument("--weights-source-dir", default=None,
+                        help="Optional existing run weights/ dir when using --infer-only")
     parser.add_argument("--infer-only", action="store_true")
     args = parser.parse_args()
 
@@ -108,9 +112,9 @@ def main():
     for fold in args.folds:
         print(f"\n==================== FOLD {fold} ({args.run_name}) ====================")
         data_yaml = os.path.join(YOLO_FOLDS_DIR, f"fold_{fold}", "data.yaml")
-        fold_proj = os.path.join(run_dir, "weights")
+        fold_proj = args.weights_source_dir if args.weights_source_dir else os.path.join(run_dir, "weights")
         fold_name = f"fold_{fold}"
-        best_pt = os.path.join(fold_proj, fold_name, "weights", "best.pt")
+        eval_pt = os.path.join(fold_proj, fold_name, "weights", args.weight_name)
 
         train_dt = 0.0
         peak_vram_mb = 0.0
@@ -164,10 +168,10 @@ def main():
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
 
-        assert os.path.isfile(best_pt), f"Missing trained weights: {best_pt}"
+        assert os.path.isfile(eval_pt), f"Missing trained weights: {eval_pt}"
         val_rows = [r for r in all_rows if int(r["fold"]) == fold]
         fold_preds, val_dt = run_fold_inference(
-            best_pt, val_rows, imgsz=args.imgsz, device=args.device, conf=0.001, iou=0.60, max_det=100
+            eval_pt, val_rows, imgsz=args.imgsz, device=args.device, conf=0.001, iou=0.60, max_det=100
         )
 
         pred_fold_path = os.path.join(run_dir, f"preds_fold_{fold}.json")
