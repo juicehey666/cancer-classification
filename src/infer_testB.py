@@ -140,27 +140,55 @@ def validate_and_export(predictions, img_meta, out_dir, min_export_conf=0.001, w
     if save_vis:
         os.makedirs(vis_dir, exist_ok=True)
 
+    # 1. Pre-filter raw integrity check (catches missing filenames & NaN/Inf BEFORE conf filtering!)
+    errors = []
+    expected_fns = set(img_meta.keys())
+    pred_fns = set(predictions.keys())
+    missing_fns = sorted(expected_fns - pred_fns)
+    extra_fns = sorted(pred_fns - expected_fns)
+    if missing_fns:
+        errors.append(f"Missing predictions for {len(missing_fns)} images: {missing_fns[:5]}")
+    if extra_fns:
+        errors.append(f"Unexpected predictions for {len(extra_fns)} unknown images: {extra_fns[:5]}")
+
+    for fn in sorted(expected_fns & pred_fns):
+        raw_ps = predictions[fn]
+        if not isinstance(raw_ps, list):
+            errors.append(f"{fn}: predictions entry is not a list")
+            continue
+        for idx_p, p in enumerate(raw_ps):
+            try:
+                cls = int(p["cls"])
+                xc, yc, bw, bh = map(float, p["bbox"])
+                conf = float(p["conf"])
+            except Exception as exc:
+                errors.append(f"{fn}[{idx_p}]: malformed prediction entry ({exc})")
+                continue
+            if cls not in (0, 1):
+                errors.append(f"{fn}[{idx_p}]: invalid cls {cls}")
+            if not all(np.isfinite([xc, yc, bw, bh, conf])):
+                errors.append(f"{fn}[{idx_p}]: NaN/Inf in raw prediction {[xc, yc, bw, bh, conf]}")
+            elif not (0.0 <= xc <= 1.0 and 0.0 <= yc <= 1.0 and 0.0 < bw <= 1.0 and 0.0 < bh <= 1.0 and 0.0 <= conf <= 1.0):
+                errors.append(f"{fn}[{idx_p}]: out-of-range coords {[xc, yc, bw, bh, conf]}")
+
+    assert len(errors) == 0, f"RAW PREDICTION VALIDATION FAILED ({len(errors)} errors): {errors[:5]}"
+
+    # 2. Filter, sort, and write per-image TXT files
     n_imgs = len(img_meta)
     total_boxes_all = 0
     boxes_at_25 = 0
     ben_25, mal_25, empty_25 = 0, 0, 0
-    errors = []
+    expected_line_counts = {}
 
     for fn in sorted(img_meta.keys()):
         stem = os.path.splitext(fn)[0]
-        ps = sorted([p for p in predictions.get(fn, []) if p["conf"] >= min_export_conf], key=lambda x: -x["conf"])
+        ps = sorted([p for p in predictions[fn] if float(p["conf"]) >= min_export_conf], key=lambda x: -float(x["conf"]))
         lines = []
         n25 = 0
         for p in ps:
             cls = int(p["cls"])
             xc, yc, bw, bh = map(float, p["bbox"])
             conf = float(p["conf"])
-            if cls not in (0, 1):
-                errors.append(f"{fn}: invalid cls {cls}")
-            if not all(np.isfinite([xc, yc, bw, bh, conf])):
-                errors.append(f"{fn}: NaN/Inf in prediction")
-            if not (0.0 <= xc <= 1.0 and 0.0 <= yc <= 1.0 and 0.0 < bw <= 1.0 and 0.0 < bh <= 1.0 and 0.0 <= conf <= 1.0):
-                errors.append(f"{fn}: out-of-range coords {[xc, yc, bw, bh, conf]}")
             if write_conf:
                 lines.append(f"{cls} {xc:.6f} {yc:.6f} {bw:.6f} {bh:.6f} {conf:.6f}")
             else:
@@ -176,8 +204,10 @@ def validate_and_export(predictions, img_meta, out_dir, min_export_conf=0.001, w
         if n25 == 0:
             empty_25 += 1
 
-        with open(os.path.join(txt_dir, stem + ".txt"), "w") as f:
+        txt_path = os.path.join(txt_dir, stem + ".txt")
+        with open(txt_path, "w") as f:
             f.write("\n".join(lines) + ("\n" if lines else ""))
+        expected_line_counts[stem + ".txt"] = len(lines)
 
         if save_vis and img_dir:
             bgr = cv2.imread(os.path.join(img_dir, fn), cv2.IMREAD_COLOR)
@@ -192,9 +222,35 @@ def validate_and_export(predictions, img_meta, out_dir, min_export_conf=0.001, w
                 cv2.putText(bgr, lbl, (x1, max(16, y1 - 6)), cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
             cv2.imwrite(os.path.join(vis_dir, fn), bgr)
 
-    assert len(errors) == 0, f"EXPORT VALIDATION FAILED ({len(errors)} errors): {errors[:5]}"
-    print("\n================ SUBMISSION INTEGRITY CHECK PASSED ================")
-    print(f"Images exported:       {n_imgs} -> {txt_dir}")
+    # 3. Read-back verification from actual written TXT files on disk
+    expected_cols = 6 if write_conf else 5
+    readback_errors = []
+    for txt_fn, exp_cnt in sorted(expected_line_counts.items()):
+        txt_path = os.path.join(txt_dir, txt_fn)
+        if not os.path.isfile(txt_path):
+            readback_errors.append(f"Missing written file: {txt_fn}")
+            continue
+        with open(txt_path, "r") as f:
+            raw_lines = [l.strip() for l in f if l.strip()]
+        if len(raw_lines) != exp_cnt:
+            readback_errors.append(f"{txt_fn}: line count mismatch ({len(raw_lines)} vs {exp_cnt})")
+        for li, line in enumerate(raw_lines):
+            parts = line.split()
+            if len(parts) != expected_cols:
+                readback_errors.append(f"{txt_fn}:{li+1}: expected {expected_cols} cols, got {len(parts)}")
+                continue
+            cls_v = int(parts[0])
+            vals = list(map(float, parts[1:]))
+            if cls_v not in (0, 1) or not all(np.isfinite(vals)):
+                readback_errors.append(f"{txt_fn}:{li+1}: invalid values {parts}")
+            elif not (0.0 <= vals[0] <= 1.0 and 0.0 <= vals[1] <= 1.0 and 0.0 < vals[2] <= 1.0 and 0.0 < vals[3] <= 1.0):
+                readback_errors.append(f"{txt_fn}:{li+1}: bbox out of range {vals[:4]}")
+            elif write_conf and not (0.0 <= vals[4] <= 1.0):
+                readback_errors.append(f"{txt_fn}:{li+1}: conf out of range {vals[4]}")
+
+    assert len(readback_errors) == 0, f"TXT READ-BACK VALIDATION FAILED ({len(readback_errors)} errors): {readback_errors[:5]}"
+    print("\n================ SUBMISSION INTEGRITY CHECK PASSED (PRE-FILTER + DISK READ-BACK) ================")
+    print(f"Images exported:       {n_imgs} -> {txt_dir} (read-back verified: {len(expected_line_counts)}/{n_imgs} files)")
     print(f"Total boxes exported:  {total_boxes_all} (min_conf={min_export_conf}, write_conf={write_conf})")
     print(f"Boxes @conf>=0.25:     {boxes_at_25} (avg {boxes_at_25/max(n_imgs,1):.2f}/img) | Benign={ben_25}, Malignant={mal_25} ({100*mal_25/max(boxes_at_25,1):.1f}%) | Empty imgs@0.25={empty_25}")
 

@@ -7,7 +7,7 @@
 | 阶段 | 权重文件名 | 框架/来源 | 官方发布链接 | 公开发布日期 | 预训练数据集（非医学核验） | SHA256 校验值 | 合规状态 |
 | :--- | :--- | :--- | :--- | :---: | :--- | :--- | :---: |
 | Stage 1 基线检测器 | `yolo11m.pt` | Ultralytics YOLO11 (`v8.3.0`) | https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11m.pt | 2024-09-30 | MS COCO 2017（通用自然场景目标检测，无医学图像） | `d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95` | ✅ 合规已核验 |
-| Stage 2 候选分类器 | `convnext_small.fb_in22k_ft_in1k_384` | Meta AI / `timm` | https://huggingface.co/timm/convnext_small.fb_in22k_ft_in1k_384 | 2022-03-03 | ImageNet-22K → ImageNet-1K（通用自然图像分类，无医学图像） | `17e4aa3c6ba437a7ba160dc2792c86ec35a22d4a9d51443f0422e97e14f49097` | ✅ 合规已核验 |
+| Stage 2 候选分类器 | `convnext_small.fb_in22k_ft_in1k_384` (`model.safetensors`) | Meta AI / `timm` | https://huggingface.co/timm/convnext_small.fb_in22k_ft_in1k_384/commit/9efa6dc76e3a5e4f71ec72dea97c743a8b356cfa | 2023-03-31（`safetensors` 提交日；原权重发布于 2022-03-03） | ImageNet-22K → ImageNet-1K（通用自然图像分类，无医学图像） | `17e4aa3c6ba437a7ba160dc2792c86ec35a22d4a9d51443f0422e97e14f49097` | ✅ 合规已核验 |
 | Stage 2 异构分类器（ViT SSL） | `vit_base_patch14_reg4_dinov2.lvd142m` | Meta AI / `timm` | https://huggingface.co/timm/vit_base_patch14_reg4_dinov2.lvd142m | 2023-09-28 | LVD-142M（通用自然图像自监督预训练，无医学图像） | `c24ecfb4a1d8ca79193f6b9efcffc461872a09ddac43a0931357e4802931a006` | ✅ 合规已核验（实测欠收敛未采纳） |
 | Stage 2 异构分类器（层级 Transformer） | `swin_base_patch4_window12_384.ms_in22k_ft_in1k` | Microsoft Research / `timm` | https://huggingface.co/timm/swin_base_patch4_window12_384.ms_in22k_ft_in1k | 2021-03-25 | ImageNet-22K → ImageNet-1K（通用自然图像分类，无医学图像） | `7ff88869f8609f09e36a48846aba48665c0a4164910391a1d24595d774db85c2` | ✅ 合规已核验（融合未超主选，留档对照） |
 
