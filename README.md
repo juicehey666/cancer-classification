@@ -24,4 +24,8 @@
 - **Round 2**：
   - **Priority #1（保留 ✅）**：修正融合模块检测器输入为 **Cluster-Max Pre-NMS 两类连续分**（二值框 `848/913 → 0/913`），严格每框单类下全面反超原始双框 YOLO 并削减一半以上恶性误检；
   - **Priority #2（否决 ❌）**：外层训练集 `pos_weight = sqrt(N_良/N_恶)` 重训在融合后 5/5 折回退，保留 `pw=1.0`；
-  - **Priority #3（否决 ❌）**：严格无选轮泄露 `last.pt`（80 轮末轮权重）的 `640` vs `1024` 完整 5 折与分尺度配对对照显示 `1024` 在 3/5 折及小病灶上高 IoU 退化，锁定 **`640 last.pt + Cluster-Max Pre-NMS + ConvNeXt-Small Tight (pw=1.0)`** 为当前最优零泄露基线（`mAP@50 = 0.8775`, `mAP@50:95 = 0.6820`, `MalAP@50 = 0.8078`, `Mal P/R = 0.8571/0.8696`, `FP@120 = 20`）。详见 [`docs/round2_experiment_report.md`](docs/round2_experiment_report.md)。
+  - **Priority #3（否决 ❌）**：严格无选轮泄露 `last.pt`（80 轮末轮权重）的 `640` vs `1024` 完整 5 折与分尺度配对对照显示 `1024` 在 3/5 折及小病灶上高 IoU 退化，锁定 `640`。详见 [`docs/round2_experiment_report.md`](docs/round2_experiment_report.md)。
+- **Round 3（赛前方案定型）**：
+  - **零重训 `fliplr` 2-View WBF TTA（保留 ✅）**：5/5 折全线提升且 0 回归翻转（改对 4 例、改错 0 例），将严格零选轮泄露 + 单框单类基线推至 **`mAP@50 = 0.8917`、`mAP@50:95 = 0.7059`、`mAP@75 = 0.8400`、`MalAP@50 = 0.8356`、`@0.25` 恶性 `P/R = 0.8531 / 0.8841 (122T/21F/16N)`、`FP@120 = 19`**（全面大幅超越双框 `R0` 且恶性误检削减 `-26` 例）；
+  - **异构第二分类骨干对照**：完成 `DINOv2-ViT-B/14-reg4` 与 `Swin-Base-384` 5 折合规验证与融合消融，合并未稳定超越单 `ConvNeXt-Small Tight`，按简洁稳健原则保留主选架构；
+  - **测试集 B 一键推理与校验流水线**：完成 `src/infer_testB.py` 编写与 8 图冒烟验证，待 11/30 测试集发放后一键推理导出。详见 [`docs/round3_experiment_report.md`](docs/round3_experiment_report.md)。

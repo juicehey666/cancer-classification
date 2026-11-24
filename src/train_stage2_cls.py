@@ -180,7 +180,10 @@ class NoduleCropDataset(Dataset):
 class SpecialistClassifier(nn.Module):
     def __init__(self, backbone_name, use_pixel_ar=False, drop_rate=0.25):
         super().__init__()
-        self.backbone = timm.create_model(backbone_name, pretrained=True, num_classes=0, drop_path_rate=0.2)
+        kwargs = dict(pretrained=True, num_classes=0, drop_path_rate=0.2)
+        if "vit" in backbone_name or "eva" in backbone_name or "dinov2" in backbone_name:
+            kwargs["dynamic_img_size"] = True
+        self.backbone = timm.create_model(backbone_name, **kwargs)
         feat_dim = self.backbone.num_features
         self.use_pixel_ar = use_pixel_ar
         in_dim = feat_dim + (1 if use_pixel_ar else 0)
