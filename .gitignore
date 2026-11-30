@@ -1,8 +1,10 @@
 # Competition datasets
 /datasetA_train/
 /datasetB_test/
+/datasetB_测试集及提交须知与评分细则/
 /data/
 /datasets/
+*.zip
 
 # Training outputs and model weights
 /runs/
