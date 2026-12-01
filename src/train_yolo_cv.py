@@ -17,11 +17,12 @@ from ultralytics import YOLO
 
 from eval_det import evaluate_predictions, format_report, load_gt_from_splits
 
-SPLITS_CSV = "/home/stu1/research/isicdm/splits/splits_5fold.csv"
-IMG_DIR = "/home/stu1/research/isicdm/datasetA_train/images"
-LBL_DIR = "/home/stu1/research/isicdm/datasetA_train/labels"
-YOLO_FOLDS_DIR = "/home/stu1/research/isicdm/outputs/yolo_folds"
-OUT_ROOT = "/home/stu1/research/isicdm/outputs"
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SPLITS_CSV = os.path.join(_ROOT, "splits", "splits_5fold.csv")
+IMG_DIR = os.path.join(_ROOT, "datasetA_train", "images")
+LBL_DIR = os.path.join(_ROOT, "datasetA_train", "labels")
+YOLO_FOLDS_DIR = os.path.join(_ROOT, "outputs", "yolo_folds")
+OUT_ROOT = os.path.join(_ROOT, "outputs")
 
 
 def file_sha256(path):

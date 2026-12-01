@@ -43,10 +43,11 @@ from eval_det import (
     xywh_norm_to_xyxy_px,
 )
 
-SPLITS_CSV = "/home/stu1/research/isicdm/splits/splits_5fold.csv"
-IMG_DIR = "/home/stu1/research/isicdm/datasetA_train/images"
-LBL_DIR = "/home/stu1/research/isicdm/datasetA_train/labels"
-OUT_ROOT = "/home/stu1/research/isicdm/outputs"
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SPLITS_CSV = os.path.join(_ROOT, "splits", "splits_5fold.csv")
+IMG_DIR = os.path.join(_ROOT, "datasetA_train", "images")
+LBL_DIR = os.path.join(_ROOT, "datasetA_train", "labels")
+OUT_ROOT = os.path.join(_ROOT, "outputs")
 
 CROP_CONFIGS = {
     "tight": (0.10, 0.10, 0.10, 0.10),  # (left, right, top, bottom) expansion in box units
@@ -178,9 +179,9 @@ class NoduleCropDataset(Dataset):
 
 
 class SpecialistClassifier(nn.Module):
-    def __init__(self, backbone_name, use_pixel_ar=False, drop_rate=0.25):
+    def __init__(self, backbone_name, use_pixel_ar=False, drop_rate=0.25, pretrained=True):
         super().__init__()
-        kwargs = dict(pretrained=True, num_classes=0, drop_path_rate=0.2)
+        kwargs = dict(pretrained=pretrained, num_classes=0, drop_path_rate=0.2)
         if "vit" in backbone_name or "eva" in backbone_name or "dinov2" in backbone_name:
             kwargs["dynamic_img_size"] = True
         self.backbone = timm.create_model(backbone_name, **kwargs)
@@ -276,7 +277,7 @@ def predict_probs(model, items, img_cache, crop_mode, img_size, ar_mean, ar_std,
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-name", required=True)
-    parser.add_argument("--stage1-dir", default="/home/stu1/research/isicdm/outputs/yolo11m_640_v1")
+    parser.add_argument("--stage1-dir", default=os.path.join(_ROOT, "outputs", "yolo11m_640_v1"))
     parser.add_argument("--backbone", default="convnext_small.fb_in22k_ft_in1k_384")
     parser.add_argument("--crop-mode", choices=["tight", "sym", "asym"], required=True)
     parser.add_argument("--use-pixel-ar", action="store_true")

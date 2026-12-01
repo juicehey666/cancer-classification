@@ -19,7 +19,7 @@ import sys
 import numpy as np
 from ultralytics.utils.metrics import ap_per_class
 
-ROOT = "/home/stu1/research/isicdm"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from src.eval_det import (
     AP_IOU_THRS,

@@ -445,8 +445,9 @@ def compare_reports(base_res, cand_res, op_key="0.25"):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--splits", default="/home/stu1/research/isicdm/splits/splits_5fold.csv")
-    parser.add_argument("--labels", default="/home/stu1/research/isicdm/datasetA_train/labels")
+    _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    parser.add_argument("--splits", default=os.path.join(_root, "splits", "splits_5fold.csv"))
+    parser.add_argument("--labels", default=os.path.join(_root, "datasetA_train", "labels"))
     parser.add_argument("--pred", required=True, help="Prediction JSON file")
     parser.add_argument("--baseline", default=None, help="Optional baseline prediction JSON for diff comparison")
     parser.add_argument("--out-json", default=None, help="Optional output metrics JSON")

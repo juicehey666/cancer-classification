@@ -30,7 +30,10 @@ from ultralytics import YOLO
 from ultralytics.data.augment import LetterBox
 from ultralytics.utils import ops
 
-sys.path.insert(0, "/home/stu1/research/isicdm/src")
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(_SCRIPT_DIR)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
 from eval_det import (
     AP_IOU_THRS,
     compare_reports,
@@ -42,12 +45,12 @@ from eval_det import (
     xywh_norm_to_xyxy_px,
 )
 
-SPLITS_CSV = "/home/stu1/research/isicdm/splits/splits_5fold.csv"
-IMG_DIR = "/home/stu1/research/isicdm/datasetA_train/images"
-LBL_DIR = "/home/stu1/research/isicdm/datasetA_train/labels"
-S1_DIR = "/home/stu1/research/isicdm/outputs/yolo11m_640_v1"
-S2_TIGHT_DIR = "/home/stu1/research/isicdm/outputs/s2_convnexts_tight"
-OUT_DIR = "/home/stu1/research/isicdm/outputs/r2_prenms_fusion"
+SPLITS_CSV = os.path.join(_ROOT, "splits", "splits_5fold.csv")
+IMG_DIR = os.path.join(_ROOT, "datasetA_train", "images")
+LBL_DIR = os.path.join(_ROOT, "datasetA_train", "labels")
+S1_DIR = os.path.join(_ROOT, "outputs", "yolo11m_640_v1")
+S2_TIGHT_DIR = os.path.join(_ROOT, "outputs", "s2_convnexts_tight")
+OUT_DIR = os.path.join(_ROOT, "outputs", "r2_prenms_fusion")
 
 
 def extract_raw_prenms_anchors_batch(yolo_model, img_paths, imgsz=640, device="cuda"):

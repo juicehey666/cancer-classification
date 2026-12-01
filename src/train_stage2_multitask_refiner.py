@@ -32,7 +32,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 
-ROOT = "/home/stu1/research/isicdm"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from eval_det import load_gt_from_splits
 
@@ -214,10 +214,10 @@ class MultiTaskROIRefinerDataset(Dataset):
 
 
 class MultiTaskROIRefinerNet(nn.Module):
-    def __init__(self, backbone_name="convnext_small.fb_in22k_ft_in1k_384", drop_rate=0.25):
+    def __init__(self, backbone_name="convnext_small.fb_in22k_ft_in1k_384", drop_rate=0.25, pretrained=True):
         super().__init__()
         self.backbone = timm.create_model(
-            backbone_name, pretrained=True, num_classes=0, drop_path_rate=0.2
+            backbone_name, pretrained=pretrained, num_classes=0, drop_path_rate=0.2
         )
         # Upgrade ConvNeXt stem from 3-ch -> 4-ch (RGB + BoxMask), zero-initializing the 4th channel!
         old_conv = self.backbone.stem[0]

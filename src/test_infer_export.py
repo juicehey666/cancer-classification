@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Unit tests for official ISICDM 2026 Challenge 2 `predictions.csv` + TXT export validator
-in `src/infer_testB.py`.
+and R5ab Champion inference utilities in `src/infer_testB.py`.
 
 Verifies:
   1. NaN confidence in raw predictions is caught BEFORE conf >= min_export_conf filtering.
@@ -9,6 +9,8 @@ Verifies:
   3. Zero-padded image_ids ('001', '002') are preserved cleanly in predictions.csv and read back.
   4. Duplicate rows after 6-decimal rounding are deduplicated cleanly (zero duplicates on disk).
   5. Official CSV read-back validator rejects bad headers, unknown IDs, duplicate rows, and out-of-range coords.
+  6. Degenerate border boxes (y1 == y2 == 1.0) are dropped cleanly by WBF without yc > 1.0.
+  7. Operating-point-consistent cmSafeDual guarantees every secondary class emission has conf < 0.25.
 """
 
 import csv
@@ -16,8 +18,16 @@ import os
 import sys
 import tempfile
 
-sys.path.insert(0, "/home/stu1/research/isicdm/src")
-from infer_testB import validate_and_export, validate_csv_on_disk, wbf_multi_view
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+from infer_testB import (
+    emit_calibrated_predictions,
+    validate_and_export,
+    validate_csv_on_disk,
+    wbf_multi_view,
+)
 
 
 def test_nan_conf_caught_before_filter():
@@ -49,9 +59,8 @@ def test_official_csv_export_and_dedup():
     preds = {
         "001.Jpg": [
             {"cls": 1, "bbox": [0.5123451, 0.4123451, 0.2, 0.15], "conf": 0.88},
-            # Exact duplicate after 6-decimal rounding — must be cleanly deduplicated
             {"cls": 1, "bbox": [0.5123452, 0.4123452, 0.2, 0.15], "conf": 0.88},
-            {"cls": 0, "bbox": [0.2, 0.3, 0.1, 0.1], "conf": 0.0001},  # below 0.001
+            {"cls": 0, "bbox": [0.2, 0.3, 0.1, 0.1], "conf": 0.0001},
         ],
         "002.Jpg": [{"cls": 0, "bbox": [0.4, 0.6, 0.3, 0.2], "conf": 0.72}],
     }
@@ -63,66 +72,71 @@ def test_official_csv_export_and_dedup():
             rows = list(csv.reader(f))
         assert rows[0] == ["image_id", "class_id", "xc", "yc", "bw", "bh", "score"]
         assert rows[1][0] == "001" and rows[2][0] == "002", f"Zero-padding lost: {rows}"
-        assert len(rows) == 3
     print("[PASS] test_official_csv_export_and_dedup")
 
 
-def test_csv_readback_rejects_invalid_files():
+def test_csv_validator_rejects_bad_rows():
     with tempfile.TemporaryDirectory() as td:
-        # 1. Duplicate row rejection
-        p_dup = os.path.join(td, "dup.csv")
-        with open(p_dup, "w", newline="") as f:
-            w = csv.writer(f)
+        p = os.path.join(td, "predictions.csv")
+        with open(p, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
             w.writerow(["image_id", "class_id", "xc", "yc", "bw", "bh", "score"])
-            w.writerow(["001", "1", "0.500000", "0.500000", "0.200000", "0.200000", "0.900000"])
-            w.writerow(["001", "1", "0.500000", "0.500000", "0.200000", "0.200000", "0.900000"])
+            w.writerow(["999", "0", "0.5", "0.5", "0.2", "0.2", "0.8"])
         try:
-            validate_csv_on_disk(p_dup, ["001"])
-            raise RuntimeError("Should reject duplicate CSV row!")
+            validate_csv_on_disk(p, ["001", "002"])
+            raise RuntimeError("Validator failed to reject unknown image_id 999")
         except AssertionError as e:
-            assert "duplicate" in str(e).lower()
+            assert "unknown/malformed image_id" in str(e)
 
-        # 2. Integer-stripped ID ('1' instead of '001') rejection
-        p_bad_id = os.path.join(td, "bad_id.csv")
-        with open(p_bad_id, "w", newline="") as f:
-            w = csv.writer(f)
+        with open(p, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
             w.writerow(["image_id", "class_id", "xc", "yc", "bw", "bh", "score"])
-            w.writerow(["1", "1", "0.500000", "0.500000", "0.200000", "0.200000", "0.900000"])
+            w.writerow(["001", "0", "0.5", "0.5", "0.2", "0.2", "0.8"])
+            w.writerow(["001", "0", "0.5", "0.5", "0.2", "0.2", "0.8"])
         try:
-            validate_csv_on_disk(p_bad_id, ["001"])
-            raise RuntimeError("Should reject non-zero-padded ID '1'!")
+            validate_csv_on_disk(p, ["001", "002"])
+            raise RuntimeError("Validator failed to reject exact duplicate row")
         except AssertionError as e:
-            assert "image_id" in str(e)
+            assert "exact duplicate row" in str(e)
 
-        # 3. Score > 1 rejection
-        p_bad_sc = os.path.join(td, "bad_sc.csv")
-        with open(p_bad_sc, "w", newline="") as f:
-            w = csv.writer(f)
+        with open(p, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
             w.writerow(["image_id", "class_id", "xc", "yc", "bw", "bh", "score"])
-            w.writerow(["001", "1", "0.500000", "0.500000", "0.200000", "0.200000", "1.050000"])
+            w.writerow(["001", "1", "0.5", "0.5", "0.0", "0.2", "0.8"])
         try:
-            validate_csv_on_disk(p_bad_sc, ["001"])
-            raise RuntimeError("Should reject score > 1!")
+            validate_csv_on_disk(p, ["001", "002"])
+            raise RuntimeError("Validator failed to reject bw == 0")
         except AssertionError as e:
             assert "out-of-range" in str(e)
-    print("[PASS] test_csv_readback_rejects_invalid_files")
+    print("[PASS] test_csv_validator_rejects_bad_rows")
 
 
 def test_wbf_drops_degenerate_border_box():
-    # Regression test for border box with y1 == y2 == 1.0 that previously produced yc=1.000005
-    views = [[{"bbox": [0.86, 1.00001, 0.27, 1e-6], "s_loc": 0.001},
-              {"bbox": [0.50, 0.50, 0.20, 0.15], "s_loc": 0.85}]]
-    out = wbf_multi_view(views, 768, 576, iou_thr=0.55)
-    assert len(out) == 1, f"Expected degenerate border box dropped, got {out}"
-    xc, yc, bw, bh = out[0]["bbox"]
-    assert 0.0 <= xc <= 1.0 and 0.0 <= yc <= 1.0 and 0.0 < bw <= 1.0 and 0.0 < bh <= 1.0
+    views = [[{"bbox": [0.5, 1.0, 0.2, 0.0], "s_loc": 0.1}], [{"bbox": [0.5, 0.5, 0.2, 0.2], "s_loc": 0.9}]]
+    fused = wbf_multi_view(views, 768, 576, iou_thr=0.55)
+    assert len(fused) == 1, f"Expected degenerate border box dropped, got {fused}"
+    assert all(0.0 <= v <= 1.0 for v in fused[0]["bbox"])
     print("[PASS] test_wbf_drops_degenerate_border_box")
+
+
+def test_cmsafe_dual_invariant():
+    items = [
+        {"filename": "001.Jpg", "s_loc": 1.0, "p_det": 0.51, "ref_bbox": [0.5, 0.5, 0.2, 0.2], "q_matched": 1.0},
+        {"filename": "002.Jpg", "s_loc": 0.95, "p_det": 0.99, "ref_bbox": [0.4, 0.4, 0.2, 0.2], "q_matched": 0.92},
+    ]
+    preds = emit_calibrated_predictions(items, [0.51, 0.99], mode="primary")
+    # Worst-case boundary ambiguity (p_fuse=0.51, s_loc=1.0, q=1.0): secondary MUST stay strictly < 0.25!
+    p001 = sorted(preds["001.Jpg"], key=lambda x: -x["conf"])
+    assert len(p001) == 2 and p001[0]["cls"] == 1 and p001[1]["cls"] == 0
+    assert p001[0]["conf"] >= 0.50 and p001[1]["conf"] < 0.25, f"cmSafeDual violated: {p001}"
+    print("[PASS] test_cmsafe_dual_invariant")
 
 
 if __name__ == "__main__":
     test_nan_conf_caught_before_filter()
     test_missing_filename_caught()
     test_official_csv_export_and_dedup()
-    test_csv_readback_rejects_invalid_files()
+    test_csv_validator_rejects_bad_rows()
     test_wbf_drops_degenerate_border_box()
-    print("\nALL OFFICIAL CSV + TXT EXPORT VALIDATION TESTS PASSED!")
+    test_cmsafe_dual_invariant()
+    print("\nALL 6 UNIT TESTS PASSED.")

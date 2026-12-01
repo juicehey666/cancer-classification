@@ -25,7 +25,10 @@ import numpy as np
 import torch
 from ultralytics import YOLO
 
-sys.path.insert(0, "/home/stu1/research/isicdm/src")
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(_SCRIPT_DIR)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
 from eval_det import (
     compare_reports,
     compute_iou_matrix,
@@ -46,14 +49,14 @@ from train_stage2_cls import (
     predict_probs,
 )
 
-SPLITS_CSV = "/home/stu1/research/isicdm/splits/splits_5fold.csv"
-IMG_DIR = "/home/stu1/research/isicdm/datasetA_train/images"
-LBL_DIR = "/home/stu1/research/isicdm/datasetA_train/labels"
-S1_640_LAST = "/home/stu1/research/isicdm/outputs/yolo11m_640_last80"
-S1_640_WEIGHTS = "/home/stu1/research/isicdm/outputs/yolo11m_640_v1/weights"
-S2_TIGHT_WEIGHTS = "/home/stu1/research/isicdm/outputs/s2_convnexts_tight/weights"
-BASE_FUSED = "/home/stu1/research/isicdm/outputs/r2_640_vs_1024/oof_preds_640_last80_e_cl_prenms.json"
-OUT_DIR = "/home/stu1/research/isicdm/outputs/r3_fliplr_tta"
+SPLITS_CSV = os.path.join(_ROOT, "splits", "splits_5fold.csv")
+IMG_DIR = os.path.join(_ROOT, "datasetA_train", "images")
+LBL_DIR = os.path.join(_ROOT, "datasetA_train", "labels")
+S1_640_LAST = os.path.join(_ROOT, "outputs", "yolo11m_640_last80")
+S1_640_WEIGHTS = os.path.join(_ROOT, "outputs", "yolo11m_640_v1", "weights")
+S2_TIGHT_WEIGHTS = os.path.join(_ROOT, "outputs", "s2_convnexts_tight", "weights")
+BASE_FUSED = os.path.join(_ROOT, "outputs", "r2_640_vs_1024", "oof_preds_640_last80_e_cl_prenms.json")
+OUT_DIR = os.path.join(_ROOT, "outputs", "r3_fliplr_tta")
 
 
 def run_yolo_predict_flipped(weight_p, img_paths, imgsz=640, device=0):
