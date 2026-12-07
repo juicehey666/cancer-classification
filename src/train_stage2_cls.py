@@ -25,13 +25,19 @@ import os
 import random
 import time
 
-import albumentations as A
+try:
+    import albumentations as A
+except ImportError:  # Optional: only required for Stage-2 training augmentations, not inference.
+    A = None
 import cv2
 import numpy as np
 import timm
 import torch
 import torch.nn as nn
-from sklearn.metrics import average_precision_score, roc_auc_score
+try:
+    from sklearn.metrics import average_precision_score, roc_auc_score
+except ImportError:  # Optional: only required for training-time validation metrics, not inference.
+    average_precision_score = roc_auc_score = None
 from torch.utils.data import DataLoader, Dataset
 
 from eval_det import (

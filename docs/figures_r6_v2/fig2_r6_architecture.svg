@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192mm" height="86mm" viewBox="0 0 192 86">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+      <path d="M 0 1.4 L 9.2 5 L 0 8.6 z" fill="#334155"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+      <path d="M 0 1.4 L 9.2 5 L 0 8.6 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+      <path d="M 0 1.4 L 9.2 5 L 0 8.6 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+
+  <rect x="0.4" y="0.4" width="191.2" height="85.2" rx="2.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.4"/>
+
+  <!-- 4 Color-Coded Architectural Zones -->
+  <rect x="2.2" y="2.8" width="21.8" height="80.4" rx="2.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.4"/>
+  <rect x="26.0" y="2.8" width="60.5" height="80.4" rx="2.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.45"/>
+  <rect x="88.5" y="2.8" width="52.0" height="80.4" rx="2.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="0.45"/>
+  <rect x="142.5" y="2.8" width="47.3" height="80.4" rx="2.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.45"/>
+
+  <!-- Zone Headers -->
+  <text x="13.1" y="7.8" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.35" font-weight="700" fill="#1E293B">输入与物理保真</text>
+  <text x="56.2" y="7.8" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.35" font-weight="700" fill="#1E3A8A">一阶段：三范式四流对称认知定位（24 / 120 视角）</text>
+  <text x="114.5" y="7.8" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.35" font-weight="700" fill="#115E59">二阶段：局部双视角 + 全图四解剖分区抗饱和判别</text>
+  <text x="166.1" y="7.8" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.35" font-weight="700" fill="#991B1B">跨范式融合与安全尾部校准</text>
+
+  <!-- Zone 1: Input -->
+  <rect x="4.0" y="21.5" width="18.2" height="39.0" rx="1.6" fill="#FFFFFF" stroke="#475569" stroke-width="0.5"/>
+  <text x="13.1" y="28.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.3" font-weight="700" fill="#0F172A">多分辨率</text>
+  <text x="13.1" y="32.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.3" font-weight="700" fill="#0F172A">乳腺 B 超原图</text>
+  <line x1="6.0" y1="34.8" x2="20.2" y2="34.8" stroke="#E2E8F0" stroke-width="0.4"/>
+  <text x="13.1" y="39.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.9" fill="#0F766E" font-weight="700">物理保真增强</text>
+  <text x="13.1" y="43.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.8" fill="#475569">禁垂直翻转 / 90°旋转</text>
+  <text x="13.1" y="46.6" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.8" fill="#475569">保留声影与纵横比</text>
+  <line x1="6.0" y1="49.5" x2="20.2" y2="49.5" stroke="#E2E8F0" stroke-width="0.4"/>
+  <text x="13.1" y="53.6" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.85" fill="#1D4ED8" font-weight="700">6 视角 TTA / 流</text>
+  <text x="13.1" y="57.4" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.8" fill="#334155">{576, 640, 704} × 翻转</text>
+
+  <!-- Zone 2: Left column - 4 Detector Streams -->
+  <rect x="28.0" y="11.5" width="26.0" height="17.2" rx="1.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="0.55"/>
+  <text x="41.0" y="15.9" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.1" font-weight="700" fill="#1D4ED8">流 1：YOLOv8m-640</text>
+  <text x="41.0" y="19.8" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.72" fill="#334155">5 折 80ep last · C2f 局部 DFL</text>
+  <text x="41.0" y="23.4" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.72" fill="#0F766E">Pre-NMS 连续双类锚点</text>
+  <text x="41.0" y="26.8" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.62" fill="#64748B">流内 6 视角认知方差 τ²(1)</text>
+
+  <rect x="28.0" y="30.7" width="26.0" height="17.2" rx="1.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="0.55"/>
+  <text x="41.0" y="35.1" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.1" font-weight="700" fill="#1E3A8A">流 2：RT-DETR-l-640</text>
+  <text x="41.0" y="39.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.72" fill="#334155">5 折 80ep last · AIFI 全局注意</text>
+  <text x="41.0" y="42.6" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.72" fill="#0F766E">300 连续查询 (过滤 ≥0.025)</text>
+  <text x="41.0" y="46.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.62" fill="#64748B">流内 6 视角认知方差 τ²(2)</text>
+
+  <rect x="28.0" y="50.0" width="26.0" height="14.2" rx="1.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="0.55"/>
+  <text x="41.0" y="54.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.0" font-weight="700" fill="#0F766E">流 3：D-FINE-L (种子 1)</text>
+  <text x="41.0" y="57.9" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.68" fill="#334155">5 折 80ep EMA · 33-bin 原生 FDR</text>
+  <text x="41.0" y="61.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.65" fill="#0D9488">独立估计流内方差 τ²(3)</text>
+
+  <rect x="28.0" y="66.2" width="26.0" height="14.2" rx="1.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="0.55"/>
+  <text x="41.0" y="70.4" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.0" font-weight="700" fill="#0F766E">流 4：D-FINE-L (种子 2)</text>
+  <text x="41.0" y="74.1" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.68" fill="#334155">独立随机初始化互补去相关</text>
+  <text x="41.0" y="77.7" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.62" fill="#0D9488">独立估计流内方差 τ²(4) (防膨胀)</text>
+
+  <!-- Zone 2: Right column - Epistemic Voting + Calibration + q24 -->
+  <rect x="57.8" y="11.5" width="26.6" height="29.0" rx="1.6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="0.55"/>
+  <text x="71.1" y="16.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.05" font-weight="700" fill="#1E3A8A">四流对称认知方差投票</text>
+  <text x="71.1" y="20.1" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.68" fill="#1E293B">coreWBF 锚点 + 独立流内 τ²(m)</text>
+  <text x="71.1" y="23.9" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.65" font-weight="700" fill="#1D4ED8">w(m,e) = S(m) / [τ²(m,e) + σ²_px]</text>
+  <line x1="60.0" y1="26.4" x2="82.2" y2="26.4" stroke="#93C5FD" stroke-width="0.4"/>
+  <text x="71.1" y="30.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.75" font-weight="700" fill="#0F766E">四边半收缩亚像素校准</text>
+  <text x="71.1" y="33.9" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.58" fill="#1E293B">Δ = [+0.73, +0.16, +0.35, -0.07] px</text>
+  <text x="71.1" y="37.8" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.58" fill="#1E3A8A">去重 NMS 0.55 → 精修框 b* &amp; s_loc</text>
+
+  <rect x="57.8" y="45.0" width="26.6" height="35.4" rx="1.6" fill="#FFFFFF" stroke="#0D9488" stroke-width="0.55"/>
+  <text x="71.1" y="50.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.0" font-weight="700" fill="#0F766E">三族检测概率 p_det_tri</text>
+  <text x="71.1" y="54.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.72" fill="#334155">YOLOv8m + RT-DETR +</text>
+  <text x="71.1" y="57.6" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.72" fill="#334155">双种子 D-FINE (等权 1:1:1)</text>
+  <line x1="60.0" y1="60.8" x2="82.2" y2="60.8" stroke="#CBD5E1" stroke-width="0.4"/>
+  <text x="71.1" y="65.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.0" font-weight="700" fill="#0F766E">24 / 120 视角一致度 q24</text>
+  <text x="71.1" y="69.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.72" fill="#334155">跨全视图匹配重叠均值</text>
+  <text x="71.1" y="73.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.75" font-weight="700" fill="#B91C1C">恶性 IoU≥0.95: 18→39 (2.17×)</text>
+  <text x="71.1" y="77.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.7" fill="#475569">全集均值 IoU 跃升至 0.9208</text>
+
+  <!-- Zone 3: Stage 2 - 4 Branches (2 Classic + 2 Full-Img 4-Zone) -->
+  <rect x="90.8" y="11.5" width="47.4" height="17.5" rx="1.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="0.5"/>
+  <text x="114.5" y="16.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.0" font-weight="700" fill="#115E59">传统局部双视角（保留微纹理与局部晕环）</text>
+  <text x="114.5" y="20.4" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.8" fill="#334155">分支 1：ConvNeXt-S Tight (3-ch 384, 25ep EMA)</text>
+  <text x="114.5" y="24.4" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.8" fill="#334155">分支 2：ConvNeXt-S BoxMask (4-ch 384, 30ep EMA)</text>
+
+  <rect x="90.8" y="32.2" width="47.4" height="48.2" rx="1.6" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.65"/>
+  <rect x="90.8" y="32.2" width="47.4" height="7.4" rx="1.4" fill="#0F766E"/>
+  <text x="114.5" y="37.1" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.0" font-weight="700" fill="#FFFFFF">★ 全图四解剖分区抗饱和双主干</text>
+
+  <text x="114.5" y="44.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.85" font-weight="700" fill="#1E3A8A">分支 3：ConvNeXt-S-v2 (512)  +  分支 4：Swin-B-384</text>
+  <text x="114.5" y="48.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.75" fill="#334155">全图特征图解剖池化 + 3 维几何先验 (16ep EMA × 翻转)</text>
+
+  <!-- 4 miniature anatomical zone chips inside the box -->
+  <rect x="93.2" y="51.2" width="10.0" height="6.2" rx="1.0" fill="#EFF6FF" stroke="#3B82F6" stroke-width="0.4"/>
+  <text x="98.2" y="55.1" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.65" font-weight="700" fill="#1D4ED8">① 瘤内</text>
+  <rect x="104.2" y="51.2" width="10.0" height="6.2" rx="1.0" fill="#F0FDFA" stroke="#0D9488" stroke-width="0.4"/>
+  <text x="109.2" y="55.1" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.65" font-weight="700" fill="#0F766E">② 瘤周</text>
+  <rect x="115.2" y="51.2" width="10.5" height="6.2" rx="1.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="0.4"/>
+  <text x="120.4" y="55.1" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.65" font-weight="700" fill="#B91C1C">③ 声影区</text>
+  <rect x="126.7" y="51.2" width="9.3" height="6.2" rx="1.0" fill="#FFFBEB" stroke="#D97706" stroke-width="0.4"/>
+  <text x="131.3" y="55.1" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.65" font-weight="700" fill="#B45309">④ 同深参考</text>
+
+  <text x="114.5" y="62.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.75" fill="#475569">抗饱和配方：标签平滑 0.08 + 逆频加权 + 流形 Mixup</text>
+  <rect x="93.2" y="65.2" width="42.6" height="12.2" rx="1.2" fill="#ECFDF5" stroke="#0D9488" stroke-width="0.45"/>
+  <text x="114.5" y="69.8" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.82" font-weight="700" fill="#065F46">极端饱和 (|z|≥4.2)：72–93% → 0.8%</text>
+  <text x="114.5" y="74.6" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.66" font-weight="700" fill="#0F766E">Stage-2 独立 ROC-AUC 0.9769 · LogLoss 0.1781</text>
+
+  <!-- Zone 4: Cross-Paradigm Fusion, Calibration & Output -->
+  <rect x="144.8" y="11.5" width="42.7" height="22.5" rx="1.6" fill="#FFFFFF" stroke="#DC2626" stroke-width="0.55"/>
+  <text x="166.1" y="16.4" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.0" font-weight="700" fill="#991B1B">跨阶段概率融合 (60 : 40)</text>
+  <text x="166.1" y="21.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.70" fill="#1E293B">p_s2 = ¼ (Tight+Mask+CNX4Z+Swin4Z)</text>
+  <text x="166.1" y="25.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.85" font-weight="700" fill="#0F172A">p_f = 0.60 p_det_tri + 0.40 p_s2</text>
+  <text x="166.1" y="29.8" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.78" fill="#475569">主判别类 c* = I(p_f ≥ 0.50)</text>
+
+  <rect x="144.8" y="37.4" width="42.7" height="24.2" rx="1.6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.55"/>
+  <text x="166.1" y="42.2" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.05" font-weight="700" fill="#991B1B">工作点安全尾部校准 + √q24</text>
+  <text x="166.1" y="46.8" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.74" fill="#1E293B">主类：s_loc · (p_prim)^0.75 · √q24</text>
+  <text x="166.1" y="51.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.62" fill="#1E293B">次类：0.48 s_loc · (p_sec)^0.75 · √q24 (&lt;0.25)</text>
+  <text x="166.1" y="55.6" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.72" font-weight="700" fill="#7F1D1D">零 @0.25 / Best-F1 次类误检 · 尾部保序</text>
+  <text x="166.1" y="59.4" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.68" fill="#7F1D1D">严格单框 1Cls 同步跃升至 80.506</text>
+
+  <rect x="144.8" y="65.0" width="42.7" height="15.4" rx="1.8" fill="#1B365D" stroke="#0F172A" stroke-width="0.45"/>
+  <text x="166.1" y="70.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.05" font-weight="700" fill="#FFFFFF">M6 (Ours) 最终定位与分类输出</text>
+  <text x="166.1" y="74.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="2.05" font-weight="700" fill="#5EEAD4">五折 OOF 85.844  |  1Cls 80.506</text>
+  <text x="166.1" y="78.4" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="1.68" fill="#E2E8F0">mAP@50:95 0.8257 · 恶性 AP@50 0.9438</text>
+
+  <!-- Routing Arrows -->
+  <path d="M 22.2 33 L 25.0 33 L 25.0 20 L 27.7 20" fill="none" stroke="#334155" stroke-width="0.55" marker-end="url(#arr)"/>
+  <path d="M 22.2 38 L 27.7 38" fill="none" stroke="#334155" stroke-width="0.55" marker-end="url(#arr)"/>
+  <path d="M 22.2 44 L 25.0 44 L 25.0 57 L 27.7 57" fill="none" stroke="#334155" stroke-width="0.55" marker-end="url(#arr)"/>
+  <path d="M 22.2 48 L 25.0 48 L 25.0 73 L 27.7 73" fill="none" stroke="#334155" stroke-width="0.55" marker-end="url(#arr)"/>
+
+  <!-- 4 streams into Epistemic Voting -->
+  <path d="M 54.0 20 L 57.4 20" fill="none" stroke="#1D4ED8" stroke-width="0.55" marker-end="url(#arrB)"/>
+  <path d="M 54.0 38 L 55.8 38 L 55.8 25 L 57.4 25" fill="none" stroke="#1D4ED8" stroke-width="0.55" marker-end="url(#arrB)"/>
+  <path d="M 54.0 57 L 55.8 57 L 55.8 30 L 57.4 30" fill="none" stroke="#0D9488" stroke-width="0.55" marker-end="url(#arrT)"/>
+  <path d="M 54.0 73 L 55.8 73 L 55.8 35 L 57.4 35" fill="none" stroke="#0D9488" stroke-width="0.55" marker-end="url(#arrT)"/>
+
+  <!-- Voting down to p_det_tri & q24, and right to Stage 2 -->
+  <path d="M 71.1 40.5 L 71.1 44.6" fill="none" stroke="#0D9488" stroke-width="0.55" marker-end="url(#arrT)"/>
+  <path d="M 84.4 20 L 90.4 20" fill="none" stroke="#334155" stroke-width="0.6" marker-end="url(#arr)"/>
+  <path d="M 84.4 27 L 87.2 27 L 87.2 52 L 90.4 52" fill="none" stroke="#334155" stroke-width="0.6" marker-end="url(#arr)"/>
+
+  <!-- Stage 2 into Fusion -->
+  <path d="M 138.2 20 L 144.4 20" fill="none" stroke="#334155" stroke-width="0.6" marker-end="url(#arr)"/>
+  <path d="M 138.2 52 L 140.8 52 L 140.8 25.5 L 144.4 25.5" fill="none" stroke="#334155" stroke-width="0.6" marker-end="url(#arr)"/>
+
+  <!-- Dashed bypass for p_det_tri and q24 into Fusion & cmSafeDual -->
+  <path d="M 84.4 64 L 87.0 64 L 87.0 82.0 L 141.3 82.0 L 141.3 49.0 L 144.4 49.0" fill="none" stroke="#0D9488" stroke-width="0.55" stroke-dasharray="1.5,0.9" marker-end="url(#arrT)"/>
+  <path d="M 141.3 49.0 L 141.3 29.5 L 144.4 29.5" fill="none" stroke="#0D9488" stroke-width="0.5" stroke-dasharray="1.5,0.9" marker-end="url(#arrT)"/>
+
+  <!-- Zone 4 vertical flow -->
+  <path d="M 166.1 34.0 L 166.1 37.0" fill="none" stroke="#334155" stroke-width="0.6" marker-end="url(#arr)"/>
+  <path d="M 166.1 61.6 L 166.1 64.6" fill="none" stroke="#334155" stroke-width="0.6" marker-end="url(#arr)"/>
+</svg>

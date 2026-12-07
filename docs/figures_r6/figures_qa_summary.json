@@ -1,0 +1,417 @@
+{
+  "dataset": "Dataset A",
+  "evaluation": {
+    "images": 637,
+    "groups": 625,
+    "folds": 5,
+    "frozen_seed_boxes": 1928
+  },
+  "figures": [
+    {
+      "figure": "fig1_r6_architecture",
+      "size_inches": [
+        13.0,
+        5.2
+      ],
+      "png_size_px": [
+        7800,
+        3120
+      ],
+      "png_dpi": 600,
+      "pdf_bytes": 107292,
+      "png_bytes": 1103188,
+      "collision": {
+        "verdict": "PASS",
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 44,
+        "contained_image_overlays": 0
+      },
+      "alignment": {
+        "verdict": "NOT APPLICABLE"
+      },
+      "text": {
+        "verdict": "PASS",
+        "minimum_pt": 8.35,
+        "below_5pt": 0,
+        "below_6_5pt": 0
+      }
+    },
+    {
+      "figure": "fig2_r0_to_e5a_progression",
+      "size_inches": [
+        11.5,
+        4.6
+      ],
+      "png_size_px": [
+        6900,
+        2760
+      ],
+      "png_dpi": 600,
+      "pdf_bytes": 50774,
+      "png_bytes": 869099,
+      "collision": {
+        "verdict": "PASS",
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 0,
+        "contained_image_overlays": 0
+      },
+      "alignment": {
+        "verdict": "PASS",
+        "tolerance_pt": 1.5,
+        "gutter_tolerance_pt": 1.5
+      },
+      "text": {
+        "verdict": "PASS",
+        "minimum_pt": 8.2,
+        "below_5pt": 0,
+        "below_6_5pt": 0
+      }
+    },
+    {
+      "figure": "fig3_epistemic_ablation_forest",
+      "size_inches": [
+        12.0,
+        5.2
+      ],
+      "png_size_px": [
+        7200,
+        3120
+      ],
+      "png_dpi": 600,
+      "pdf_bytes": 90442,
+      "png_bytes": 1034815,
+      "collision": {
+        "verdict": "PASS",
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 5,
+        "contained_image_overlays": 0
+      },
+      "alignment": {
+        "verdict": "PASS",
+        "tolerance_pt": 1.5,
+        "gutter_tolerance_pt": 1.5
+      },
+      "text": {
+        "verdict": "PASS",
+        "minimum_pt": 8.05,
+        "below_5pt": 0,
+        "below_6_5pt": 0
+      }
+    },
+    {
+      "figure": "fig4_stage2_anat4zone_calibration",
+      "size_inches": [
+        11.5,
+        4.6
+      ],
+      "png_size_px": [
+        6900,
+        2760
+      ],
+      "png_dpi": 600,
+      "pdf_bytes": 64133,
+      "png_bytes": 919931,
+      "collision": {
+        "verdict": "PASS",
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 4,
+        "contained_image_overlays": 0
+      },
+      "alignment": {
+        "verdict": "PASS",
+        "tolerance_pt": 1.5,
+        "gutter_tolerance_pt": 1.5
+      },
+      "text": {
+        "verdict": "PASS",
+        "minimum_pt": 8.05,
+        "below_5pt": 0,
+        "below_6_5pt": 0
+      }
+    },
+    {
+      "figure": "fig5_subgroup_fold_cm_r6",
+      "size_inches": [
+        12.8,
+        4.4
+      ],
+      "png_size_px": [
+        7680,
+        2640
+      ],
+      "png_dpi": 600,
+      "pdf_bytes": 48517,
+      "png_bytes": 812492,
+      "collision": {
+        "verdict": "PASS",
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 45,
+        "contained_image_overlays": 0
+      },
+      "alignment": {
+        "verdict": "PASS",
+        "tolerance_pt": 1.5,
+        "gutter_tolerance_pt": 1.5
+      },
+      "text": {
+        "verdict": "PASS",
+        "minimum_pt": 7.8,
+        "below_5pt": 0,
+        "below_6_5pt": 0
+      }
+    },
+    {
+      "figure": "fig6_clinical_r5ab_vs_e5a_cases",
+      "size_inches": [
+        12.6,
+        6.4
+      ],
+      "png_size_px": [
+        7560,
+        3840
+      ],
+      "png_dpi": 600,
+      "pdf_bytes": 1469769,
+      "png_bytes": 2416596,
+      "collision": {
+        "verdict": "PASS",
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 24,
+        "contained_image_overlays": 0
+      },
+      "alignment": {
+        "verdict": "PASS",
+        "tolerance_pt": 1.5,
+        "gutter_tolerance_pt": 1.5
+      },
+      "text": {
+        "verdict": "PASS",
+        "minimum_pt": 8.3,
+        "below_5pt": 0,
+        "below_6_5pt": 0
+      }
+    }
+  ],
+  "calibration": {
+    "cohort_images": 637,
+    "malignant": 138,
+    "equal_width_bins": 10,
+    "old": {
+      "brier": 0.04657659624087654,
+      "ece": 0.03398058791549839
+    },
+    "new": {
+      "brier": 0.05053401393421426,
+      "ece": 0.03923045519960158
+    }
+  },
+  "confusion": {
+    "threshold": 0.37237237237237236,
+    "cm_best_f1": [
+      [
+        486,
+        18,
+        5
+      ],
+      [
+        11,
+        119,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "cm25": [
+      [
+        486,
+        18,
+        5
+      ],
+      [
+        12,
+        119,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "secondary_at_thresholds": {
+      "cm25": 0,
+      "best_f1_cm": 0,
+      "best_f1_pr": 0
+    }
+  },
+  "clinical": {
+    "selection_cohort": 637,
+    "high_iou_malignant_as_benign_pool": 9,
+    "selection_unit": "one case per duplicate-isolated group",
+    "cases": [
+      {
+        "group": "G530",
+        "truth": 1,
+        "primary": 1,
+        "old_iou": 0.9588367779436414,
+        "new_iou": 0.9692178592203685,
+        "e2_iou": 0.9494540666242195,
+        "p_old": 0.32619200670321213,
+        "p_new": 0.5284169359671735,
+        "tail": 0.249,
+        "panel": "a",
+        "label": "恶性类别纠正",
+        "visible_crop_xyxy_px": [
+          333,
+          149,
+          1125,
+          733
+        ]
+      },
+      {
+        "group": "G578",
+        "truth": 1,
+        "primary": 1,
+        "old_iou": 0.5908321951472422,
+        "new_iou": 0.8909335695828692,
+        "e2_iou": 0.5935224451781909,
+        "p_old": 0.6793125035402171,
+        "p_new": 0.5240751115914563,
+        "tail": 0.17281651487823582,
+        "panel": "b",
+        "label": "恶性框更接近标注",
+        "visible_crop_xyxy_px": [
+          192,
+          48,
+          832,
+          473
+        ]
+      },
+      {
+        "group": "G251",
+        "truth": 0,
+        "primary": 0,
+        "old_iou": 0.7420214204827604,
+        "new_iou": 0.9356835866197786,
+        "e2_iou": 0.8499147044544325,
+        "p_old": 0.018896263302272075,
+        "p_new": 0.027433199781945725,
+        "tail": 0.027955620376226533,
+        "panel": "c",
+        "label": "良性框更接近标注",
+        "visible_crop_xyxy_px": [
+          84,
+          139,
+          420,
+          293
+        ]
+      },
+      {
+        "group": "G312",
+        "truth": 0,
+        "primary": 0,
+        "old_iou": 0.7587944920048794,
+        "new_iou": 0.9441286096490262,
+        "e2_iou": 0.9098502240251162,
+        "p_old": 0.3713796447045987,
+        "p_new": 0.3466802694072749,
+        "tail": 0.17744465163580977,
+        "panel": "d",
+        "label": "定位改善",
+        "visible_crop_xyxy_px": [
+          100,
+          85,
+          668,
+          356
+        ]
+      },
+      {
+        "group": "G600",
+        "truth": 1,
+        "primary": 0,
+        "old_iou": 0.9621290412667506,
+        "new_iou": 0.9744314057274627,
+        "e2_iou": 0.9650580450234668,
+        "p_old": 0.031067563374806408,
+        "p_new": 0.056237226527637345,
+        "tail": 0.05267338340685749,
+        "panel": "e",
+        "label": "定位准确 · 恶性误判良性",
+        "visible_crop_xyxy_px": [
+          282,
+          61,
+          752,
+          289
+        ]
+      },
+      {
+        "group": "G604",
+        "truth": 1,
+        "primary": 0,
+        "old_iou": 0.9544728311565479,
+        "new_iou": 0.9661959923719893,
+        "e2_iou": 0.9579425268166579,
+        "p_old": 0.047778965392125554,
+        "p_new": 0.0835658986816654,
+        "tail": 0.06978996674707355,
+        "panel": "f",
+        "label": "定位准确 · 恶性误判良性",
+        "visible_crop_xyxy_px": [
+          171,
+          124,
+          515,
+          291
+        ]
+      },
+      {
+        "group": "G506",
+        "truth": 1,
+        "primary": 0,
+        "old_iou": 0.9417399501531708,
+        "new_iou": 0.9570709222952899,
+        "e2_iou": 0.9435937290982818,
+        "p_old": 0.1329270948696898,
+        "p_new": 0.14058493340278475,
+        "tail": 0.10608029057248582,
+        "panel": "g",
+        "label": "定位准确 · 恶性误判良性",
+        "visible_crop_xyxy_px": [
+          120,
+          222,
+          979,
+          641
+        ]
+      },
+      {
+        "group": "G570",
+        "truth": 1,
+        "primary": 0,
+        "old_iou": 0.0,
+        "new_iou": 0.0,
+        "e2_iou": 0.0,
+        "p_old": 0.13333062296482995,
+        "p_new": 0.23100569411836452,
+        "tail": 0.09090841156966283,
+        "panel": "h",
+        "label": "恶性 Top-1 定位遗漏",
+        "visible_crop_xyxy_px": [
+          101,
+          118,
+          664,
+          501
+        ]
+      }
+    ],
+    "malignant_top1_rescues_with_correct_primary_class": 0,
+    "morphology": "Source annotations contain boxes and binary classes. No BI-RADS grade is asserted."
+  }
+}

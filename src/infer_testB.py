@@ -1,66 +1,36 @@
 #!/usr/bin/env python3
-"""
-ISICDM 2026 Challenge 2 (乳腺超声结节识别与良恶性分类) — Official End-to-End Inference & Export Pipeline.
+"""R6 Champion inference and official Challenge 2 export.
 
-Architecture (Frozen Champion `R5ab`, Dataset A 5-Fold Fixed-Epoch OOF Official Score = 84.044):
-  1. Stage 1 Cross-Paradigm Multi-Scale Ensemble (5 Folds x 2 Architectures, fixed 80-ep last.pt):
-       - YOLOv8m-640 (anchor-free C2f local sub-pixel DFL regressor)
-       - RT-DETR-l-640 (HGNetv2 + AIFI + 6-layer deformable Transformer continuous query decoder;
-         uniform background query floor filtered at det_conf >= 0.025)
-       - Base views (640 x {orig, fliplr}) -> Two-tier Core-Refined WBF (cluster_iou=0.55, core_iou=0.68, power=2.0)
-       - Pre-NMS / Pre-TopK continuous 2-class probabilities at 640 x {orig, fliplr} -> Cluster-Max 2-Class p_det
-       - Multi-scale {576, 704} x {orig, fliplr} -> Decoupled Pure Coordinate Refinement (IoU>=0.65, power=2.0)
-       - Zero-Training Multi-View Geometric Consensus q_matched (IoU-Net principle, mean IoU across matched views)
-  2. Stage 2 Dual-Perspective Context-Aware Classification (5 Folds x 2 Branches, fixed EMA x hflip TTA):
-       - Branch A: ConvNeXt-Small Tight (3-ch RGB 384x384 tight lesion crop, fixed 25-ep EMA)
-       - Branch B: ConvNeXt-Small 4-ch BoxMask Context (4-ch [R,G,B,BoxMask] 384x384 asymmetric ultrasound crop
-         capturing peritumoral halo + posterior acoustic shadowing, fixed 30-ep EMA; LA-Net / FMRNet principle)
-       - Zero-parameter equal fusion: p_s2 = 0.5*p_tight + 0.5*p_mask; p_fuse = 0.5*p_s2 + 0.5*p_det
-  3. Operating-Point-Consistent Bayesian Tail Calibration + Geometric Consensus Ranking (cmSafeDual + R5a):
-       - Primary class (cid = 1 if p_fuse >= 0.50 else 0): score_prim = clip(s_loc * p_prim * sqrt(q_matched), 0, 1)
-       - Secondary class (1 - cid): score_sec = clip(0.48 * s_loc * p_sec * sqrt(q_matched), 0, 0.249)
-         (strictly < 0.25 and < Best-F1 threshold -> zero duplicate-box FPs in ConfusionMatrix@0.25 & @Best-F1!)
+Run with the standalone weights directory, for example::
 
-Usage Examples:
-  # 1. Official Dataset B inference (using standalone submission weights/ folder):
-  python src/infer_testB.py \\
-      --test-dir /path/to/datasetB/images \\
-      --out-dir ./outputs/submission_testB \\
-      --weights-root ./weights \\
-      --mode primary --save-vis
+    python src/infer_testB.py --test-dir /path/to/images --out-dir predictions \
+        --weights-root ./weights --device cuda:0 --mode primary
 
-  # 2. Official Dataset B inference (inside development workspace):
-  python src/infer_testB.py \\
-      --test-dir datasetB_测试集及提交须知与评分细则/datasetB_测试集及提交须知与评分细则/images \\
-      --out-dir outputs/sub_champion_r5ab_testB \\
-      --mode primary --save-vis
-
-  # 3. Full 637-image single-fold OOF replay audit on Dataset A:
-  python src/infer_testB.py \\
-      --test-dir datasetA_train/images \\
-      --out-dir outputs/replay_audit_r5ab \\
-      --fold-map-csv splits/splits_5fold.csv \\
-      --mode primary
+Use --fold-map-csv for one held-out fold per image. Otherwise inference uses
+all five folds, with an independent six-view variance estimate per checkpoint.
 """
 
 import argparse
 import csv
-import hashlib
 import json
 import os
-import sys
 import time
+from collections import defaultdict
+from dataclasses import dataclass
+
+# Prevent optional update checks even when the environment has network access.
+os.environ["YOLO_OFFLINE"] = "1"
+os.environ["NO_ALBUMENTATIONS_UPDATE"] = "1"
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
 import cv2
 import numpy as np
 import torch
 from ultralytics import YOLO
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
-if SCRIPT_DIR not in sys.path:
-    sys.path.insert(0, SCRIPT_DIR)
-
+from dfine_infer import (
+    DFINE_FLOOR, VIEWS, box_to_xyxy, cast_state_dict_float32, extract_dfine_views, inference_tf32, xyxy_to_box,
+)
 from eval_det import compute_iou_matrix, xywh_norm_to_xyxy_px
 from eval_fliplr_tta import (
     cluster_max_2cls,
@@ -68,12 +38,39 @@ from eval_fliplr_tta import (
     run_yolo_predict_flipped,
 )
 from eval_prenms_fusion import extract_raw_prenms_anchors_batch
+from export_r6_submission_weights import sha256_file
+from stage2_anat4zone import load_anatomical_classifier, predict_anat4zone
 from train_stage2_cls import SpecialistClassifier, deduplicate_stage1_boxes, predict_probs
 from train_stage2_multitask_refiner import MultiTaskROIRefinerNet, predict_multitask_roi
 
 IMG_EXTS = (".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff")
 CSV_HEADER = ["image_id", "class_id", "xc", "yc", "bw", "bh", "score"]
 RTDETR_BG_FLOOR = 0.025
+BACKBONE = "convnext_small.fb_in22k_ft_in1k_384"
+DETECTOR_STREAMS = ("yv8m", "rtdetr", "s2026:dfinel", "s20270:dfinel")
+STAGE2_BRANCHES = ("s2_tight", "s2_mask", "e4v2a_cnx", "e4v2b_swin")
+WEIGHT_LAYOUT = {
+    "yv8m": ("yolov8m", "fold_{fold}.pt"),
+    "rtdetr": ("rtdetr_l", "fold_{fold}.pt"),
+    "s2026:dfinel": ("dfinel_s2026", "fold_{fold}_ema.pt"),
+    "s20270:dfinel": ("dfinel_s20270", "fold_{fold}_ema.pt"),
+    "s2_tight": ("s2_convnext_tight", "fold_{fold}_ema.pt"),
+    "s2_mask": ("s2_convnext_boxmask", "fold_{fold}_ema.pt"),
+    "e4v2a_cnx": ("s2_e4v2a_cnx", "fold_{fold}_ema.pt"),
+    "e4v2b_swin": ("s2_e4v2b_swin", "fold_{fold}_ema.pt"),
+}
+# E5-A results JSON, bias_calibration["E5a_4Stream_SepSeeds_SymEpistemic"].
+# Signed GT-minus-predicted edges in pixels (left, top, right, bottom).
+# Each median was fitted outside its held-out fold.
+FOLD_MEDIAN_RESIDUAL_PX = (
+    (1.365996608441094, 0.2998190943620719, 0.6762482090144886, -0.1058954398147609),
+    (1.4654589161064466, 0.3159752698043563, 0.8147039157025517, -0.11351744833665034),
+    (1.5014663245204076, 0.3367265047471313, 0.7998235442795192, -0.3181286860168555),
+    (1.5086102069325449, 0.32338893393442447, 0.6027092890928145, -0.0915552066547316),
+    (1.4562157985969009, 0.32785814340336916, 0.6352603740701426, -0.0864811769433178),
+)
+# 0.5 times the mean gives (+0.7298, +0.1604, +0.3529, -0.0716) px.
+MEAN_MEDIAN_RESIDUAL_PX = (1.4595495709194788, 0.32075358925027064, 0.7057490664319033, -0.14311559155326323)
 
 
 def extract_rtdetr_raw_queries_batch(rtdetr_model, img_paths, imgsz=640, flipped=False, device="cuda"):
@@ -203,38 +200,9 @@ def refine_box_coords(base_box, aux_view_lists, w, h, match_iou=0.65, power=2.0,
     return [xc_c, yc_c, bw_c, bh_c]
 
 
-def sha256_file(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def cast_state_dict_float32(state_dict):
-    """Ensure FP16-compressed checkpoints load seamlessly in FP32 without precision surprises."""
-    return {k: (v.float() if torch.is_floating_point(v) else v) for k, v in state_dict.items()}
-
-
 def wbf_multi_view(view_box_lists, w, h, iou_thr=0.55):
     """Standard N-view confidence-weighted box fusion (retained for unit tests & backward compatibility)."""
     return wbf_core_refined(view_box_lists, w, h, cluster_iou=iou_thr, core_iou=0.0, coord_power=1.0)
-
-
-def compute_q_matched(final_bbox, all_view_lists, w, h, match_iou=0.55):
-    """Zero-training multi-view geometric consensus score: mean IoU across all views detecting this nodule."""
-    f_xy = xywh_norm_to_xyxy_px(final_bbox, w, h)[None, :]
-    ious = []
-    for bl in all_view_lists:
-        best_i = 0.0
-        for cand in bl:
-            c_xy = xywh_norm_to_xyxy_px(cand["bbox"], w, h)[None, :]
-            iou = float(compute_iou_matrix(f_xy, c_xy)[0, 0])
-            if iou >= match_iou and iou > best_i:
-                best_i = iou
-        if best_i > 0.0:
-            ious.append(best_i)
-    return float(np.mean(ious)) if ious else 0.50
 
 
 def run_yolo_predict_orig(weight_p, img_paths, imgsz=640, device=0):
@@ -274,49 +242,11 @@ def run_yolo_predict_orig(weight_p, img_paths, imgsz=640, device=0):
 
 
 def resolve_weight_path(weights_root, kind, fold):
-    """
-    Resolve checkpoint paths transparently across BOTH:
-      - Standalone submission layout: <weights_root>/{yolov8m,rtdetr_l,s2_convnext_tight,s2_convnext_boxmask}/fold_{k}.pt
-      - Development workspace layout: outputs/{yolov8m_640_last80,rtdetr_l_640_last80,s2_convnexts_tight,round5b_roi_refiner}/weights/...
-    """
-    candidates = []
-    if weights_root:
-        if kind == "yv8m":
-            candidates += [
-                os.path.join(weights_root, "yolov8m", f"fold_{fold}.pt"),
-                os.path.join(weights_root, "yolov8m_640_last80", "weights", f"fold_{fold}", "weights", "last.pt"),
-            ]
-        elif kind == "rtdetr":
-            candidates += [
-                os.path.join(weights_root, "rtdetr_l", f"fold_{fold}.pt"),
-                os.path.join(weights_root, "rtdetr_l_640_last80", "weights", f"fold_{fold}", "weights", "last.pt"),
-            ]
-        elif kind == "s2_tight":
-            candidates += [
-                os.path.join(weights_root, "s2_convnext_tight", f"fold_{fold}_ema.pt"),
-                os.path.join(weights_root, "s2_convnexts_tight", "weights", f"fold_{fold}_ema.pt"),
-            ]
-        elif kind == "s2_mask":
-            candidates += [
-                os.path.join(weights_root, "s2_convnext_boxmask", f"fold_{fold}_ema.pt"),
-                os.path.join(weights_root, "round5b_roi_refiner", "weights", f"fold_{fold}_ema.pt"),
-            ]
-
-    # Fallback to project-relative outputs/ directory
-    out_root = os.path.join(PROJECT_ROOT, "outputs")
-    if kind == "yv8m":
-        candidates.append(os.path.join(out_root, "yolov8m_640_last80", "weights", f"fold_{fold}", "weights", "last.pt"))
-    elif kind == "rtdetr":
-        candidates.append(os.path.join(out_root, "rtdetr_l_640_last80", "weights", f"fold_{fold}", "weights", "last.pt"))
-    elif kind == "s2_tight":
-        candidates.append(os.path.join(out_root, "s2_convnexts_tight", "weights", f"fold_{fold}_ema.pt"))
-    elif kind == "s2_mask":
-        candidates.append(os.path.join(out_root, "round5b_roi_refiner", "weights", f"fold_{fold}_ema.pt"))
-
-    for p in candidates:
-        if os.path.isfile(p):
-            return p
-    raise FileNotFoundError(f"Missing weight for {kind} fold {fold}. Checked: {candidates}")
+    folder, filename = WEIGHT_LAYOUT[kind]
+    path = os.path.join(weights_root, folder, filename.format(fold=fold))
+    if not os.path.isfile(path):
+        raise FileNotFoundError(f"Missing {kind} fold {fold} checkpoint: {path}")
+    return path
 
 
 def validate_csv_on_disk(csv_path, expected_image_ids):
@@ -602,263 +532,451 @@ def validate_and_export(
     return summary
 
 
+def match_views(ref, view_lists, w, h):
+    """Pick the first highest-IoU match per view at the E5-A IoU threshold."""
+    anchor = xywh_norm_to_xyxy_px(ref, w, h)[None]
+    matches = []
+    for view in view_lists:
+        if not view:
+            continue
+        edges = np.array([xywh_norm_to_xyxy_px(box["bbox"], w, h) for box in view])
+        ious = compute_iou_matrix(anchor, edges)[0]
+        index = int(np.argmax(ious))
+        if ious[index] >= 0.55:
+            matches.append(view[index])
+    return matches
+
+
+def pixel_variance(w, h):
+    return np.square(1.0 / np.array([w, h, w, h], dtype=float)) / 12.0
+
+
+@dataclass
+class Stream:
+    mean: np.ndarray
+    tau2: np.ndarray
+    strength: float
+    n: int
+
+
+def describe_streams(matches, w, h):
+    """Estimate epistemic scatter over the TTA views of each individual checkpoint."""
+    floor = pixel_variance(w, h)
+    streams = {}
+    aleatoric_samples = []
+    for (family, fold), views in matches.items():
+        if not views:
+            continue
+        edges = box_to_xyxy(np.asarray([view["bbox"] for view in views], dtype=float))
+        confidence = np.square([view["s_loc"] for view in views])
+        weights = confidence[:, None]
+        if family.endswith(":dfinel"):
+            native = np.square([view["fdr_edge_std_image"] for view in views])
+            weights = weights / (native + floor)
+            aleatoric_samples.extend(zip(confidence, native))
+        total = weights.sum(axis=0)
+        mean = (weights * edges).sum(axis=0) / total
+        tau2 = (weights * (edges - mean) ** 2).sum(axis=0) / total
+        streams[family, fold] = Stream(mean, tau2, float(confidence.sum()), len(views))
+    replicated = [stream.tau2 for stream in streams.values() if stream.n > 1]
+    borrowed = np.mean(replicated, axis=0) if replicated else np.zeros(4)
+    for stream in streams.values():
+        if stream.n == 1:
+            stream.tau2 = borrowed
+    shared = np.zeros(4)
+    if aleatoric_samples:
+        weights, values = zip(*aleatoric_samples)
+        shared = np.average(values, axis=0, weights=weights)
+    return streams, shared
+
+
+def box_from_edges(edges, fallback):
+    bounded = np.clip(edges, 0, 1)
+    if np.all(bounded[2:] - bounded[:2] > 1e-4):
+        return xyxy_to_box(bounded).tolist()
+    return fallback
+
+
+def vote(ref, streams, w, h, *, shared=0.0):
+    if not streams:
+        return ref, {}
+    means = np.array([stream.mean for stream in streams.values()])
+    floor = pixel_variance(w, h)
+    weights = np.array([stream.strength / (stream.tau2 + shared + floor)
+                        for stream in streams.values()])
+    weights /= weights.sum(axis=0)
+    return box_from_edges((means * weights).sum(axis=0), ref), dict(zip(streams, weights))
+
+
+def dedup_voted_candidates(items, img_meta, iou_thr=0.55):
+    """Apply the E5-A localization-ranked NMS and its deterministic tie breaks."""
+    by_filename = defaultdict(list)
+    for item in items:
+        by_filename[item["filename"]].append(item)
+    kept = []
+    collapsed_images = 0
+    for fn, candidates in sorted(by_filename.items()):
+        ranked = sorted(candidates, key=lambda item: (
+            -item["s_loc"], -item.get("q_bal3", item["q_matched"]), tuple(item["ref_bbox"]),
+        ))
+        w, h = img_meta[fn]["w"], img_meta[fn]["h"]
+        boxes = np.array([xywh_norm_to_xyxy_px(item["ref_bbox"], w, h) for item in ranked])
+        ious = compute_iou_matrix(boxes, boxes)
+        survivors = []
+        for index, item in enumerate(ranked):
+            if not np.any(ious[index, survivors] >= iou_thr):
+                survivors.append(index)
+                kept.append(item)
+        collapsed_images += len(survivors) < len(ranked)
+    return kept, {
+        "candidates_before": len(items),
+        "candidates_after": len(kept),
+        "removed_candidates": len(items) - len(kept),
+        "images_with_collapsed_duplicates": collapsed_images,
+    }
+
+
+def pack_quality_views(views, w, h):
+    edges, offsets = [], []
+    for view in views:
+        if view:
+            offsets.append(len(edges))
+            edges.extend(xywh_norm_to_xyxy_px(box["bbox"], w, h) for box in view)
+    return np.asarray(edges, dtype=float).reshape(-1, 4), offsets
+
+
+def matched_ious(anchor, packed):
+    edges, offsets = packed
+    if not offsets:
+        return np.empty(0)
+    maxima = np.maximum.reduceat(compute_iou_matrix(anchor, edges)[0], offsets)
+    return maxima[maxima >= 0.55]
+
+
+def matched_probabilities(anchor, raw_views):
+    """Use per-class cluster maxima within each qualified D-FINE raw view."""
+    probabilities = []
+    for boxes, scores in raw_views:
+        overlap = compute_iou_matrix(anchor, boxes)[0] >= 0.55
+        if overlap.any():
+            p0, p1 = scores[overlap].max(axis=0).astype(float)
+            if max(p0, p1) >= DFINE_FLOOR:
+                probabilities.append(float(p1 / (p0 + p1 + 1e-8)))
+    return probabilities
+
+
 def emit_calibrated_predictions(box_items, p_s2_arr, mode="primary"):
-    """
-    Apply zero-parameter 50/50 fusion + Round 5a geometric consensus ranking (q_matched^0.5)
-    + Operating-Point-Consistent Bayesian Tail Calibration (cmSafeDual: c_sec < 0.25).
-    """
-    final_preds = {}
-    for b, p_cls in zip(box_items, p_s2_arr):
-        fn = b["filename"]
-        if fn not in final_preds:
-            final_preds[fn] = []
-        pf = 0.5 * float(p_cls) + 0.5 * float(b["p_det"])
-        cid = 1 if pf >= 0.50 else 0
-        p_prim = pf if cid == 1 else (1.0 - pf)
-        p_sec = 1.0 - p_prim
-        q_mult = float(b["q_matched"]) ** 0.5
-        c_prim = float(np.clip(b["s_loc"] * p_prim * q_mult, 0.0, 1.0))
-        bx = b["ref_bbox"]
-        if c_prim >= 0.001:
-            final_preds[fn].append({"cls": cid, "bbox": bx, "conf": c_prim})
-        if mode in ("primary", "primary_lite"):
-            c_sec = float(np.clip(0.48 * b["s_loc"] * p_sec * q_mult, 0.0, 0.249))
-            if c_sec >= 0.001:
-                final_preds[fn].append({"cls": 1 - cid, "bbox": bx, "conf": c_sec})
+    beta, dual = {"primary": (0.75, True), "primary_1cls": (1.0, False)}[mode]
+    final_preds = defaultdict(list)
+    for box, p_cls in zip(box_items, p_s2_arr, strict=True):
+        pf = 0.60 * float(box["p_det_tri_bag"]) + 0.40 * float(p_cls)
+        cid = int(pf >= 0.50)
+        p_prim = pf if cid == 1 else 1.0 - pf
+        q_mult = np.sqrt(box["q_matched"])
+        score = float(np.clip(box["s_loc"] * np.power(p_prim, beta) * q_mult, 0.0, 1.0))
+        preds = final_preds[box["filename"]]
+        preds.append({"cls": cid, "bbox": box["ref_bbox"], "conf": score})
+        if dual:
+            score = float(np.clip(0.48 * box["s_loc"] * np.power(1.0 - p_prim, beta) * q_mult, 0.0, 0.249))
+            preds.append({"cls": 1 - cid, "bbox": box["ref_bbox"], "conf": score})
     return final_preds
 
 
-def run_stage1_extract_for_subset(fold, sub_fns, test_dir, img_meta, weights_root, device, weight_audit):
-    """Extract YOLOv8m + RT-DETR-l base (640), aux (576/704), and pre-NMS/pre-TopK raw views for `sub_fns`."""
-    sub_paths = [os.path.join(test_dir, fn) for fn in sub_fns]
-    base_v = {fn: [] for fn in sub_fns}
-    aux_v = {fn: [] for fn in sub_fns}
-    raw_v = {fn: [] for fn in sub_fns}
-
-    for mkind, mtype in (("yv8m", "yolo"), ("rtdetr", "rtdetr")):
-        wp = resolve_weight_path(weights_root, mkind, fold)
-        weight_audit["stage1"].append({"arch": mkind, "fold": fold, "path": wp, "sha256": sha256_file(wp)})
-        print(f"  [Stage 1] Fold {fold} {mkind} (640 + 576/704 x orig/fliplr) on {len(sub_fns)} imgs...")
-
-        po = run_yolo_predict_orig(wp, sub_paths, imgsz=640, device=0 if device.type == "cuda" else "cpu")
-        pf = run_yolo_predict_flipped(wp, sub_paths, imgsz=640, device=0 if device.type == "cuda" else "cpu")
-        for fn in sub_fns:
+def extract_legacy_views(weight_path, kind, image_paths, img_meta, device_str):
+    views = {os.path.basename(path): [] for path in image_paths}
+    raw = {fn: [] for fn in views}
+    floor = RTDETR_BG_FLOOR if kind == "rtdetr" else 0.0
+    for size, flipped in VIEWS:
+        predict = run_yolo_predict_flipped if flipped else run_yolo_predict_orig
+        predictions = predict(weight_path, image_paths, imgsz=size, device=device_str)
+        for fn in views:
             w, h = img_meta[fn]["w"], img_meta[fn]["h"]
-            d_o = deduplicate_stage1_boxes(po[fn], w, h, iou_thr=0.55)
-            d_f = deduplicate_stage1_boxes(pf[fn], w, h, iou_thr=0.55)
-            if mtype == "rtdetr":
-                d_o = [b for b in d_o if b.get("det_conf", b["s_loc"]) >= RTDETR_BG_FLOOR]
-                d_f = [b for b in d_f if b.get("det_conf", b["s_loc"]) >= RTDETR_BG_FLOOR]
-            base_v[fn].extend([d_o, d_f])
+            dedup = deduplicate_stage1_boxes(predictions[fn], w, h, iou_thr=0.55)
+            views[fn].append([box for box in dedup if box["det_conf"] >= floor])
 
-        for aux_sz in (576, 704):
-            po_s = run_yolo_predict_orig(wp, sub_paths, imgsz=aux_sz, device=0 if device.type == "cuda" else "cpu")
-            pf_s = run_yolo_predict_flipped(wp, sub_paths, imgsz=aux_sz, device=0 if device.type == "cuda" else "cpu")
-            for fn in sub_fns:
-                w, h = img_meta[fn]["w"], img_meta[fn]["h"]
-                d_os = deduplicate_stage1_boxes(po_s[fn], w, h, iou_thr=0.55)
-                d_fs = deduplicate_stage1_boxes(pf_s[fn], w, h, iou_thr=0.55)
-                if mtype == "rtdetr":
-                    d_os = [b for b in d_os if b.get("det_conf", b["s_loc"]) >= RTDETR_BG_FLOOR]
-                    d_fs = [b for b in d_fs if b.get("det_conf", b["s_loc"]) >= RTDETR_BG_FLOOR]
-                aux_v[fn].extend([d_os, d_fs])
+    device = torch.device(device_str)
+    detector = YOLO(weight_path)
+    detector.model.to(device).eval()
+    # Match the original extraction batch size, including LetterBox auto-shape decisions.
+    for start in range(0, len(image_paths), 16):
+        paths = image_paths[start:start + 16]
+        if kind == "rtdetr":
+            orig = extract_rtdetr_raw_queries_batch(detector, paths, device=device)
+            flipped = extract_rtdetr_raw_queries_batch(detector, paths, flipped=True, device=device)
+        else:
+            orig = extract_raw_prenms_anchors_batch(detector, paths, device=device)
+            flipped = extract_raw_prenms_anchors_flipped_batch(detector, paths, device=device)
+        for path, orig_view, flipped_view in zip(paths, orig, flipped, strict=True):
+            raw[os.path.basename(path)].extend((orig_view, flipped_view))
+    return views, raw
 
-        det = YOLO(wp)
-        det.model.to(device).eval()
-        bs = 16 if mtype == "yolo" else 12
-        for start in range(0, len(sub_fns), bs):
-            cfns = sub_fns[start : start + bs]
-            cpaths = [os.path.join(test_dir, fn) for fn in cfns]
-            if mtype == "yolo":
-                ro_b = extract_raw_prenms_anchors_batch(det, cpaths, imgsz=640, device=device)
-                rf_b = extract_raw_prenms_anchors_flipped_batch(det, cpaths, imgsz=640, device=device)
+
+_MANIFEST_CACHE = {}
+
+
+def _load_expected_manifest_hashes(weights_root):
+    root_abs = os.path.abspath(weights_root)
+    if root_abs not in _MANIFEST_CACHE:
+        manifest_path = os.path.join(root_abs, "weights_manifest.json")
+        expected = {}
+        if os.path.isfile(manifest_path):
+            with open(manifest_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            for item in data.get("files", []):
+                rel = os.path.normpath(item["path"])
+                expected[rel] = item["sha256"]
+        _MANIFEST_CACHE[root_abs] = expected
+    return _MANIFEST_CACHE[root_abs]
+
+
+def audit_checkpoint(weights_root, kind, fold, entries, label):
+    path = resolve_weight_path(weights_root, kind, fold)
+    digest = sha256_file(path)
+    expected_map = _load_expected_manifest_hashes(weights_root)
+    if expected_map:
+        rel = os.path.normpath(os.path.relpath(os.path.abspath(path), os.path.abspath(weights_root)))
+        if rel not in expected_map:
+            raise ValueError(f"Checkpoint {rel} missing from weights_manifest.json")
+        if expected_map[rel] != digest:
+            raise ValueError(f"Checkpoint SHA-256 mismatch for {rel}: expected {expected_map[rel]}, got {digest}")
+    entries.append({label: kind, "fold": fold, "path": path, "sha256": digest})
+    return path
+
+
+def run_stage1_extract_for_subset(folds, image_paths, img_meta, weights_root, device_str, entries):
+    # Family-major order preserves the original four-stream order in OOF replay.
+    views_by_stream, raw_by_stream = {}, {}
+    for kind in DETECTOR_STREAMS:
+        for fold in folds:
+            weight_path = audit_checkpoint(weights_root, kind, fold, entries, "arch")
+            print(f"  [Stage 1] Fold {fold} {kind} on {len(image_paths)} images", flush=True)
+            if kind.endswith(":dfinel"):
+                views, raw = extract_dfine_views(weight_path, image_paths, img_meta, torch.device(device_str))
             else:
-                ro_b = extract_rtdetr_raw_queries_batch(det, cpaths, imgsz=640, flipped=False, device=device)
-                rf_b = extract_rtdetr_raw_queries_batch(det, cpaths, imgsz=640, flipped=True, device=device)
-            for fn, ro, rf in zip(cfns, ro_b, rf_b):
-                raw_v[fn].extend([ro, rf])
-        del det
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-
-    return base_v, aux_v, raw_v
+                views, raw = extract_legacy_views(weight_path, kind, image_paths, img_meta, device_str)
+            views_by_stream[kind, fold], raw_by_stream[kind, fold] = views, raw
+    return views_by_stream, raw_by_stream
 
 
-def fuse_stage1_candidates(sub_fns, base_v, aux_v, raw_v, img_meta, min_export_conf=0.001):
-    """Run coreWBF + Cluster-Max 2-Class p_det + Multi-Scale Decoupled Refinement + q_matched consensus."""
-    box_items = []
-    for fn in sub_fns:
+def fuse_stage1_candidates(filenames, views_by_stream, raw_by_stream, img_meta, residual_px, min_export_conf):
+    """Build legacy seeds, vote, then recompute consensus and class scores on calibrated boxes."""
+    items = []
+    for fn in filenames:
         w, h = img_meta[fn]["w"], img_meta[fn]["h"]
-        v_lists = base_v[fn]
-        r_lists = raw_v[fn]
-        a_lists = aux_v[fn]
-        all_v = v_lists + a_lists
-        fused = wbf_core_refined(v_lists, w, h, cluster_iou=0.55, core_iou=0.68, coord_power=2.0)
-        base_mult = float(len(v_lists))  # 4.0 in 1-fold OOF replay, 20.0 in 5-fold ensemble (1:2 base:aux ratio!)
-        for b in fused:
-            # Lossless early prune: final scores are bounded above by s_loc (p <= 1, sqrt(q) <= 1),
-            # so any cluster with s_loc < min_export_conf can never survive export filtering.
-            if b["s_loc"] < min_export_conf:
+        views = {stream: images[fn] for stream, images in views_by_stream.items()}
+        legacy = [stream for stream in views if stream[0] in DETECTOR_STREAMS[:2]]
+        base = [view for stream in legacy for view in views[stream][:2]]
+        aux = [view for stream in legacy for view in views[stream][2:]]
+        raw_legacy = [view for stream in legacy for view in raw_by_stream[stream][fn]]
+        raw_dfine = [view for stream in views if stream not in legacy for view in raw_by_stream[stream][fn]]
+        packed = {
+            family: pack_quality_views([view for (kind, _), bank in views.items() if kind == family
+                                        for view in bank], w, h)
+            for family in DETECTOR_STREAMS
+        }
+        bias = None if residual_px is None else 0.5 * np.asarray(residual_px) / np.array([w, h, w, h])
+
+        seeds = wbf_core_refined(base, w, h, cluster_iou=0.55, core_iou=0.68, coord_power=2.0)
+        for seed in seeds:
+            # All final confidences are bounded by s_loc.
+            if seed["s_loc"] < min_export_conf:
                 continue
-            c_xyxy = xywh_norm_to_xyxy_px(b["bbox"], w, h)
+            anchor = xywh_norm_to_xyxy_px(seed["bbox"], w, h)
             p_dets = []
-            for rxy, rsc in r_lists:
-                p0, p1 = cluster_max_2cls(c_xyxy, rxy, rsc, iou_thr=0.55)
+            for boxes, scores in raw_legacy:
+                p0, p1 = cluster_max_2cls(anchor, boxes, scores, iou_thr=0.55)
                 p_dets.append(p1 / (p0 + p1 + 1e-8))
-            ref_b = refine_box_coords(b, a_lists, w, h, match_iou=0.65, power=2.0, base_mult=base_mult)
-            qm = compute_q_matched(ref_b, all_v, w, h, match_iou=0.55)
-            box_items.append({
-                "filename": fn,
-                **b,
-                "p_det": float(np.mean(p_dets)),
-                "ref_bbox": ref_b,
-                "q_matched": qm,
+            p_r5ab = float(np.mean(p_dets))
+            ref = refine_box_coords(seed, aux, w, h, match_iou=0.65, power=2.0, base_mult=len(base))
+            matched = {stream: match_views(ref, bank, w, h) for stream, bank in views.items()}
+            streams, _ = describe_streams(matched, w, h)
+            box, _ = vote(ref, streams, w, h, shared=0.0)
+            if bias is not None:
+                box = box_from_edges(box_to_xyxy(np.asarray(box)) + bias, box)
+
+            final_anchor = xywh_norm_to_xyxy_px(box, w, h)[None]
+            per_family = [matched_ious(final_anchor, packed[family]) for family in DETECTOR_STREAMS]
+            all_ious = np.concatenate(per_family)
+            q = float(all_ious.mean()) if len(all_ious) else 0.50
+            # The audited E5-A NMS used the balanced quality for exact s_loc ties.
+            yolo, rt, first, second = [float(v.mean()) if len(v) else 0.50 for v in per_family]
+            q_bal3 = (yolo + rt + 0.5 * (first + second)) / 3
+            dfine_probs = matched_probabilities(final_anchor, raw_dfine)
+            p_bag = float(np.mean(dfine_probs)) if dfine_probs else None
+            items.append({
+                "filename": fn, **seed, "ref_bbox": box, "q_matched": q, "q_bal3": q_bal3,
+                "p_det_r5ab": p_r5ab, "p_dfinel_bag": p_bag,
+                "p_det_tri_bag": (2 * p_r5ab + p_bag) / 3 if dfine_probs else p_r5ab,
             })
-    print(f"  [Stage 1 Fusion] Kept {len(box_items)} candidate boxes across {len(sub_fns)} imgs (s_loc >= {min_export_conf})")
-    return box_items
+    return dedup_voted_candidates(items, img_meta, iou_thr=0.55)
 
 
-def run_stage2_score(folds_to_use, box_items, img_cache, img_meta, weights_root, mode, device, weight_audit):
-    """Score candidate boxes with Stage 2 Branch A (ConvNeXt-S Tight) [+ Branch B (4-ch BoxMask Context)]."""
-    if not box_items:
-        return np.zeros((0,), dtype=np.float64)
-    gt_wh_map = {fn: (m["w"], m["h"]) for fn, m in img_meta.items()}
+def score_stage2_branch(branch, path, items, img_cache, img_meta, device):
+    if branch in ("e4v2a_cnx", "e4v2b_swin"):
+        name = "cnx" if branch == "e4v2a_cnx" else "swin"
+        model = load_anatomical_classifier(path, name, device)
+        return predict_anat4zone(model, name, items, img_cache, img_meta, device, hflip_tta=True).astype(np.float64)
 
-    tight_preds = []
-    for fold in folds_to_use:
-        cp = resolve_weight_path(weights_root, "s2_tight", fold)
-        weight_audit["stage2"].append({"branch": "convnext_tight", "fold": fold, "path": cp, "sha256": sha256_file(cp)})
-        ckpt = torch.load(cp, map_location="cpu", weights_only=False)
-        m = SpecialistClassifier("convnext_small.fb_in22k_ft_in1k_384", use_pixel_ar=False, pretrained=False).to(device)
-        m.load_state_dict(cast_state_dict_float32(ckpt["state_dict"]))
-        m.eval()
-        pr = predict_probs(m, box_items, img_cache, "tight", 384, ckpt["ar_mean"], ckpt["ar_std"], device, hflip_tta=True)
-        tight_preds.append(pr)
-        del m
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-    p_tight = np.mean(np.stack(tight_preds, axis=0), axis=0)
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    if branch == "s2_tight":
+        model = SpecialistClassifier(BACKBONE, use_pixel_ar=False, pretrained=False)
+    else:
+        model = MultiTaskROIRefinerNet(BACKBONE, drop_rate=0.25, pretrained=False)
+    model.load_state_dict(cast_state_dict_float32(checkpoint["state_dict"]), strict=True)
+    model.to(device).eval()
+    if branch == "s2_tight":
+        # E5-A used the same 256-candidate outer chunks and 32-candidate forwards.
+        return np.concatenate([
+            predict_probs(model, items[start:start + 256], img_cache, "tight", 384,
+                          checkpoint["ar_mean"], checkpoint["ar_std"], device, hflip_tta=True)
+            for start in range(0, len(items), 256)
+        ])
+    dimensions = {fn: (meta["w"], meta["h"]) for fn, meta in img_meta.items()}
+    scores = []
+    for start in range(0, len(items), 256):
+        outputs = predict_multitask_roi(model, items[start:start + 256], img_cache, dimensions,
+                                        device, img_size=384, hflip_tta=True)
+        scores.extend(item["p_cls_roi"] for item in outputs)
+    return np.asarray(scores, dtype=np.float64)
 
-    if mode == "primary_lite":
-        return p_tight
 
-    mask_preds = []
-    for fold in folds_to_use:
-        cp = resolve_weight_path(weights_root, "s2_mask", fold)
-        weight_audit["stage2"].append({"branch": "convnext_boxmask", "fold": fold, "path": cp, "sha256": sha256_file(cp)})
-        ckpt = torch.load(cp, map_location="cpu", weights_only=False)
-        mb = MultiTaskROIRefinerNet("convnext_small.fb_in22k_ft_in1k_384", drop_rate=0.25, pretrained=False).to(device)
-        mb.load_state_dict(cast_state_dict_float32(ckpt["state_dict"]))
-        mb.eval()
-        out_m = predict_multitask_roi(mb, box_items, img_cache, gt_wh_map, device, img_size=384, hflip_tta=True)
-        mask_preds.append(np.array([x["p_cls_roi"] for x in out_m], dtype=np.float64))
-        del mb
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-    p_mask = np.mean(np.stack(mask_preds, axis=0), axis=0)
-    return 0.5 * p_tight + 0.5 * p_mask
+def run_stage2_score(folds, items, img_cache, img_meta, weights_root, device, entries):
+    branches = []
+    for branch in STAGE2_BRANCHES:
+        fold_probs = []
+        for fold in folds:
+            path = audit_checkpoint(weights_root, branch, fold, entries, "branch")
+            if items:
+                print(f"  [Stage 2] Fold {fold} {branch} on {len(items)} boxes", flush=True)
+                with inference_tf32(device):
+                    fold_probs.append(score_stage2_branch(branch, path, items, img_cache, img_meta, device))
+        if items:
+            branches.append(np.mean(fold_probs, axis=0))
+    return np.stack(branches, axis=1).mean(axis=1) if items else np.empty(0, dtype=np.float64)
+
+
+def fold_subsets(img_files, fold_map_csv):
+    if fold_map_csv is None:
+        return [(tuple(range(5)), img_files)]
+    with open(fold_map_csv, newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    fold_map = {row["filename"]: int(row["fold"]) for row in rows}
+    if len(fold_map) != len(rows) or any(fold not in range(5) for fold in fold_map.values()):
+        raise ValueError("The fold map must give each filename one fold from 0 to 4.")
+    missing = set(img_files).difference(fold_map)
+    if missing:
+        raise ValueError(f"Missing fold assignments for {sorted(missing)[:5]}")
+    selected = set(img_files)
+    # Preserve CSV order, which defined the OOF preprocessing batches.
+    by_fold = defaultdict(list)
+    for fn, fold in fold_map.items():
+        if fn in selected:
+            by_fold[fold].append(fn)
+    return [((fold,), by_fold[fold]) for fold in sorted(by_fold)]
 
 
 def main():
-    parser = argparse.ArgumentParser(description="ISICDM 2026 Challenge 2 Official Inference & CSV Export Pipeline")
-    parser.add_argument("--test-dir", required=True, help="Directory of ultrasound test images (e.g. Dataset B)")
-    parser.add_argument("--out-dir", required=True, help="Output directory for predictions.csv, JSON, TXT, and previews")
-    parser.add_argument("--weights-root", default=None, help="Root folder containing submission weights/ (default: workspace outputs/)")
-    parser.add_argument("--mode", choices=["primary", "primary_lite", "primary_1cls"], default="primary")
-    parser.add_argument("--fold-map-csv", default=None, help="Optional splits CSV (filename,fold) for exact 1-fold-per-image OOF replay audit")
+    parser = argparse.ArgumentParser(description="ISICDM 2026 Challenge 2 R6 inference and CSV export")
+    parser.add_argument("--test-dir", required=True, help="Directory of input ultrasound images")
+    parser.add_argument("--out-dir", required=True, help="Output directory for CSV, JSON, TXT, and previews")
+    parser.add_argument("--weights-root", default="./weights", help="Root of the standalone checkpoint directory")
+    parser.add_argument("--device", default="cuda:0", help="PyTorch device among visible devices, or cpu")
+    parser.add_argument("--mode", choices=["primary", "primary_1cls"], default="primary")
+    parser.add_argument("--fold-map-csv", help="Optional filename-to-fold CSV for held-out OOF replay")
+    parser.add_argument("--no-bias-calib", action="store_true", help="Use the pure epistemic vote")
     parser.add_argument("--min-export-conf", type=float, default=0.001)
     parser.add_argument("--max-det-per-img", type=int, default=100)
-    parser.add_argument("--no-conf", action="store_true", help="Omit conf in auxiliary labels_txt (predictions.csv always includes score)")
-    parser.add_argument("--save-vis", action="store_true", help="Save bbox visualization overlays and 20-image sanity contact sheet")
-    parser.add_argument("--max-images", type=int, default=0, help="Optional cap for fast smoke testing (0 = all)")
+    parser.add_argument("--no-conf", action="store_true", help="Omit confidences from auxiliary TXT files")
+    parser.add_argument("--save-vis", action="store_true", help="Save overlays and a 20-image contact sheet")
+    parser.add_argument("--max-images", type=int, default=0, help="Cap input image count (0 = all)")
     args = parser.parse_args()
+    if not 0.0 <= args.min_export_conf <= 1.0 or args.max_det_per_img < 1 or args.max_images < 0:
+        parser.error("Invalid confidence threshold or image/detection limit")
 
-    t0 = time.time()
+    t0 = time.perf_counter()
+    device = torch.device(args.device)
+    if device.type not in ("cpu", "cuda"):
+        parser.error("--device must be cpu or a CUDA device")
+    if device.type == "cuda":
+        device = torch.device("cuda", 0 if device.index is None else device.index)
+        torch.cuda.set_device(device)
+    device_str = str(device)
+    torch.set_num_threads(2)
+    cv2.setNumThreads(0)
+
+    img_files = sorted(f for f in os.listdir(args.test_dir) if f.lower().endswith(IMG_EXTS))
+    if args.max_images:
+        img_files = img_files[:args.max_images]
+    if not img_files:
+        raise ValueError(f"No supported images in {args.test_dir}")
+    if len({os.path.splitext(fn)[0] for fn in img_files}) != len(img_files):
+        raise ValueError("Input filenames must have distinct stems for CSV image IDs.")
+    subsets = fold_subsets(img_files, args.fold_map_csv)
+    for fold in sorted({fold for folds, _ in subsets for fold in folds}):
+        for kind in WEIGHT_LAYOUT:
+            resolve_weight_path(args.weights_root, kind, fold)
+
     os.makedirs(args.out_dir, exist_ok=True)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-    img_files = sorted([f for f in os.listdir(args.test_dir) if f.lower().endswith(IMG_EXTS)])
-    if args.max_images > 0:
-        img_files = img_files[: args.max_images]
-    assert len(img_files) > 0, f"No images found in {args.test_dir}"
-
-    img_cache = {}
-    img_meta = {}
-    res_counts = {}
+    img_cache, img_meta = {}, {}
+    res_counts = defaultdict(int)
     for fn in img_files:
-        p = os.path.join(args.test_dir, fn)
-        bgr = cv2.imread(p, cv2.IMREAD_COLOR)
-        assert bgr is not None, f"Failed to read image: {p}"
+        path = os.path.join(args.test_dir, fn)
+        bgr = cv2.imread(path, cv2.IMREAD_COLOR)
+        if bgr is None:
+            raise ValueError(f"Failed to read image: {path}")
         h, w = bgr.shape[:2]
         img_cache[fn] = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
         img_meta[fn] = {"w": w, "h": h}
-        res_counts[f"{w}x{h}"] = res_counts.get(f"{w}x{h}", 0) + 1
+        res_counts[f"{w}x{h}"] += 1
 
-    print(f"[Pre-flight] Mode={args.mode} | Loaded {len(img_files)} images from {args.test_dir} | Resolutions: {res_counts}")
+    print(f"[Pre-flight] {args.mode} on {device_str}, {len(img_files)} images", flush=True)
     weight_audit = {"stage1": [], "stage2": []}
     final_preds = {fn: [] for fn in img_files}
+    nms_audit = defaultdict(int)
+    stage1_sec = stage2_sec = 0.0
+    for folds, filenames in subsets:
+        started = time.perf_counter()
+        paths = [os.path.join(args.test_dir, fn) for fn in filenames]
+        views, raw = run_stage1_extract_for_subset(
+            folds, paths, img_meta, args.weights_root, device_str, weight_audit["stage1"],
+        )
+        residuals = None
+        if not args.no_bias_calib:
+            residuals = FOLD_MEDIAN_RESIDUAL_PX[folds[0]] if args.fold_map_csv else MEAN_MEDIAN_RESIDUAL_PX
+        items, nms = fuse_stage1_candidates(filenames, views, raw, img_meta, residuals, args.min_export_conf)
+        del views, raw
+        stage1_sec += time.perf_counter() - started
+        for key, value in nms.items():
+            nms_audit[key] += value
 
-    if args.fold_map_csv:
-        # Exact 1-fold-per-image OOF replay mode (verifies zero-discrepancy reproduction on Dataset A!)
-        fold_map = {r["filename"]: int(r["fold"]) for r in csv.DictReader(open(args.fold_map_csv))}
-        fold_buckets = {k: [] for k in range(5)}
-        for fn in img_files:
-            assert fn in fold_map, f"Missing {fn} in {args.fold_map_csv}"
-            fold_buckets[fold_map[fn]].append(fn)
-        for fold in range(5):
-            sub_fns = fold_buckets[fold]
-            if not sub_fns:
-                continue
-            base_v, aux_v, raw_v = run_stage1_extract_for_subset(
-                fold, sub_fns, args.test_dir, img_meta, args.weights_root, device, weight_audit
-            )
-            items = fuse_stage1_candidates(sub_fns, base_v, aux_v, raw_v, img_meta, min_export_conf=args.min_export_conf)
-            p_s2 = run_stage2_score([fold], items, img_cache, img_meta, args.weights_root, args.mode, device, weight_audit)
-            sub_preds = emit_calibrated_predictions(items, p_s2, mode=args.mode)
-            for fn in sub_fns:
-                final_preds[fn] = sub_preds.get(fn, [])
-    else:
-        # Full 5-Fold Cross-Paradigm Multi-Scale Ensemble (60 Stage-1 views + 10 Stage-2 models x hflip TTA)
-        all_base_v = {fn: [] for fn in img_files}
-        all_aux_v = {fn: [] for fn in img_files}
-        all_raw_v = {fn: [] for fn in img_files}
-        for fold in range(5):
-            bv, av, rv = run_stage1_extract_for_subset(
-                fold, img_files, args.test_dir, img_meta, args.weights_root, device, weight_audit
-            )
-            for fn in img_files:
-                all_base_v[fn].extend(bv[fn])
-                all_aux_v[fn].extend(av[fn])
-                all_raw_v[fn].extend(rv[fn])
-        items = fuse_stage1_candidates(img_files, all_base_v, all_aux_v, all_raw_v, img_meta, min_export_conf=args.min_export_conf)
-        print(f"  [Stage 2] Scoring {len(items)} candidates with 5-fold Tight + BoxMask ConvNeXt-Small (x hflip TTA)...")
-        p_s2 = run_stage2_score([0, 1, 2, 3, 4], items, img_cache, img_meta, args.weights_root, args.mode, device, weight_audit)
-        emitted = emit_calibrated_predictions(items, p_s2, mode=args.mode)
-        for fn in img_files:
-            final_preds[fn] = emitted.get(fn, [])
+        started = time.perf_counter()
+        p_s2 = run_stage2_score(folds, items, img_cache, img_meta, args.weights_root, device, weight_audit["stage2"])
+        final_preds.update(emit_calibrated_predictions(items, p_s2, mode=args.mode))
+        stage2_sec += time.perf_counter() - started
 
-    elapsed = round(time.time() - t0, 2)
     export_summary = validate_and_export(
-        final_preds,
-        img_meta,
-        args.out_dir,
-        min_export_conf=args.min_export_conf,
-        write_conf=not args.no_conf,
-        save_vis=args.save_vis,
-        img_dir=args.test_dir,
+        final_preds, img_meta, args.out_dir, min_export_conf=args.min_export_conf,
+        write_conf=not args.no_conf, save_vis=args.save_vis, img_dir=args.test_dir,
         max_det_per_img=args.max_det_per_img,
     )
+    elapsed = time.perf_counter() - t0
     out_json = os.path.join(args.out_dir, "predictions.json")
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(
             {
                 "meta": {
-                    "pipeline": "R5ab_YOLOv8m+RTDETRl_coreWBF_msRef_qMatched0.5_ConvNeXtS_Tight+BoxMask_cmSafeDual",
+                    "pipeline": "R6_E5a_4Stream_SepSeeds_SymEpistemic_Det60_All4S2_40",
                     "mode": args.mode,
+                    "bias_calibration": not args.no_bias_calib,
                     "fold_map_csv": args.fold_map_csv,
-                    "elapsed_sec": elapsed,
+                    "detector_views_per_image": 24 if args.fold_map_csv else 120,
+                    "device": device_str,
+                    "elapsed_sec": round(elapsed, 2),
+                    "stage1_sec": round(stage1_sec, 2),
+                    "stage2_sec": round(stage2_sec, 2),
                     "ms_per_image": round(1000.0 * elapsed / len(img_files), 2),
-                    "resolutions": res_counts,
+                    "resolutions": dict(res_counts),
+                    "voted_box_nms": dict(nms_audit),
                     "export_summary": export_summary,
                     "weights_audit": weight_audit,
                 },
@@ -866,8 +984,9 @@ def main():
             },
             f,
             indent=2,
+            allow_nan=False,
         )
-    print(f"Total end-to-end runtime: {elapsed:.2f}s ({1000.0*elapsed/len(img_files):.1f} ms/img) -> {out_json}")
+    print(f"Total end-to-end runtime {elapsed:.2f}s ({1000.0 * elapsed / len(img_files):.1f} ms/img) -> {out_json}")
 
 
 if __name__ == "__main__":

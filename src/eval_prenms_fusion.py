@@ -25,7 +25,10 @@ import sys
 import cv2
 import numpy as np
 import torch
-from sklearn.metrics import average_precision_score, roc_auc_score
+try:
+    from sklearn.metrics import average_precision_score, roc_auc_score
+except ImportError:  # Optional: only required for standalone evaluation diagnostics, not inference.
+    average_precision_score = roc_auc_score = None
 from ultralytics import YOLO
 from ultralytics.data.augment import LetterBox
 from ultralytics.utils import ops

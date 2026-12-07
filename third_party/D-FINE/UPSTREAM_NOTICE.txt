@@ -1,0 +1,45 @@
+D-FINE is distributed under the Apache License, Version 2.0 (see LICENSE).
+Upstream repository: https://github.com/Peterande/D-FINE
+Upstream commit: 956d1709314c2c6a4df6f34de232054578a7449f
+
+This copy contains src, configs and LICENSE from the pinned revision.
+Local changes defer training-only imports, keep pretrained loading local,
+and collect upstream hosting references in this notice. The D-FINE
+inference architecture and configuration are preserved.
+
+Upstream references from the vendored sources:
+https://github.com/PaddlePaddle/PaddleDetection/blob/develop/ppdet/modeling/backbones/hgnet_v2.py
+https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.6/ppdet/modeling/backbones/cspresnet.py
+https://github.com/Peterande/D-FINE
+https://github.com/Peterande/storage/releases/download/dfinev1.0/PPHGNetV2_B0_stage1.pth
+https://github.com/Peterande/storage/releases/download/dfinev1.0/PPHGNetV2_B1_stage1.pth
+https://github.com/Peterande/storage/releases/download/dfinev1.0/PPHGNetV2_B2_stage1.pth
+https://github.com/Peterande/storage/releases/download/dfinev1.0/PPHGNetV2_B3_stage1.pth
+https://github.com/Peterande/storage/releases/download/dfinev1.0/PPHGNetV2_B4_stage1.pth
+https://github.com/Peterande/storage/releases/download/dfinev1.0/PPHGNetV2_B5_stage1.pth
+https://github.com/Peterande/storage/releases/download/dfinev1.0/PPHGNetV2_B6_stage1.pth
+https://github.com/facebookresearch/detr/blob/main/engine.py
+https://github.com/facebookresearch/detr/blob/main/util/box_ops.py
+https://github.com/facebookresearch/detr/blob/main/util/misc.py
+https://github.com/facebookresearch/detr/blob/master/models/backbone.py
+https://github.com/facebookresearch/detr/blob/master/util/misc.py#L406
+https://github.com/lyuwenyu/RT-DETR
+https://github.com/lyuwenyu/storage/releases/download/v0.1/CSPResNetb_l_pretrained_from_paddle.pth
+https://github.com/lyuwenyu/storage/releases/download/v0.1/CSPResNetb_m_pretrained_from_paddle.pth
+https://github.com/lyuwenyu/storage/releases/download/v0.1/CSPResNetb_s_pretrained_from_paddle.pth
+https://github.com/lyuwenyu/storage/releases/download/v0.1/CSPResNetb_x_pretrained_from_paddle.pth
+https://github.com/lyuwenyu/storage/releases/download/v0.1/ResNet101_vd_ssld_pretrained_from_paddle.pth
+https://github.com/lyuwenyu/storage/releases/download/v0.1/ResNet18_vd_pretrained_from_paddle.pth
+https://github.com/lyuwenyu/storage/releases/download/v0.1/ResNet34_vd_pretrained_from_paddle.pth
+https://github.com/lyuwenyu/storage/releases/download/v0.1/ResNet50_vd_ssld_v2_pretrained_from_paddle.pth
+https://github.com/pytorch/vision/blob/13b35ff/references/detection/coco_utils.py
+https://github.com/pytorch/vision/blob/edfd5a7/references/detection/coco_eval.py
+https://github.com/pytorch/vision/blob/main/references/detection/coco_utils.py
+https://github.com/pytorch/vision/blob/main/references/detection/utils.py
+https://github.com/pytorch/vision/blob/main/torchvision/models/_utils.py
+https://github.com/rwightman/pytorch-image-models
+https://github.com/tensorflow/tensorflow/blob/master/tensorflow/python/util/lazy_loader.py
+https://raw.githubusercontent.com/Peterande/storage/master/figs/fdr-1.jpg
+https://raw.githubusercontent.com/Peterande/storage/master/figs/go_lsd-1.jpg
+https://raw.githubusercontent.com/Peterande/storage/master/figs/hard_case-1.jpg
+https://raw.githubusercontent.com/Peterande/storage/master/figs/merged_image.jpg
