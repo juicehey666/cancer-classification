@@ -3,39 +3,39 @@
   <rect id="teal-top-rule" data-pptx-role="decoration" x="0" y="0" width="240" height="4" fill="#0B7285"/>
   <rect id="navy-top-rule" data-pptx-role="decoration" x="240" y="0" width="1040" height="4" fill="#0F2D52"/>
 
-  <g id="page-header" data-pptx-role="header" data-pptx-bounds="56 18 1168 86" font-weight="bold">
-    <text x="56" y="42" font-size="13" fill="#0B7285" xml:space="preserve">07  多维泛化验证</text>
-    <text x="56" y="78" font-size="26" fill="#0F2D52">M6 多维性能评估：PR 曲线、Best-F1 混淆矩阵与跨分辨率泛化</text>
-    <line x1="56" y1="96" x2="1224" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+  <g id="page-header" data-pptx-role="header" data-pptx-bounds="56 16 1168 86" font-weight="bold">
+    <text x="56" y="38" font-size="16" fill="#0B7285" xml:space="preserve">07  多维泛化验证</text>
+    <text x="56" y="80" font-size="33" fill="#0F2D52">M6 多维性能：PR 曲线、混淆矩阵与跨分辨率泛化</text>
+    <line x1="56" y1="98" x2="1224" y2="98" stroke="#E2E8F0" stroke-width="1"/>
   </g>
 
-  <g id="multidimensional-evaluation" data-pptx-bounds="56 138 1168 369">
-    <image href="../images/fig06_multidim_eval.png" x="56" y="138" width="1168" height="369" preserveAspectRatio="xMidYMid meet"/>
+  <g id="multidim-eval-figure" data-pptx-bounds="56 122 1168 369">
+    <image href="../images/fig06_multidim_eval.png" x="56" y="122" width="1168" height="369" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <line id="insights-divider" data-pptx-role="decoration" x1="56" y1="536" x2="1224" y2="536" stroke="#E2E8F0" stroke-width="1"/>
+  <line id="insights-divider" data-pptx-role="decoration" x1="56" y1="518" x2="1224" y2="518" stroke="#E2E8F0" stroke-width="1"/>
 
-  <g id="precision-recall-ranking" data-pptx-bounds="56 537 356 107" font-size="13.5" fill="#334155">
-    <rect x="56" y="558" width="3" height="17" fill="#0F2D52"/>
-    <text x="68" y="572" font-size="15" font-weight="bold" fill="#0F2D52">高纯净度良恶性排序</text>
-    <text x="68" y="599">良恶性双类 PR 曲线全程高位贴顶，<tspan x="68" dy="22">高召回与低误检在全阈值同步兼得。</tspan></text>
+  <g id="pr-ranking-anchor" data-pptx-bounds="56 534 360 116" font-size="20" fill="#334155">
+    <rect x="56" y="542" width="3.5" height="23" fill="#0F2D52"/>
+    <text x="70" y="561" font-size="22" font-weight="bold" fill="#0F2D52">高纯净良恶性排序</text>
+    <text x="70" y="599">双类 PR 曲线全程贴顶，<tspan x="70" dy="30">高召回与低误检兼得。</tspan></text>
   </g>
 
-  <g id="safe-tail-calibration" data-pptx-bounds="444 537 356 107" font-size="13.5" fill="#334155">
-    <rect x="444" y="558" width="3" height="17" fill="#B42318"/>
-    <text x="456" y="572" font-size="15" font-weight="bold" fill="#0F2D52">安全尾部校准零副作用</text>
-    <text x="456" y="599">次类分严控 &lt;0.25，工作点次类误报归零，<tspan x="456" dy="22">兼顾严格单框 1Cls 与完整 PR 尾部排序。</tspan></text>
+  <g id="safe-tail-anchor" data-pptx-bounds="444 534 360 116" font-size="20" fill="#334155">
+    <rect x="444" y="542" width="3.5" height="23" fill="#B42318"/>
+    <text x="458" y="561" font-size="22" font-weight="bold" fill="#0F2D52">安全尾部零副作用</text>
+    <text x="458" y="599">次类分 &lt; 0.25 零误报，<tspan x="458" dy="30">兼顾 1Cls 与 PR 排序。</tspan></text>
   </g>
 
-  <g id="cross-resolution-generalization" data-pptx-bounds="832 537 392 107" font-size="13.5" fill="#334155">
-    <rect x="832" y="558" width="3" height="17" fill="#0B7285"/>
-    <text x="844" y="572" font-size="15" font-weight="bold" fill="#0F2D52">全设备分辨率稳健泛化</text>
-    <text x="844" y="599">A 集 5 个分辨率桶涵盖 B 集全部 6 种机型，<tspan x="844" dy="22">5/5 桶较 M1 均为正增益，跨设备无塌陷。</tspan></text>
+  <g id="cross-resolution-anchor" data-pptx-bounds="832 534 392 116" font-size="20" fill="#334155">
+    <rect x="832" y="542" width="3.5" height="23" fill="#0B7285"/>
+    <text x="846" y="561" font-size="22" font-weight="bold" fill="#0F2D52">全设备分辨率泛化</text>
+    <text x="846" y="599">A 集 5 桶涵盖 B 集全机型，<tspan x="846" dy="30">5/5 桶正增益无塌陷。</tspan></text>
   </g>
 
-  <g id="page-footer" data-pptx-role="footer" data-pptx-bounds="56 660 1168 46" font-size="12" fill="#64748B">
-    <line x1="56" y1="668" x2="1224" y2="668" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="56" y="694">ISICDM 2026 挑战赛 · 赛道二（匿名评审答辩）</text>
-    <text x="1224" y="694" text-anchor="end">08 / 11</text>
+  <g id="page-footer" data-pptx-role="footer" data-pptx-bounds="56 666 1168 44" font-size="15" fill="#64748B">
+    <line x1="56" y1="674" x2="1224" y2="674" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="56" y="700">ISICDM 2026 挑战赛 · 赛道二（匿名评审答辩）</text>
+    <text x="1224" y="700" text-anchor="end">08 / 11</text>
   </g>
 </svg>
