@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" lang="zh-CN" font-family="Noto Sans CJK SC" data-pptx-page-role="content">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect id="teal-top-rule" data-pptx-role="decoration" x="0" y="0" width="240" height="4" fill="#0B7285"/>
+  <rect id="navy-top-rule" data-pptx-role="decoration" x="240" y="0" width="1040" height="4" fill="#0F2D52"/>
+
+  <g id="page-header" data-pptx-role="header" data-pptx-bounds="56 18 1168 86" font-weight="bold">
+    <text x="56" y="42" font-size="13" fill="#0B7285" xml:space="preserve">06  定量对比验证</text>
+    <text x="56" y="78" font-size="26" fill="#0F2D52">数据集 A 五折定量对比：单阶段基线 B1–B4 与演进模块 M1–M6</text>
+    <line x1="56" y1="96" x2="1224" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+  </g>
+
+  <g id="quantitative-comparison" data-pptx-bounds="56 122 1168 445">
+    <rect x="592" y="126" width="124" height="437" fill="#F7FAFC"/>
+    <line x1="56" y1="124" x2="1224" y2="124" stroke="#0F2D52" stroke-width="2.2"/>
+
+    <g id="table-column-headings" font-size="14.5" font-weight="bold" fill="#0F2D52">
+      <text x="72" y="156">编号与演进阶段（数据集 A 固定末轮 OOF，N = 637）</text>
+      <g text-anchor="middle">
+        <text x="654" y="147">官方总分<tspan x="654" dy="19" font-size="11" font-weight="normal" fill="#64748B">核心主指标</tspan></text>
+        <text x="808" y="147">mAP@50:95<tspan x="808" dy="19" font-size="11" font-weight="normal" fill="#64748B">占 75% 权重</tspan></text>
+        <text x="986" y="147">恶性 AP@90 / @95<tspan x="986" dy="19" font-size="11" font-weight="normal" fill="#64748B">高阈值边界</tspan></text>
+        <text x="1154" y="147">严格 1Cls<tspan x="1154" dy="19" font-size="11" font-weight="normal" fill="#64748B">单框单类</tspan></text>
+      </g>
+    </g>
+    <line x1="56" y1="176" x2="1224" y2="176" stroke="#0F2D52" stroke-width="1.2"/>
+
+    <g id="single-stage-baselines" font-size="13.5" fill="#334155">
+      <g id="row-b1">
+        <text x="72" y="199" font-weight="bold" fill="#475569">B1</text>
+        <text x="156" y="199">YOLO11m-640（单阶段基线）</text>
+        <text x="654" y="199" text-anchor="middle">72.027</text>
+        <text x="808" y="199" text-anchor="middle">0.6794</text>
+        <text x="986" y="199" text-anchor="middle">0.172 / 0.013</text>
+        <text x="1154" y="199" text-anchor="middle">69.430</text>
+      </g>
+      <g id="row-b2">
+        <text x="72" y="236" font-weight="bold" fill="#475569">B2</text>
+        <text x="156" y="236">YOLOv8m-640（无锚框 CNN 基线）</text>
+        <text x="654" y="236" text-anchor="middle">74.179</text>
+        <text x="808" y="236" text-anchor="middle">0.7065</text>
+        <text x="986" y="236" text-anchor="middle">0.264 / 0.011</text>
+        <text x="1154" y="236" text-anchor="middle">72.272</text>
+      </g>
+      <g id="row-b3">
+        <text x="72" y="273" font-weight="bold" fill="#475569">B3</text>
+        <text x="156" y="273">D-FINE-L-640（33-bin FDR 基线，单种子）</text>
+        <text x="654" y="273" text-anchor="middle">78.303</text>
+        <text x="808" y="273" text-anchor="middle">0.7538</text>
+        <text x="986" y="273" text-anchor="middle">0.400 / 0.094</text>
+        <text x="1154" y="273" text-anchor="middle">72.494</text>
+      </g>
+      <g id="row-b4" fill="#0F2D52">
+        <text x="72" y="310" font-weight="bold" fill="#475569">B4</text>
+        <text x="156" y="310">RT-DETR-l-640（最强单阶段基线）</text>
+        <text x="654" y="310" text-anchor="middle">78.741</text>
+        <text x="808" y="310" text-anchor="middle">0.7525</text>
+        <text x="986" y="310" text-anchor="middle">0.340 / 0.023</text>
+        <text x="1154" y="310" text-anchor="middle">73.752</text>
+      </g>
+    </g>
+    <line x1="56" y1="326" x2="1224" y2="326" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+
+    <g id="progressive-ablation" font-size="13.5" fill="#1E293B">
+      <g id="row-m1">
+        <text x="72" y="351" font-weight="bold" fill="#0B7285">M1</text>
+        <text x="156" y="351">双范式解耦基线（B2 + B4 + 局部双支 + √q）</text>
+        <text x="654" y="351" text-anchor="middle">84.044</text>
+        <text x="808" y="351" text-anchor="middle">0.8024</text>
+        <text x="986" y="351" text-anchor="middle">0.398 / 0.022</text>
+        <text x="1154" y="351" text-anchor="middle">78.933</text>
+      </g>
+      <g id="row-m2">
+        <text x="72" y="388" font-weight="bold" fill="#0F2D52">M2</text>
+        <text x="156" y="388">M1 + B3 三范式解耦融合（β = 0.75）</text>
+        <text x="654" y="388" text-anchor="middle">84.817</text>
+        <text x="808" y="388" text-anchor="middle">0.8120</text>
+        <text x="986" y="388" text-anchor="middle">0.453 / 0.063</text>
+        <text x="1154" y="388" text-anchor="middle">78.962</text>
+      </g>
+      <g id="row-m3">
+        <text x="72" y="425" font-weight="bold" fill="#0F2D52">M3</text>
+        <text x="156" y="425">M2 + 对称流内认知方差投票（零参数）</text>
+        <text x="654" y="425" text-anchor="middle">85.043</text>
+        <text x="808" y="425" text-anchor="middle">0.8151</text>
+        <text x="986" y="425" text-anchor="middle">0.477 / 0.062</text>
+        <text x="1154" y="425" text-anchor="middle">79.079</text>
+      </g>
+      <g id="row-m4">
+        <text x="72" y="462" font-weight="bold" fill="#0F2D52">M4</text>
+        <text x="156" y="462">M3 + 嵌套四边半收缩亚像素校准</text>
+        <text x="654" y="462" text-anchor="middle">85.433</text>
+        <text x="808" y="462" text-anchor="middle">0.8203</text>
+        <text x="986" y="462" text-anchor="middle">0.500 / 0.066</text>
+        <text x="1154" y="462" text-anchor="middle">79.692</text>
+      </g>
+      <g id="row-m5">
+        <text x="72" y="499" font-weight="bold" fill="#0F2D52">M5</text>
+        <text x="156" y="499">M4 + 全图四解剖分区抗饱和二阶段</text>
+        <text x="654" y="499" text-anchor="middle">85.464</text>
+        <text x="808" y="499" text-anchor="middle">0.8207</text>
+        <text x="986" y="499" text-anchor="middle">0.498 / 0.066</text>
+        <text x="1154" y="499" text-anchor="middle">79.968</text>
+      </g>
+    </g>
+
+    <g id="row-m6" font-size="15" font-weight="bold" fill="#0F2D52">
+      <rect x="56" y="515" width="1168" height="50" fill="#EDF6FA"/>
+      <rect x="592" y="515" width="124" height="50" fill="#E1F0F7"/>
+      <rect x="56" y="515" width="3.5" height="50" fill="#0B7285"/>
+      <text x="72" y="545" font-size="14.5">M6 (Ours)</text>
+      <text x="156" y="545" font-size="14.5">完整框架（M5 + 双种子四流 + q24）</text>
+      <text x="654" y="545" text-anchor="middle" font-size="16.5" fill="#B42318">85.844</text>
+      <text x="808" y="545" text-anchor="middle">0.8257</text>
+      <text x="986" y="545" text-anchor="middle" fill="#0B7285">0.517 / 0.097</text>
+      <text x="1154" y="545" text-anchor="middle">80.506</text>
+    </g>
+    <line x1="56" y1="565" x2="1224" y2="565" stroke="#0F2D52" stroke-width="2.2"/>
+  </g>
+
+  <g id="table-interpretation" data-pptx-bounds="56 586 1168 60">
+    <text x="56" y="601" font-size="13" fill="#475569">注：625 独立组五折固定末轮 OOF。关闭四边亚像素偏移的纯零参数四流版 M6-0 仍达 <tspan font-weight="bold" fill="#0F2D52">85.521</tspan>。M6 官方总分较 B4、M1 分别净增 +7.10、+1.80，严格 1Cls 显著领先 M1（p = 0.0196）。</text>
+    <rect x="56" y="622" width="3" height="16" fill="#0B7285"/>
+    <text x="68" y="635" font-size="13.5" fill="#334155"><tspan font-weight="bold" fill="#0F2D52">跨折与全亚组一致性：</tspan>M6 逐折官方分 87.11 / 85.36 / 88.49 / 83.49 / 87.04（<tspan font-weight="bold" fill="#0B7285">5/5 折全胜 M1 与 M5</tspan>），4/4 尺度分位与 5/5 分辨率桶全正增益。</text>
+  </g>
+
+  <g id="page-footer" data-pptx-role="footer" data-pptx-bounds="56 660 1168 46" font-size="12" fill="#64748B">
+    <line x1="56" y1="668" x2="1224" y2="668" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="56" y="694">ISICDM 2026 挑战赛 · 赛道二（匿名评审答辩）</text>
+    <text x="1224" y="694" text-anchor="end">07 / 11</text>
+  </g>
+</svg>

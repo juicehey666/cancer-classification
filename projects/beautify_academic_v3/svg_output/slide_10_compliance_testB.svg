@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" lang="zh-CN" font-family="Noto Sans CJK SC" data-pptx-page-role="content">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect id="teal-top-rule" data-pptx-role="decoration" x="0" y="0" width="240" height="4" fill="#0B7285"/>
+  <rect id="navy-top-rule" data-pptx-role="decoration" x="240" y="0" width="1040" height="4" fill="#0F2D52"/>
+
+  <g id="page-header" data-pptx-role="header" data-pptx-bounds="56 18 1168 86" font-weight="bold">
+    <text x="56" y="42" font-size="13" fill="#0B7285" xml:space="preserve">09  合规复现与测试集 B 预测</text>
+    <text x="56" y="78" font-size="26" fill="#0F2D52">预训练合规、纯离线复现与测试集 B 精选预测</text>
+    <line x1="56" y1="96" x2="1224" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+  </g>
+
+  <g id="offline-compliance" data-pptx-bounds="56 140 408 226" font-size="13.5" fill="#334155">
+    <rect x="56" y="152" width="3" height="19" fill="#0F2D52"/>
+    <text x="68" y="167" font-size="17.5" font-weight="bold" fill="#0F2D52">合规与纯离线可复现保障</text>
+
+    <circle cx="58.5" cy="196" r="2.5" fill="#0F2D52"/>
+    <text x="68" y="201"><tspan x="68" dy="0"><tspan font-size="14" font-weight="bold" fill="#0F2D52">赛前非医学预训练：</tspan>5 项初始权重均为</tspan><tspan x="68" dy="20">2022–2024 公开自然图像权重，零医学外数。</tspan></text>
+
+    <circle cx="58.5" cy="254" r="2.5" fill="#0F2D52"/>
+    <text x="68" y="259"><tspan x="68" dy="0"><tspan font-size="14" font-weight="bold" fill="#0F2D52">完整透明登记：</tspan>初始与微调权重的协议、</tspan><tspan x="68" dy="20">发布日期及 SHA-256 随文档全程可核验。</tspan></text>
+
+    <circle cx="58.5" cy="312" r="2.5" fill="#0F2D52"/>
+    <text x="68" y="317"><tspan x="68" dy="0"><tspan font-size="14" font-weight="bold" fill="#0F2D52">断网一键复现：</tspan>显式 pretrained=False，</tspan><tspan x="68" dy="20">离线 FP16 导出精度几乎无损（|Δ|=0.004）。</tspan></text>
+  </g>
+
+  <line id="compliance-divider" data-pptx-role="decoration" x1="56" y1="384" x2="464" y2="384" stroke="#E2E8F0" stroke-width="1"/>
+
+  <g id="test-b-verification" data-pptx-bounds="56 404 408 209" font-size="13.5" fill="#334155">
+    <rect x="56" y="410" width="3" height="19" fill="#0B7285"/>
+    <text x="68" y="425" font-size="17.5" font-weight="bold" fill="#0B7285">测试集 B（160 图）预测核验</text>
+
+    <circle cx="58.5" cy="454" r="2.5" fill="#0B7285"/>
+    <text x="68" y="459"><tspan x="68" dy="0"><tspan font-size="14" font-weight="bold" fill="#0F2D52">全覆盖零异常：</tspan>160/160 图（001–160）</tspan><tspan x="68" dy="20">零缺失、零越界，@0.25 空检出率为 0。</tspan></text>
+
+    <circle cx="58.5" cy="512" r="2.5" fill="#0B7285"/>
+    <text x="68" y="517"><tspan x="68" dy="0"><tspan font-size="14" font-weight="bold" fill="#0F2D52">先验分布吻合：</tspan>测试集 B 预测恶性占比</tspan><tspan x="68" dy="20">20.6%，与数据集 A 先验 21.7% 高度一致。</tspan></text>
+
+    <circle cx="58.5" cy="570" r="2.5" fill="#0B7285"/>
+    <text x="68" y="575"><tspan x="68" dy="0"><tspan font-size="14" font-weight="bold" fill="#0F2D52">跨版本框位稳健：</tspan>M6 与 M1 预测框中位</tspan><tspan x="68" dy="20">IoU 一致度达 0.9754，多机型贴合自然。</tspan></text>
+  </g>
+
+  <g id="test-b-showcase" data-pptx-bounds="504 136 720 510">
+    <image href="../images/fig08_testB_showcase.png" x="504" y="140" width="720" height="473" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="504" y="140" width="720" height="473" fill="none" stroke="#E2E8F0" stroke-width="0.75"/>
+    <text x="504" y="636" font-size="12" fill="#64748B" xml:space="preserve">图 8  测试集 B 跨多厂商分辨率精选 6 例自动预测展示（上排良性蓝框、下排恶性红框）。</text>
+  </g>
+
+  <g id="page-footer" data-pptx-role="footer" data-pptx-bounds="56 660 1168 46" font-size="12" fill="#64748B">
+    <line x1="56" y1="668" x2="1224" y2="668" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="56" y="694">ISICDM 2026 挑战赛 · 赛道二（匿名评审答辩）</text>
+    <text x="1224" y="694" text-anchor="end">10 / 11</text>
+  </g>
+</svg>

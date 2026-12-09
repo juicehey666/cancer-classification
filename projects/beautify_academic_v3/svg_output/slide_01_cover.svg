@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" lang="zh-CN" font-family="Noto Sans CJK SC" data-pptx-page-role="cover">
+  <defs>
+    <linearGradient id="navy-background" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0C2038"/>
+      <stop offset="1" stop-color="#143252"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="url(#navy-background)"/>
+  <rect id="left-edge" data-pptx-role="decoration" x="0" y="0" width="8" height="720" fill="#14B8A6" fill-opacity="0.54"/>
+
+  <g id="ultrasound-motif" data-pptx-role="decoration" data-pptx-bounds="930 184 280 326" fill="none" stroke="#5EEAD4">
+    <path stroke-width="1" stroke-opacity="0.14" d="M1025.695 184.713 A148 148 0 0 0 1114.305 184.713 M1001.896 260.567 A227.5 227.5 0 0 0 1138.104 260.567 M978.098 336.421 A307 307 0 0 0 1161.902 336.421 M954.299 412.276 A386.5 386.5 0 0 0 1185.701 412.276 M930.500 488.130 A466 466 0 0 0 1209.500 488.130"/>
+    <path stroke-width="1.2" stroke-opacity="0.24" d="M1038 286 V276 H1048 M1092 276 H1102 V286 M1102 318 V328 H1092 M1048 328 H1038 V318 M1033 302 H1046 M1094 302 H1107 M1070 275 V286 M1070 318 V329 M1063 302 H1077 M1070 295 V309"/>
+    <ellipse cx="1070" cy="302" rx="18" ry="11" transform="rotate(-24 1070 302)" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.16"/>
+  </g>
+
+  <g id="event-eyebrow" data-pptx-role="header" data-pptx-bounds="96 99 546 47">
+    <line x1="96" y1="120.5" x2="120" y2="120.5" stroke="#14B8A6" stroke-width="2"/>
+    <text x="132" y="126" font-size="16" fill="#7DD3FC">ISICDM 2026 挑战赛 · 赛道二 · 匿名评审答辩</text>
+  </g>
+
+  <g id="cover-title" data-pptx-bounds="96 198 892 138">
+    <text x="96" y="254" font-size="44" font-weight="bold" fill="#FFFFFF">四流对称认知融合与全图四分区抗饱和判别<tspan x="96" dy="64">乳腺超声结节高精度检测与良恶性分类</tspan></text>
+  </g>
+
+  <g id="framework-description" data-pptx-bounds="96 359 852 137">
+    <rect x="96" y="366" width="72" height="3" fill="#14B8A6"/>
+    <line x1="168" y1="367.5" x2="860" y2="367.5" stroke="#2A4B70" stroke-width="1"/>
+    <text x="96" y="416" font-size="20" fill="#E2E8F0">面向高阈值边界定位与跨设备域偏移的解耦两阶段医学影像框架（M6）</text>
+    <text x="96" y="468" font-size="15" fill="#A5B8CE" xml:space="preserve">赛前非医学开源预训练  ·  数据集 A 625 组零泄露五折固定末轮验证  ·  全离线可复现</text>
+  </g>
+
+  <g id="anonymous-footer" data-pptx-role="footer" data-pptx-bounds="96 604 1088 66" font-size="15">
+    <line x1="96" y1="614" x2="1184" y2="614" stroke="#234062" stroke-width="1"/>
+    <text x="96" y="649" fill="#94A3B8">匿名参赛团队汇报</text>
+    <text x="1184" y="649" text-anchor="end" fill="#94A3B8" xml:space="preserve">ISICDM 2026  |  01 / 11</text>
+  </g>
+</svg>

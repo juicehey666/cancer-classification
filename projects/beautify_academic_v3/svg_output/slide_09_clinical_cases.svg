@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" lang="zh-CN" font-family="Noto Sans CJK SC" data-pptx-page-role="content">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect id="teal-top-rule" data-pptx-role="decoration" x="0" y="0" width="240" height="4" fill="#0B7285"/>
+  <rect id="navy-top-rule" data-pptx-role="decoration" x="240" y="0" width="1040" height="4" fill="#0F2D52"/>
+
+  <g id="page-header" data-pptx-role="header" data-pptx-bounds="56 18 1168 86" font-weight="bold">
+    <text x="56" y="42" font-size="13" fill="#0B7285" xml:space="preserve">08  临床实例与边界剖析</text>
+    <text x="56" y="78" font-size="26" fill="#0F2D52">临床全幅超声病例剖析：M6 纠错提精与二维灰阶物理边界</text>
+    <line x1="56" y1="96" x2="1224" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+  </g>
+
+  <g id="clinical-case-atlas" data-pptx-bounds="56 151 862 461">
+    <image href="../images/fig07_clinical_cases.png" x="56" y="151" width="862" height="461" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="56" y="151" width="862" height="461" fill="none" stroke="#E2E8F0" stroke-width="0.75"/>
+  </g>
+
+  <g id="upper-row-corrections" data-pptx-bounds="948 188 276 172" font-size="13" fill="#334155">
+    <rect x="948" y="192" width="3" height="19" fill="#0B7285"/>
+    <text x="960" y="207" font-size="16.5" font-weight="bold" fill="#0B7285">上排 · 纠错与提精</text>
+    <circle cx="950.5" cy="239" r="2.5" fill="#0B7285"/>
+    <text x="960" y="244"><tspan x="960" dy="0"><tspan font-size="13.5" font-weight="bold" fill="#0F2D52">深部声影救回：</tspan>全图四分区参照</tspan><tspan x="960" dy="20">纠正 M1 误判的深部恶性肿块。</tspan></text>
+    <circle cx="950.5" cy="296" r="2.5" fill="#0B7285"/>
+    <text x="960" y="301"><tspan x="960" dy="0"><tspan font-size="13.5" font-weight="bold" fill="#0F2D52">模糊边界收紧：</tspan>四流方差投票抑制</tspan><tspan x="960" dy="20">边界漂移，紧贴长条浸润边缘。</tspan></text>
+  </g>
+
+  <line id="case-row-divider" data-pptx-role="decoration" x1="948" y1="384" x2="1224" y2="384" stroke="#E2E8F0" stroke-width="1"/>
+
+  <g id="lower-row-physical-limits" data-pptx-bounds="948 408 276 177" font-size="13" fill="#334155">
+    <rect x="948" y="414" width="3" height="19" fill="#B42318"/>
+    <text x="960" y="429" font-size="16.5" font-weight="bold" fill="#B42318">下排 · 客观物理边界</text>
+    <circle cx="950.5" cy="461" r="2.5" fill="#B42318"/>
+    <text x="960" y="466"><tspan x="960" dy="0"><tspan font-size="13.5" font-weight="bold" fill="#0F2D52">类良性灰阶形态：</tspan>前三例定位极准，</tspan><tspan x="960" dy="20">但光整椭圆切面触及二维灰阶上限。</tspan></text>
+    <circle cx="950.5" cy="518" r="2.5" fill="#B42318"/>
+    <text x="960" y="523"><tspan x="960" dy="0"><tspan font-size="13.5" font-weight="bold" fill="#0F2D52">风险保留与展望：</tspan>安全尾部仍保留</tspan><tspan x="960" dy="20">恶性提示，融合弹性/多普勒可破局。</tspan></text>
+  </g>
+
+  <g id="page-footer" data-pptx-role="footer" data-pptx-bounds="56 660 1168 46" font-size="12" fill="#64748B">
+    <line x1="56" y1="668" x2="1224" y2="668" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="56" y="694">ISICDM 2026 挑战赛 · 赛道二（匿名评审答辩）</text>
+    <text x="1224" y="694" text-anchor="end">09 / 11</text>
+  </g>
+</svg>

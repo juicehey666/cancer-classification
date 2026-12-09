@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" lang="zh-CN" font-family="Noto Sans CJK SC" data-pptx-page-role="content">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect id="teal-top-rule" data-pptx-role="decoration" x="0" y="0" width="240" height="4" fill="#0B7285"/>
+  <rect id="navy-top-rule" data-pptx-role="decoration" x="240" y="0" width="1040" height="4" fill="#0F2D52"/>
+
+  <g id="page-header" data-pptx-role="header" data-pptx-bounds="56 18 1168 86" font-weight="bold">
+    <text x="56" y="42" font-size="13" fill="#0B7285" xml:space="preserve">01  问题剖析与验证协议</text>
+    <text x="56" y="78" font-size="26" fill="#0F2D52">临床核心瓶颈与零泄露五折验证规范</text>
+    <line x1="56" y1="96" x2="1224" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+  </g>
+
+  <g id="dataset-gallery" data-pptx-bounds="56 138 716 500">
+    <image href="../images/fig01_dataset_gallery.png" x="56" y="158" width="716" height="410" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="56" y="158" width="716" height="410" fill="none" stroke="#E2E8F0" stroke-width="0.75"/>
+    <text x="56" y="594" font-size="12.5" fill="#64748B" xml:space="preserve">图 1  数据集 A 多厂商设备界面与灰阶 LUT 差异（上）及良恶性多尺度形态分布（下）。</text>
+  </g>
+
+  <g id="clinical-bottlenecks" data-pptx-bounds="812 138 412 251" font-size="13.5" fill="#334155">
+    <rect x="812" y="150" width="3" height="20" fill="#B42318"/>
+    <text x="824" y="166" font-size="18" font-weight="bold" fill="#0F2D52">三大核心瓶颈（75% 权重押高 IoU）</text>
+
+    <circle cx="815" cy="197" r="2.5" fill="#B42318"/>
+    <text x="826" y="202"><tspan x="826" dy="0"><tspan font-size="14.5" font-weight="bold" fill="#0F2D52">声影致高 IoU 衰减：</tspan>后方声影模糊浸润边界，</tspan><tspan x="826" dy="21">数像素偏移即重挫 AP@90/95。</tspan></text>
+
+    <circle cx="815" cy="255" r="2.5" fill="#B42318"/>
+    <text x="826" y="260"><tspan x="826" dy="0"><tspan font-size="14.5" font-weight="bold" fill="#0F2D52">二阶段过自信饱和：</tspan>局部裁剪极端 logit 占 72–93%，</tspan><tspan x="826" dy="21">易放大跨设备域偏移。</tspan></text>
+
+    <circle cx="815" cy="313" r="2.5" fill="#B42318"/>
+    <text x="826" y="318"><tspan x="826" dy="0"><tspan font-size="14.5" font-weight="bold" fill="#0F2D52">小样本方差与泄露：</tspan>637 图含 9 种设备分辨率，</tspan><tspan x="826" dy="21">单一种子与挑轮易生偏倚。</tspan></text>
+
+    <line x1="812" y1="388" x2="1224" y2="388" stroke="#E2E8F0" stroke-width="1"/>
+  </g>
+
+  <g id="validation-protocol" data-pptx-bounds="812 400 412 238" font-size="13.5" fill="#334155">
+    <rect x="812" y="408" width="3" height="20" fill="#0B7285"/>
+    <text x="824" y="424" font-size="18" font-weight="bold" fill="#0F2D52">零泄露、去偏倚五折协议</text>
+
+    <circle cx="815" cy="455" r="2.5" fill="#0B7285"/>
+    <text x="826" y="460"><tspan x="826" dy="0"><tspan font-size="14.5" font-weight="bold" fill="#0F2D52">同源组锁定隔离：</tspan>聚类锁定 11 组（23 图）同源图像，</tspan><tspan x="826" dy="21">按 625 独立组分层五折。</tspan></text>
+
+    <circle cx="815" cy="513" r="2.5" fill="#0B7285"/>
+    <text x="826" y="518"><tspan x="826" dy="0"><tspan font-size="14.5" font-weight="bold" fill="#0F2D52">固定末轮零挑轮：</tspan>一/二阶段全程固定末轮与 EMA，</tspan><tspan x="826" dy="21">绝不按验证集挑 best.pt。</tspan></text>
+
+    <circle cx="815" cy="571" r="2.5" fill="#0B7285"/>
+    <text x="826" y="576"><tspan x="826" dy="0"><tspan font-size="14.5" font-weight="bold" fill="#0F2D52">统计门禁验消融：</tspan>625 组 × 5,000 次配对 Bootstrap 把关，</tspan><tspan x="826" dy="21">零接触测试集 B。</tspan></text>
+  </g>
+
+  <g id="page-footer" data-pptx-role="footer" data-pptx-bounds="56 660 1168 46" font-size="12" fill="#64748B">
+    <line x1="56" y1="668" x2="1224" y2="668" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="56" y="694">ISICDM 2026 挑战赛 · 赛道二（匿名评审答辩）</text>
+    <text x="1224" y="694" text-anchor="end">02 / 11</text>
+  </g>
+</svg>

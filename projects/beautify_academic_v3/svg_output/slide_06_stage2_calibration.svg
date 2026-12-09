@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" lang="zh-CN" font-family="Noto Sans CJK SC" data-pptx-page-role="content">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect id="teal-top-rule" data-pptx-role="decoration" x="0" y="0" width="240" height="4" fill="#0B7285"/>
+  <rect id="navy-top-rule" data-pptx-role="decoration" x="240" y="0" width="1040" height="4" fill="#0F2D52"/>
+
+  <g id="page-header" data-pptx-role="header" data-pptx-bounds="56 18 1168 86" font-weight="bold">
+    <text x="56" y="42" font-size="13" fill="#0B7285" xml:space="preserve">05  核心突破三 · 抗饱和判别</text>
+    <text x="56" y="78" font-size="26" fill="#0F2D52">全图四解剖分区双主干：根治二阶段过自信饱和</text>
+    <line x1="56" y1="96" x2="1224" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+  </g>
+
+  <g id="stage2-calibration-figure" data-pptx-bounds="56 122 1168 414">
+    <image href="../images/fig05_stage2_calibration.png" x="56" y="122" width="1168" height="414" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <line id="insights-divider" data-pptx-role="decoration" x1="56" y1="558" x2="1224" y2="558" stroke="#E2E8F0" stroke-width="1"/>
+
+  <g id="anatomical-reference" data-pptx-bounds="56 566 552 82" font-size="13.5" fill="#334155">
+    <rect x="56" y="576" width="3" height="18" fill="#0B7285"/>
+    <text x="68" y="590" font-size="15.5" font-weight="bold" fill="#0F2D52">解剖参照与卷积 / 层级注意互补</text>
+    <text x="68" y="616">整图池化瘤内、瘤周、声影与同深健康参照，有效抵消跨设备曝光增益漂移；<tspan x="68" dy="22">ConvNeXt-S-v2 提细粒度纹理，Swin-B 建跨区空间关联，小样本远稳于纯 ViT。</tspan></text>
+  </g>
+
+  <g id="cross-stage-calibration" data-pptx-bounds="664 566 560 82" font-size="13.5" fill="#334155">
+    <rect x="664" y="576" width="3" height="18" fill="#0F2D52"/>
+    <text x="676" y="590" font-size="15.5" font-weight="bold" fill="#0F2D52">抗饱和校准如何护航跨阶段融合</text>
+    <text x="676" y="616">标签平滑（0.08）、逆频加权与解剖流形 Mixup 协同压平 0/1 极端置信尖峰；<tspan x="676" dy="22">连续可信的后验概率避免在 60:40 融合中以过自信错误「一票否决」一阶段判别。</tspan></text>
+  </g>
+
+  <g id="page-footer" data-pptx-role="footer" data-pptx-bounds="56 660 1168 46" font-size="12" fill="#64748B">
+    <line x1="56" y1="668" x2="1224" y2="668" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="56" y="694">ISICDM 2026 挑战赛 · 赛道二（匿名评审答辩）</text>
+    <text x="1224" y="694" text-anchor="end">06 / 11</text>
+  </g>
+</svg>
