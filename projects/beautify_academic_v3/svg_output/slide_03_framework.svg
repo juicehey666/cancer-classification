@@ -10,10 +10,10 @@
       <polygon points="0,0 4,2 0,4" fill="#E0F2FE"/>
     </marker>
     <clipPath id="clip-input-us">
-      <rect x="68" y="160" width="122" height="136" rx="5"/>
+      <rect x="72" y="193" width="114" height="125" rx="3"/>
     </clipPath>
     <clipPath id="clip-anat-us">
-      <rect x="666" y="312" width="280" height="162" rx="4"/>
+      <rect x="662" y="322" width="260" height="150" rx="4"/>
     </clipPath>
   </defs>
 
@@ -21,203 +21,193 @@
   <rect id="teal-top-rule" data-pptx-role="decoration" x="0" y="0" width="240" height="4" fill="#0B7285"/>
   <rect id="navy-top-rule" data-pptx-role="decoration" x="240" y="0" width="1040" height="4" fill="#0F2D52"/>
 
-  <g id="page-header" data-pptx-role="header" data-pptx-bounds="56 18 1168 81" font-weight="bold">
-    <text x="56" y="38" font-size="16" fill="#0B7285" xml:space="preserve">02  总体方法框架</text>
-    <text x="56" y="80" font-size="33" fill="#0F2D52">总体框架 M6：四流认知定位与四分区抗饱和判别</text>
-    <line x1="56" y1="98" x2="1224" y2="98" stroke="#E2E8F0" stroke-width="1"/>
+  <g id="page-header" data-pptx-role="header" data-pptx-bounds="56 18 1168 86" font-weight="bold">
+    <text x="56" y="42" font-size="13" fill="#0B7285" xml:space="preserve">02  总体方法框架</text>
+    <text x="56" y="78" font-size="26" fill="#0F2D52">总体框架 M6 (Ours)：四流认知定位与全图四分区抗饱和判别</text>
+    <line x1="56" y1="96" x2="1224" y2="96" stroke="#E2E8F0" stroke-width="1"/>
   </g>
 
-  <g id="two-stage-framework" data-pptx-bounds="56 114 1168 492" font-size="16" fill="#475569">
+  <g id="two-stage-framework" data-pptx-bounds="56 124 1168 478" font-size="12" fill="#475569">
     <g id="physics-preserving-input">
-      <rect x="56" y="114" width="146" height="492" fill="#F8FAFC"/>
-      <rect x="56" y="114" width="146" height="3" fill="#475569"/>
-      <text x="68" y="142" font-size="17" font-weight="bold" fill="#334155">输入与保真</text>
+      <rect x="56" y="124" width="146" height="478" fill="#F8FAFC"/>
+      <rect x="56" y="124" width="146" height="3" fill="#475569"/>
+      <text x="68" y="153" font-size="13" font-weight="bold" fill="#334155">输入与物理保真</text>
 
       <g id="input-ultrasound-window">
-        <rect x="68" y="160" width="122" height="136" rx="5" fill="#0F2D52"/>
-        <image href="../images/opt3_input_real_us.png" x="68" y="160" width="122" height="136" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip-input-us)"/>
-        <rect x="106.488" y="179.224" width="60.032" height="35.376" rx="3" fill="none" stroke="#5EEAD4" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <rect x="68" y="174" width="122" height="176" rx="6" fill="#0F2D52"/>
+        <path d="M68 191 V180 Q68 174 74 174 H184 Q190 174 190 180 V191 Z" fill="#0B192D"/>
+        <text x="76" y="186" font-size="9.5" fill="#94A3B8">B-MODE RAW</text>
+        <circle cx="180" cy="182.5" r="2" fill="#14B8A6"/>
+        <image href="../images/opt3_input_real_us.png" x="72" y="193" width="114" height="125" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip-input-us)"/>
+        <rect x="108" y="210" width="56" height="33" rx="3" fill="none" stroke="#5EEAD4" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="129" y="338" text-anchor="middle" font-size="10" fill="#CBD5E1">真实乳腺 B 超切面</text>
       </g>
-      <text x="68" y="332" font-weight="bold" fill="#0F2D52">多分辨率 B 超</text>
-      <text x="68" y="374" fill="#334155">物理保真增强</text>
-      <text x="68" y="416" font-weight="bold" fill="#0B7285">6 视角 TTA</text>
+      <text x="68" y="376" fill="#0F2D52" font-size="12.5" font-weight="bold">多分辨率 B 超原图</text>
+      <line x1="68" y1="395" x2="190" y2="395" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="68" y="429">物理保真增强<tspan x="68" dy="21" font-size="11" fill="#64748B">禁垂翻 · 保留声影</tspan></text>
+      <text x="68" y="518" font-size="11.5" font-weight="bold" fill="#0B7285">6 视角多尺度 TTA</text>
     </g>
 
     <g id="stage-one-localization">
-      <rect x="220" y="114" width="402" height="492" fill="#F8FAFC"/>
-      <rect x="220" y="114" width="402" height="3" fill="#0F2D52"/>
-      <text x="232" y="142" font-size="17.5" font-weight="bold" fill="#0F2D52">STAGE 1 · 三范式四流定位</text>
+      <rect x="226" y="124" width="384" height="478" fill="#F8FAFC"/>
+      <rect x="226" y="124" width="384" height="3" fill="#0F2D52"/>
+      <text x="240" y="153" font-size="13.5" font-weight="bold" fill="#0F2D52">STAGE 1 · 三范式四流对称认知定位</text>
 
-      <g id="independent-detector-streams">
-        <g id="stream-yolov8m">
-          <rect x="232" y="160" width="182" height="84" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-          <rect x="232" y="167" width="3" height="70" fill="#1E40AF"/>
-          <text x="245" y="194" font-size="17" font-weight="bold" fill="#0F2D52">流 1 · YOLOv8m</text>
-          <text x="245" y="221">局部 CNN · DFL</text>
-        </g>
-        <g id="stream-rt-detr">
-          <rect x="232" y="266" width="182" height="84" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-          <rect x="232" y="273" width="3" height="70" fill="#1E40AF"/>
-          <text x="245" y="300" font-size="17" font-weight="bold" fill="#0F2D52">流 2 · RT-DETR-l</text>
-          <text x="245" y="327">全局注意 · 查询</text>
-        </g>
-        <g id="stream-d-fine-s1">
-          <rect x="232" y="372" width="182" height="84" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-          <rect x="232" y="379" width="3" height="70" fill="#0B7285"/>
-          <text x="245" y="406" font-size="17" font-weight="bold" fill="#0F2D52">流 3 · D-FINE (S1)</text>
-          <text x="245" y="433">33-bin 原生 FDR</text>
-        </g>
-        <g id="stream-d-fine-s2">
-          <rect x="232" y="478" width="182" height="84" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-          <rect x="232" y="485" width="3" height="70" fill="#0B7285"/>
-          <text x="245" y="512" font-size="17" font-weight="bold" fill="#0F2D52">流 4 · D-FINE (S2)</text>
-          <text x="245" y="539">独立种子去相关</text>
-        </g>
+      <g id="independent-detector-streams" font-size="11.5">
+        <rect x="240" y="174" width="164" height="74" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <rect x="240" y="181" width="3" height="60" fill="#1E40AF"/>
+        <text x="253" y="195"><tspan font-size="13.5" font-weight="bold" fill="#0F2D52">流 1 · YOLOv8m</tspan><tspan x="253" dy="19">局部 CNN · DFL</tspan><tspan x="253" dy="17" fill="#64748B">流内方差 τ²(1)</tspan></text>
+
+        <rect x="240" y="275" width="164" height="74" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <rect x="240" y="282" width="3" height="60" fill="#1E40AF"/>
+        <text x="253" y="296"><tspan font-size="13.5" font-weight="bold" fill="#0F2D52">流 2 · RT-DETR-l</tspan><tspan x="253" dy="19">全局注意 · 300 查询</tspan><tspan x="253" dy="17" fill="#64748B">流内方差 τ²(2)</tspan></text>
+
+        <rect x="240" y="376" width="164" height="74" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <rect x="240" y="383" width="3" height="60" fill="#0B7285"/>
+        <text x="253" y="397"><tspan font-size="13.5" font-weight="bold" fill="#0F2D52">流 3 · D-FINE-L (S1)</tspan><tspan x="253" dy="19">33-bin 原生 FDR</tspan><tspan x="253" dy="17" fill="#64748B">独立方差 τ²(3)</tspan></text>
+
+        <rect x="240" y="477" width="164" height="74" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <rect x="240" y="484" width="3" height="60" fill="#0B7285"/>
+        <text x="253" y="498"><tspan font-size="13.5" font-weight="bold" fill="#0F2D52">流 4 · D-FINE-L (S2)</tspan><tspan x="253" dy="19">独立种子去相关</tspan><tspan x="253" dy="17" fill="#64748B">独立方差 τ²(4)</tspan></text>
       </g>
 
       <g id="inverse-variance-vote">
-        <rect x="434" y="160" width="176" height="196" rx="6" fill="#FFFFFF" stroke="#0F2D52" stroke-width="1"/>
-        <text x="448" y="197" font-size="17.5" font-weight="bold" fill="#0F2D52">对称逆方差投票</text>
-        <text x="448" y="236" font-weight="bold" fill="#0F2D52">w ∝ S / (τ² + σ²)</text>
-        <line x1="448" y1="257" x2="596" y2="257" stroke="#CBD5E1" stroke-width="1"/>
-        <text x="448" y="289" fill="#334155">四边亚像素校准</text>
-        <text x="448" y="326" font-weight="bold" fill="#0F2D52">精修框 b* &amp; s_loc</text>
+        <rect x="428" y="174" width="168" height="172" rx="6" fill="#FFFFFF" stroke="#0F2D52" stroke-width="1"/>
+        <text x="442" y="207" font-size="14.5" font-weight="bold" fill="#0F2D52">对称逆方差投票</text>
+        <text x="442" y="242" font-size="13" font-weight="bold" fill="#0F2D52">w ∝ S / (τ² + σ²_px)</text>
+        <line x1="442" y1="257" x2="582" y2="257" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="442" y="285">四边半收缩亚像素校准</text>
+        <text x="442" y="326" font-size="12.5" font-weight="bold" fill="#0F2D52">精修框 b* &amp; s_loc</text>
+        <text x="582" y="326" text-anchor="end" font-size="10.5" font-weight="bold" fill="#526C86">ROI</text>
       </g>
 
       <g id="view-agreement-and-quality">
-        <rect x="434" y="374" width="176" height="188" rx="6" fill="#F2FAFB" stroke="#0B7285" stroke-width="1"/>
-        <text x="448" y="410" font-size="17.5" font-weight="bold" fill="#0B7285">24/120 视角一致</text>
-        <text x="448" y="446" fill="#334155">质量代理 <tspan font-weight="bold" fill="#0B7285">q24</tspan></text>
-        <text x="448" y="480" fill="#334155">检测概率 <tspan font-weight="bold" fill="#0F2D52">p_det</tspan></text>
-        <line x1="448" y1="505" x2="596" y2="505" stroke="#99D5DC" stroke-width="1"/>
-        <text x="448" y="539" font-weight="bold" fill="#B42318">恶性 AP@95 4.39×</text>
+        <rect x="428" y="374" width="168" height="177" rx="6" fill="#F2FAFB" stroke="#0B7285" stroke-width="1"/>
+        <text x="442" y="409" font-size="14" font-weight="bold" fill="#0B7285">24 / 120 视角一致度</text>
+        <text x="442" y="447">零训练质量代理 <tspan font-weight="bold" fill="#0B7285">q24</tspan><tspan x="442" dy="32">三族检测概率 <tspan font-weight="bold" fill="#0F2D52">p_det</tspan></tspan></text>
+        <line x1="442" y1="500" x2="582" y2="500" stroke="#99D5DC" stroke-width="1"/>
+        <text x="442" y="530" font-size="12" font-weight="bold" fill="#B42318">恶性 IoU≥0.95 翻 2.17×</text>
       </g>
     </g>
 
     <g id="stage-two-anatomical-classification">
-      <rect x="640" y="114" width="332" height="492" fill="#F4FAFB"/>
-      <rect x="640" y="114" width="332" height="3" fill="#0B7285"/>
-      <text x="652" y="142" font-size="17.5" font-weight="bold" fill="#0B7285">STAGE 2 · 四分区抗饱和判别</text>
+      <rect x="634" y="124" width="316" height="478" fill="#F4FAFB"/>
+      <rect x="634" y="124" width="316" height="3" fill="#0B7285"/>
+      <text x="648" y="153" font-size="13.5" font-weight="bold" fill="#0B7285">STAGE 2 · 解剖上下文抗饱和判别</text>
 
       <g id="local-dual-view">
-        <rect x="652" y="160" width="308" height="74" rx="6" fill="#FFFFFF" stroke="#99D5DC" stroke-width="1"/>
-        <text x="666" y="189" font-size="17" font-weight="bold" fill="#0F2D52">局部双视角分支</text>
-        <text x="666" y="216">Tight (3ch) + BoxMask (4ch)</text>
+        <rect x="648" y="174" width="288" height="72" rx="6" fill="#FFFFFF" stroke="#99D5DC" stroke-width="1"/>
+        <text x="662" y="203" font-size="14" font-weight="bold" fill="#0F2D52">局部双视角分支（保留微纹理）</text>
+        <text x="662" y="225">ConvNeXt-S Tight (3ch) + BoxMask (4ch)</text>
       </g>
 
       <g id="whole-image-anatomical-pooling">
-        <rect x="652" y="248" width="308" height="314" rx="6" fill="#FFFFFF" stroke="#0B7285" stroke-width="1.2"/>
-        <text x="666" y="276" font-size="18" font-weight="bold" fill="#0B7285">全图四解剖分区双主干</text>
-        <text x="666" y="299">ConvNeXt-S + Swin-B</text>
+        <rect x="648" y="258" width="288" height="293" rx="6" fill="#FFFFFF" stroke="#0B7285" stroke-width="1.2"/>
+        <text x="662" y="284" font-size="15.5" font-weight="bold" fill="#0B7285">全图四解剖分区双主干</text>
+        <text x="662" y="306">ConvNeXt-S-v2 (512) + Swin-B-384</text>
 
         <g id="four-region-ultrasound-window">
-          <rect x="666" y="312" width="280" height="162" rx="4" fill="#0F2D52"/>
-          <image href="../images/opt3_anat4zone_real_us.png" x="666" y="312" width="280" height="162" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip-anat-us)"/>
-          <rect x="666" y="312" width="280" height="162" rx="4" fill="none" stroke="#0F2D52" stroke-width="1"/>
+          <image href="../images/opt3_anat4zone_real_us.png" x="662" y="322" width="260" height="150" preserveAspectRatio="xMidYMid meet" clip-path="url(#clip-anat-us)"/>
+          <rect x="662" y="322" width="260" height="150" rx="4" fill="none" stroke="#0F2D52" stroke-width="1"/>
 
-          <!-- Scale the original 260 × 150 overlay by 14/13 and center it in the 280 × 162 window. -->
-          <rect id="intratumoral-region" x="745.692" y="332.692" width="77.538" height="81.846" rx="4.308" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
-          <rect id="peritumoral-region" x="736" y="323" width="96.923" height="101.231" rx="6.462" fill="none" stroke="#5EEAD4" stroke-width="1.3" stroke-dasharray="4 3"/>
-          <rect id="posterior-shadow-region" x="752.154" y="419.923" width="62.462" height="48.462" rx="3.231" fill="#F43F5E" fill-opacity="0.24" stroke="#FDA4AF" stroke-width="1.15" stroke-dasharray="3 2"/>
-          <rect id="same-depth-reference-region" x="862" y="348.846" width="68.923" height="49.538" rx="4.308" fill="#38BDF8" fill-opacity="0.16" stroke="#E0F2FE" stroke-width="1.2" stroke-dasharray="4 3"/>
-          <line x1="836.154" y1="373.615" x2="858.769" y2="373.615" stroke="#E0F2FE" stroke-width="1.15" marker-start="url(#arrow-depth-comparison)" marker-end="url(#arrow-depth-comparison)"/>
+          <rect id="intratumoral-region" x="736" y="341" width="72" height="76" rx="4" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+          <rect id="peritumoral-region" x="727" y="332" width="90" height="94" rx="6" fill="none" stroke="#5EEAD4" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <rect id="posterior-shadow-region" x="742" y="422" width="58" height="45" rx="3" fill="#F43F5E" fill-opacity="0.24" stroke="#FDA4AF" stroke-width="1.15" stroke-dasharray="3 2"/>
+          <rect id="same-depth-reference-region" x="844" y="356" width="64" height="46" rx="4" fill="#38BDF8" fill-opacity="0.16" stroke="#E0F2FE" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="820" y1="379" x2="841" y2="379" stroke="#E0F2FE" stroke-width="1.15" marker-start="url(#arrow-depth-comparison)" marker-end="url(#arrow-depth-comparison)"/>
 
-          <g id="anatomical-region-labels" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">
+          <g id="anatomical-region-labels" font-size="11" font-weight="bold" fill="#FFFFFF">
             <g id="intratumoral-label">
-              <line x1="730" y1="341" x2="745.692" y2="341" stroke="#38BDF8" stroke-width="1"/>
-              <rect x="672" y="330" width="58" height="22" rx="3" fill="#0F2D52"/>
-              <text x="701" y="346">① 瘤内</text>
+              <line x1="715" y1="345" x2="736" y2="345" stroke="#38BDF8" stroke-width="1"/>
+              <rect x="668" y="336" width="47" height="18" rx="3" fill="#0F2D52" fill-opacity="0.86"/>
+              <text x="673" y="349">① 瘤内</text>
             </g>
             <g id="peritumoral-label">
-              <line x1="730" y1="380" x2="736" y2="380" stroke="#5EEAD4" stroke-width="1"/>
-              <rect x="672" y="369" width="58" height="22" rx="3" fill="#0F2D52"/>
-              <text x="701" y="385">② 瘤周</text>
+              <line x1="715" y1="385" x2="727" y2="385" stroke="#5EEAD4" stroke-width="1"/>
+              <rect x="668" y="376" width="47" height="18" rx="3" fill="#0F2D52" fill-opacity="0.86"/>
+              <text x="673" y="389">② 瘤周</text>
             </g>
             <g id="posterior-shadow-label">
-              <line x1="730" y1="449" x2="752.154" y2="449" stroke="#FDA4AF" stroke-width="1"/>
-              <rect x="672" y="438" width="58" height="22" rx="3" fill="#0F2D52"/>
-              <text x="701" y="454">③ 声影</text>
+              <line x1="735" y1="449" x2="742" y2="449" stroke="#FDA4AF" stroke-width="1"/>
+              <rect x="668" y="440" width="67" height="18" rx="3" fill="#0F2D52" fill-opacity="0.86"/>
+              <text x="673" y="453">③ 后方声影</text>
             </g>
             <g id="same-depth-reference-label">
-              <line x1="896.5" y1="339" x2="896.5" y2="348.846" stroke="#E0F2FE" stroke-width="1"/>
-              <rect x="867.5" y="317" width="58" height="22" rx="3" fill="#0F2D52"/>
-              <text x="896.5" y="333">④ 同深</text>
+              <line x1="876" y1="346" x2="876" y2="356" stroke="#E0F2FE" stroke-width="1"/>
+              <rect x="840" y="328" width="72" height="18" rx="3" fill="#0F2D52" fill-opacity="0.86"/>
+              <text x="876" y="341" text-anchor="middle">④ 同深参考</text>
             </g>
           </g>
         </g>
 
-        <text x="666" y="502">标签平滑 + 流形 Mixup</text>
-        <text x="666" y="536" font-size="16.5" font-weight="bold" fill="#0B7285">饱和 0.8% · AUC 0.9769</text>
+        <text x="662" y="496" font-size="11.5">标签平滑 + 逆频加权 + 解剖流形 Mixup</text>
+        <line x1="662" y1="507" x2="922" y2="507" stroke="#99D5DC" stroke-width="1"/>
+        <text x="662" y="530" font-size="12.5" font-weight="bold" fill="#0B7285" xml:space="preserve">极端饱和 72–93% → 0.8%  ·  AUC 0.9769</text>
       </g>
     </g>
 
     <g id="fusion-and-safety-calibration">
-      <rect x="990" y="114" width="234" height="492" fill="#FBF9F9"/>
-      <rect x="990" y="114" width="234" height="3" fill="#B42318"/>
-      <text x="1002" y="142" font-size="17.5" font-weight="bold" fill="#B42318">FUSION · 校准输出</text>
+      <rect x="974" y="124" width="250" height="478" fill="#FBF9F9"/>
+      <rect x="974" y="124" width="250" height="3" fill="#B42318"/>
+      <text x="988" y="153" font-size="13.5" font-weight="bold" fill="#B42318">FUSION · 安全校准输出</text>
 
       <g id="cross-stage-probability-fusion">
-        <rect x="1002" y="160" width="210" height="96" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-        <text x="1016" y="195" font-size="17.5" font-weight="bold" fill="#0F2D52">跨阶段概率融合</text>
-        <text x="1016" y="230" font-weight="bold" fill="#0F2D52">0.60 p_det + 0.40 p_s2</text>
+        <rect x="988" y="174" width="222" height="90" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="1002" y="207" font-size="14.5" font-weight="bold" fill="#0F2D52">跨阶段概率融合</text>
+        <text x="1002" y="241" font-size="13.5" font-weight="bold" fill="#0F2D52">p_f = 0.60 p_det + 0.40 p_s2</text>
       </g>
 
       <g id="operating-point-calibration">
-        <rect x="1002" y="280" width="210" height="122" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
-        <text x="1016" y="314" font-size="17.5" font-weight="bold" fill="#0F2D52">安全尾部校准</text>
-        <text x="1016" y="347" fill="#334155">乘性融合 √q24</text>
-        <text x="1016" y="379" fill="#334155">次类 &lt;0.25 · 零误检</text>
+        <rect x="988" y="290" width="222" height="122" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+        <text x="1002" y="322" font-size="14.5" font-weight="bold" fill="#0F2D52">工作点安全尾部校准</text>
+        <text x="1002" y="354">乘性融合 √q24 质量代理<tspan x="1002" dy="32">次类封顶 &lt;0.25 · 零工作点误检</tspan></text>
       </g>
 
       <g id="m6-oof-output">
-        <rect x="1002" y="426" width="210" height="136" rx="6" fill="#0F2D52"/>
-        <path d="M1002 432 Q1002 426 1008 426 H1206 Q1212 426 1212 432 Q1210 429 1206 429 H1008 Q1004 429 1002 432 Z" fill="#14B8A6"/>
-        <text x="1016" y="460" font-weight="bold" fill="#5EEAD4">M6 (Ours) 最终输出</text>
-        <text x="1016" y="502" font-size="26" font-weight="bold" fill="#FFFFFF">OOF 85.844</text>
-        <text x="1016" y="537" fill="#CBD5E1">mAP 0.8257 · 1Cls 80.5</text>
+        <rect x="988" y="438" width="222" height="113" rx="6" fill="#0F2D52"/>
+        <path d="M988 444 Q988 438 994 438 H1204 Q1210 438 1210 444 Q1208 441 1204 441 H994 Q990 441 988 444 Z" fill="#14B8A6"/>
+        <text x="1002" y="467" font-size="13" font-weight="bold" fill="#5EEAD4">M6 (Ours) 最终输出</text>
+        <text x="1002" y="503" font-size="20" font-weight="bold" fill="#FFFFFF" xml:space="preserve">五折 OOF  85.844</text>
+        <text x="1002" y="531" font-size="11.5" fill="#CBD5E1" xml:space="preserve">mAP@50:95  0.8257  ·  1Cls  80.506</text>
       </g>
     </g>
 
     <g id="routing-localization" fill="none" stroke="#526C86" stroke-width="1.35">
-      <path d="M166 411 H211 M211 202 V520"/>
-      <path d="M211 202 H232" marker-end="url(#arrow-localization)"/>
-      <path d="M211 308 H232" marker-end="url(#arrow-localization)"/>
-      <path d="M211 414 H232" marker-end="url(#arrow-localization)"/>
-      <path d="M211 520 H232" marker-end="url(#arrow-localization)"/>
-      <path d="M414 202 H424 V520 H414 M414 308 H424 M414 414 H424"/>
-      <path d="M424 254 H434" marker-end="url(#arrow-localization)"/>
-      <path d="M424 468 H434" marker-end="url(#arrow-localization)"/>
-      <path d="M610 322 H630 V197 H652" marker-end="url(#arrow-localization)"/>
-      <path d="M630 272 H652" marker-end="url(#arrow-localization)"/>
-      <path d="M610 475 H617 V578 H656"/>
-      <path d="M710 578 H978 V239 H1002" marker-end="url(#arrow-localization)"/>
-      <path d="M1107 256 V280" marker-end="url(#arrow-localization)"/>
-      <path d="M1107 402 V426" marker-end="url(#arrow-localization)"/>
+      <path d="M184 514 H214 V211"/>
+      <path d="M214 211 H240" marker-end="url(#arrow-localization)"/>
+      <path d="M214 312 H240" marker-end="url(#arrow-localization)"/>
+      <path d="M214 413 H240" marker-end="url(#arrow-localization)"/>
+      <path d="M214 514 H240" marker-end="url(#arrow-localization)"/>
+      <path d="M404 211 H416 V514 H404 M404 312 H416 M404 413 H416"/>
+      <path d="M416 245 H428" marker-end="url(#arrow-localization)"/>
+      <path d="M416 443 H428" marker-end="url(#arrow-localization)"/>
+      <path d="M596 322 H627 V211 H648" marker-end="url(#arrow-localization)"/>
+      <path d="M627 284 H648" marker-end="url(#arrow-localization)"/>
+      <path d="M596 475 H616 V562 H958 V244 H988" marker-end="url(#arrow-localization)"/>
+      <path d="M1099 264 V290" marker-end="url(#arrow-localization)"/>
+      <path d="M1099 412 V438" marker-end="url(#arrow-localization)"/>
     </g>
 
     <g id="routing-classification-and-quality" fill="none" stroke="#0B7285" stroke-width="1.35">
-      <path d="M960 197 H968 V405 H960"/>
-      <path d="M968 197 H1002" marker-end="url(#arrow-classification)"/>
-      <path d="M522 562 V594 H985 V346 H1002" stroke-dasharray="6 3" marker-end="url(#arrow-classification)"/>
+      <path d="M936 211 H944 V404 H936"/>
+      <path d="M944 211 H988" marker-end="url(#arrow-classification)"/>
+      <path d="M512 551 V586 H969 V350 H988" stroke-dasharray="6 3" marker-end="url(#arrow-classification)"/>
     </g>
-    <g id="probability-and-quality-labels" font-size="15" font-weight="bold" text-anchor="middle" fill="#0B7285">
-      <rect x="961" y="171" width="40" height="22" rx="3" fill="#FFFFFF"/>
-      <text x="981" y="187">p_s2</text>
-      <rect x="656" y="566" width="54" height="23" rx="3" fill="#FFFFFF"/>
-      <text x="683" y="582" fill="#526C86">p_det</text>
-      <rect x="533" y="571" width="42" height="21" rx="3" fill="#FFFFFF"/>
-      <text x="554" y="585">q24</text>
+    <g id="probability-and-quality-labels" font-size="10.5" font-weight="bold" fill="#0B7285">
+      <text x="953" y="226">p_s2</text>
+      <text x="648" y="576" fill="#526C86">p_det</text>
+      <text x="523" y="575" font-size="11">q24</text>
     </g>
   </g>
 
-  <g id="framework-summary" data-pptx-bounds="56 624 1168 34">
-    <rect x="56" y="628" width="3" height="22" fill="#0B7285"/>
-    <text x="70" y="646" font-size="20" xml:space="preserve"><tspan font-weight="bold" fill="#0F2D52">核心机制：</tspan><tspan fill="#334155">四流方差投票稳边界  ·  </tspan><tspan font-weight="bold" fill="#0B7285">全图四分区压饱和至 0.8%</tspan><tspan fill="#334155">  ·  </tspan><tspan font-weight="bold" fill="#B42318">60:40 安全融合</tspan><tspan fill="#334155">零误检。</tspan></text>
+  <g id="framework-summary" data-pptx-bounds="56 612 1168 43">
+    <rect x="56" y="622" width="3" height="17" fill="#0B7285"/>
+    <text x="68" y="636" font-size="14" fill="#334155" xml:space="preserve"><tspan font-weight="bold" fill="#0F2D52">核心机制：</tspan>一阶段<tspan font-weight="bold" fill="#0F2D52">四流独立方差投票</tspan>消除跨种子漂移  ·  二阶段<tspan font-weight="bold" fill="#0B7285">全图四解剖分区</tspan>根治过自信饱和  ·  跨阶段 <tspan font-weight="bold" fill="#0F2D52">60:40 安全尾部融合</tspan>保序零误检。</text>
   </g>
 
-  <g id="page-footer" data-pptx-role="footer" data-pptx-bounds="56 674 1168 32" font-size="15" fill="#64748B">
-    <line x1="56" y1="674" x2="1224" y2="674" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="56" y="700">ISICDM 2026 挑战赛 · 赛道二（匿名评审答辩）</text>
-    <text x="1224" y="700" text-anchor="end">03 / 11</text>
+  <g id="page-footer" data-pptx-role="footer" data-pptx-bounds="56 660 1168 46" font-size="12" fill="#64748B">
+    <line x1="56" y1="668" x2="1224" y2="668" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="56" y="694">ISICDM 2026 挑战赛 · 赛道二（匿名评审答辩）</text>
+    <text x="1224" y="694" text-anchor="end">03 / 11</text>
   </g>
 </svg>

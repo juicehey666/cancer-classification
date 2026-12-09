@@ -3,33 +3,33 @@
   <rect id="teal-top-rule" data-pptx-role="decoration" x="0" y="0" width="240" height="4" fill="#0B7285"/>
   <rect id="navy-top-rule" data-pptx-role="decoration" x="240" y="0" width="1040" height="4" fill="#0F2D52"/>
 
-  <g id="page-header" data-pptx-role="header" data-pptx-bounds="56 16 1168 86" font-weight="bold">
-    <text x="56" y="38" font-size="16" fill="#0B7285" xml:space="preserve">04  核心突破二 · 机理消融与取舍</text>
-    <text x="56" y="80" font-size="33" fill="#0F2D52">统计门禁受控消融与四流独立分流机理</text>
-    <line x1="56" y1="98" x2="1224" y2="98" stroke="#E2E8F0" stroke-width="1"/>
+  <g id="page-header" data-pptx-role="header" data-pptx-bounds="56 18 1168 86" font-weight="bold">
+    <text x="56" y="42" font-size="13" fill="#0B7285" xml:space="preserve">04  核心突破二 · 机理消融与取舍</text>
+    <text x="56" y="78" font-size="26" fill="#0F2D52">统计门禁受控消融与四流独立分流机理</text>
+    <line x1="56" y1="96" x2="1224" y2="96" stroke="#E2E8F0" stroke-width="1"/>
   </g>
 
-  <g id="controlled-ablations" data-pptx-bounds="114 112 1052 410">
-    <image href="../images/fig04_ablations.png" x="114" y="112" width="1052" height="410" preserveAspectRatio="xMidYMid meet"/>
+  <g id="controlled-ablations" data-pptx-bounds="56 104 1168 459">
+    <image href="../images/fig04_ablations.png" x="71" y="112" width="1138" height="443" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <line id="insights-divider" data-pptx-role="decoration" x1="56" y1="534" x2="1224" y2="534" stroke="#E2E8F0" stroke-width="1"/>
+  <line id="insights-divider" data-pptx-role="decoration" x1="56" y1="570" x2="1224" y2="570" stroke="#E2E8F0" stroke-width="1"/>
 
-  <g id="statistical-gate" data-pptx-bounds="56 546 556 112" font-size="20" fill="#334155">
-    <rect x="56" y="551" width="3.5" height="23" fill="#B42318"/>
-    <text x="70" y="570" font-size="22.5" font-weight="bold" fill="#0F2D52">统计门禁准则（N1–N6 淘汰）</text>
-    <text x="70" y="608">仅保留 95% CI 严格高于零线的模块；<tspan x="70" dy="30">二级回归、IoU 头与纯 ViT 高方差舍弃。</tspan></text>
+  <g id="statistical-gate" data-pptx-bounds="56 572 552 80" font-size="13.5" fill="#334155">
+    <rect x="56" y="584" width="3" height="17" fill="#B42318"/>
+    <text x="68" y="598" font-size="15" font-weight="bold" fill="#0F2D52">统计门禁准则（N1–N6 主动淘汰）</text>
+    <text x="68" y="624">仅当 95% Bootstrap 置信区间严格高于零线且跨折稳健时才保留；<tspan x="68" dy="21">二级回归、学习型 IoU 头、局部放大与纯 ViT 在小样本下高方差，果断舍弃。</tspan></text>
   </g>
 
-  <g id="four-stream-mechanism" data-pptx-bounds="660 546 564 112" font-size="20" fill="#334155">
-    <rect x="660" y="551" width="3.5" height="23" fill="#0B7285"/>
-    <text x="674" y="570" font-size="22.5" font-weight="bold" fill="#0F2D52">四流分流机理（解耦种子方差）</text>
-    <text x="674" y="608">双种子拆独立 6 视角流，防偏移涨 τ²；<tspan x="674" dy="30">零新增参数显著放大超高阈值定位红利。</tspan></text>
+  <g id="four-stream-mechanism" data-pptx-bounds="664 572 560 80" font-size="13.5" fill="#334155">
+    <rect x="664" y="584" width="3" height="17" fill="#0B7285"/>
+    <text x="676" y="598" font-size="15" font-weight="bold" fill="#0F2D52">四流分流洞察（解耦视角与种子方差）</text>
+    <text x="676" y="624">将双独立种子 D-FINE 拆为独立 6 视角流，防止种子偏移误涨单流方差 τ²；<tspan x="676" dy="21">不增加任何拟合参数即可显著放大超高阈值定位红利，巩固边界精度上限。</tspan></text>
   </g>
 
-  <g id="page-footer" data-pptx-role="footer" data-pptx-bounds="56 666 1168 44" font-size="15" fill="#64748B">
-    <line x1="56" y1="674" x2="1224" y2="674" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="56" y="700">ISICDM 2026 挑战赛 · 赛道二（匿名评审答辩）</text>
-    <text x="1224" y="700" text-anchor="end">05 / 11</text>
+  <g id="page-footer" data-pptx-role="footer" data-pptx-bounds="56 660 1168 46" font-size="12" fill="#64748B">
+    <line x1="56" y1="668" x2="1224" y2="668" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="56" y="694">ISICDM 2026 挑战赛 · 赛道二（匿名评审答辩）</text>
+    <text x="1224" y="694" text-anchor="end">05 / 11</text>
   </g>
 </svg>
