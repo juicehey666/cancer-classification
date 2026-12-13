@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh-CN" viewBox="0 0 1280 720" width="1280" height="720" font-family="Microsoft YaHei, SimHei, sans-serif" data-pptx-page-role="cover">
+  <defs>
+    <linearGradient id="goldTitleGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFD859" />
+      <stop offset="55%" stop-color="#FEE694" />
+      <stop offset="100%" stop-color="#FFF2C6" />
+    </linearGradient>
+    <linearGradient id="goldSubGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FED961" />
+      <stop offset="100%" stop-color="#FEEFBD" />
+    </linearGradient>
+    <linearGradient id="pillBlueGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#00B0F0" stop-opacity="0.52" />
+      <stop offset="50%" stop-color="#0E88F6" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#186FFD" stop-opacity="0.90" />
+    </linearGradient>
+    <radialGradient id="topCenterGlow" cx="0.5" cy="0.34" r="0.52">
+      <stop offset="0%" stop-color="#2D56A3" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#1E386B" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Native Slide Background -->
+  <rect id="bg-navy" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1E386B" />
+
+  <!-- Subtle Radial Ambient Depth + Reusable Template Background Assets -->
+  <rect id="deco-ambient-glow" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#topCenterGlow)" />
+  <image id="deco-bottom-glow" data-pptx-role="decoration" href="../images/bg_bottom_glow.png" x="0" y="477" width="1280" height="243" preserveAspectRatio="none" opacity="0.86" />
+  <image id="deco-chevron-left" data-pptx-role="decoration" href="../images/chevron_left.png" x="0" y="166" width="157" height="192" preserveAspectRatio="none" />
+  <image id="deco-chevron-right" data-pptx-role="decoration" href="../images/chevron_right.png" x="1123" y="166" width="157" height="192" preserveAspectRatio="none" />
+
+  <!-- Top Competition Eyebrow & Anonymous Tag (Zero School / Team Logos) -->
+  <g id="header-competition" data-pptx-bounds="48 24 1184 44">
+    <rect x="48" y="34" width="5" height="22" rx="2" fill="#00C8FF" />
+    <text x="64" y="52" font-size="20" font-weight="bold" fill="#FFFFFF" letter-spacing="1">ISICDM 2026 挑战赛 · 赛道二</text>
+    <rect x="1084" y="28" width="148" height="34" rx="17" fill="#122852" fill-opacity="0.72" stroke="#4DAEFF" stroke-opacity="0.75" stroke-width="1" />
+    <text x="1158" y="51" text-anchor="middle" font-size="16" font-weight="bold" fill="#D8EAFF" letter-spacing="1">匿名评审答辩</text>
+  </g>
+
+  <!-- Center Hero Title & Method Subtitle -->
+  <g id="hero-title-group" data-pptx-bounds="175 156 930 184" font-weight="bold" text-anchor="middle">
+    <text x="640" y="242" font-size="58" fill="url(#goldTitleGrad)" letter-spacing="2">乳腺超声结节检测与良恶性分类</text>
+    <text x="640" y="314" font-size="28" fill="url(#goldSubGrad)" letter-spacing="0.5">四流对称认知定位 × 全图四分区抗饱和判别（M6 框架）</text>
+  </g>
+
+  <!-- Signature Cyan-to-Blue Gradient Pill Banner: Core Scientific Problem -->
+  <g id="core-thesis-pill" data-pptx-bounds="170 366 940 54">
+    <rect x="170" y="366" width="940" height="54" rx="27" fill="url(#pillBlueGrad)" stroke="#55C7FF" stroke-opacity="0.48" stroke-width="1" />
+    <text x="640" y="401" text-anchor="middle" font-size="23" font-weight="bold" fill="url(#goldSubGrad)" letter-spacing="1">破解声影模糊边界定位难　｜　抑制局部裁剪分类过自信</text>
+  </g>
+
+  <!-- 2x2 Crisp White-Bordered Key Results & Verification Matrix -->
+  <g id="kpi-box-1" data-pptx-bounds="170 454 454 50">
+    <rect x="170" y="454" width="454" height="50" rx="4" fill="#0E2045" fill-opacity="0.76" stroke="#CBE3FF" stroke-opacity="0.88" stroke-width="1.2" />
+    <rect x="186" y="469" width="4" height="20" rx="2" fill="#FED961" />
+    <text x="202" y="485" font-size="17.5" font-weight="bold" fill="#FFFFFF">五折综合得分：<tspan fill="#FED961">85.844</tspan> 分（较 M1 +1.800）</text>
+  </g>
+
+  <g id="kpi-box-2" data-pptx-bounds="656 454 454 50">
+    <rect x="656" y="454" width="454" height="50" rx="4" fill="#0E2045" fill-opacity="0.76" stroke="#CBE3FF" stroke-opacity="0.88" stroke-width="1.2" />
+    <rect x="672" y="469" width="4" height="20" rx="2" fill="#FED961" />
+    <text x="688" y="485" font-size="17.5" font-weight="bold" fill="#FFFFFF">严格定位精度：<tspan fill="#FED961">82.57%</tspan> mAP@50:95（+2.33pp）</text>
+  </g>
+
+  <g id="kpi-box-3" data-pptx-bounds="170 524 454 50">
+    <rect x="170" y="524" width="454" height="50" rx="4" fill="#0E2045" fill-opacity="0.76" stroke="#CBE3FF" stroke-opacity="0.88" stroke-width="1.2" />
+    <rect x="186" y="539" width="4" height="20" rx="2" fill="#FED961" />
+    <text x="202" y="555" font-size="17.5" font-weight="bold" fill="#FFFFFF">严格单框单类：<tspan fill="#FED961">80.506</tspan> 分（恶性 AP@90 51.7%）</text>
+  </g>
+
+  <g id="kpi-box-4" data-pptx-bounds="656 524 454 50">
+    <rect x="656" y="524" width="454" height="50" rx="4" fill="#0E2045" fill-opacity="0.76" stroke="#CBE3FF" stroke-opacity="0.88" stroke-width="1.2" />
+    <rect x="672" y="539" width="4" height="20" rx="2" fill="#FED961" />
+    <text x="688" y="555" font-size="17.5" font-weight="bold" fill="#FFFFFF">零泄露与合规：<tspan fill="#FED961">625</tspan> 组五折 · 非医学预训练</text>
+  </g>
+</svg>

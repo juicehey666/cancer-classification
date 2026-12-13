@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     lang="zh-CN"
+     viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, SimHei, sans-serif"
+     data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="goldTitleGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFD859"/>
+      <stop offset="100%" stop-color="#FFF0BC"/>
+    </linearGradient>
+    <linearGradient id="cardHeaderGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#2268E6"/>
+      <stop offset="65%" stop-color="#1E82F5"/>
+      <stop offset="100%" stop-color="#00ADEA"/>
+    </linearGradient>
+    <linearGradient id="borderCyanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#75C1FF" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#00ADEA" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#75C1FF" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="goldBarGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#F6B91E"/>
+      <stop offset="100%" stop-color="#FFE074"/>
+    </linearGradient>
+    <linearGradient id="cyanBarGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#009AE0"/>
+      <stop offset="100%" stop-color="#38C6FF"/>
+    </linearGradient>
+    <radialGradient id="bgAmbient" cx="0.5" cy="0.22" r="0.65">
+      <stop offset="0%" stop-color="#294F96" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1E386B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Native Slide Background -->
+  <rect id="bg-navy" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1E386B"/>
+  <rect id="deco-ambient" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#bgAmbient)"/>
+
+  <!-- Reusable Template Luminous Header Beams -->
+  <image id="deco-beam-top" data-pptx-role="decoration" href="../images/header_beam.png" x="28" y="62" width="1224" height="36" preserveAspectRatio="none"/>
+  <image id="deco-beam-bot" data-pptx-role="decoration" href="../images/header_beam.png" x="28" y="122" width="1224" height="36" preserveAspectRatio="none"/>
+
+  <!-- Section Header & Anonymous Page Number -->
+  <g id="header-section" data-pptx-bounds="40 16 1200 58" font-weight="bold">
+    <rect x="40" y="24" width="6" height="34" rx="3" fill="#00C8FF"/>
+    <text x="58" y="54" font-size="38" fill="#FFFFFF" letter-spacing="1">问题与协议</text>
+    <rect x="1136" y="24" width="104" height="34" rx="17" fill="#122852" fill-opacity="0.78" stroke="#4DAEFF" stroke-opacity="0.75" stroke-width="1"/>
+    <text x="1188" y="47" text-anchor="middle" font-size="17" fill="#D8EAFF" letter-spacing="1">02 / 11</text>
+  </g>
+
+  <!-- Luminous Dual-Beam Claim Headline (start-anchored for crisp cross-renderer alignment) -->
+  <g id="claim-banner" data-pptx-bounds="40 84 1200 54" font-weight="bold">
+    <text x="262" y="119" font-size="27" fill="#FFFFFF" letter-spacing="0.5"><tspan fill="#FED961">高 IoU 权重占 75%：</tspan>声影模糊边界与局部过自信是两大瓶颈</text>
+  </g>
+
+  <!-- Left Panel: Clinical Ultrasound Cases (No Baked Captions) + Official Weight Breakdown -->
+  <g id="panel-clinical-cases" data-pptx-bounds="36 164 644 408">
+    <rect x="36" y="176" width="644" height="392" rx="10" fill="#122752" fill-opacity="0.84" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <path d="M 36 164 L 668 164 L 680 176 L 680 212 L 48 212 L 36 200 Z" fill="url(#cardHeaderGrad)"/>
+    <text x="58" y="196" font-size="21" font-weight="bold" fill="#FED961" letter-spacing="0.5">典型定位难点与评分权重</text>
+    <text x="658" y="195" text-anchor="end" font-size="16" font-weight="bold" fill="#EAF4FF">红虚线：真实标注 GT</text>
+
+    <!-- Case 1: Posterior Acoustic Shadow (Clean Raw Ultrasound + Native Editable GT Box) -->
+    <image href="../images/p02_case_shadow.png" x="56" y="226" width="286" height="224" preserveAspectRatio="none"/>
+    <rect x="56" y="226" width="286" height="224" fill="none" stroke="#85C7FF" stroke-opacity="0.82" stroke-width="1.2"/>
+    <path d="M 56 244 L 56 226 L 74 226 M 324 226 L 342 226 L 342 244 M 56 432 L 56 450 L 74 450 M 324 450 L 342 450 L 342 432" fill="none" stroke="#75C1FF" stroke-width="3"/>
+    <rect x="169.7" y="268.6" width="58.6" height="81.6" fill="none" stroke="#FF5A5F" stroke-width="2.6" stroke-dasharray="6,4"/>
+
+    <!-- Case 2: Small Ill-Defined Nodule with Caliper (Clean Raw Ultrasound + Native Editable GT Box) -->
+    <image href="../images/p02_case_small.png" x="374" y="226" width="286" height="224" preserveAspectRatio="none"/>
+    <rect x="374" y="226" width="286" height="224" fill="none" stroke="#85C7FF" stroke-opacity="0.82" stroke-width="1.2"/>
+    <path d="M 374 244 L 374 226 L 392 226 M 642 226 L 660 226 L 660 244 M 374 432 L 374 450 L 392 450 M 642 450 L 660 450 L 660 432" fill="none" stroke="#75C1FF" stroke-width="3"/>
+    <rect x="479.2" y="280.5" width="75.5" height="82.9" fill="none" stroke="#FF5A5F" stroke-width="2.6" stroke-dasharray="6,4"/>
+
+    <!-- Reserved Clean Space (y=450..486) for User Custom Captions -->
+
+    <!-- Native Editable Official Scoring Weight Stacked Bar (75% / 15% / 10%) -->
+    <rect x="56" y="488" width="448" height="36" rx="5" fill="url(#goldBarGrad)"/>
+    <text x="280" y="513" text-anchor="middle" font-size="18" font-weight="bold" fill="#102448">75%  mAP@50:95（高 IoU 核心）</text>
+    <rect x="508" y="488" width="90" height="36" rx="5" fill="url(#cyanBarGrad)"/>
+    <text x="553" y="513" text-anchor="middle" font-size="17" font-weight="bold" fill="#FFFFFF">15%</text>
+    <rect x="602" y="488" width="58" height="36" rx="5" fill="#FF785A"/>
+    <text x="631" y="513" text-anchor="middle" font-size="17" font-weight="bold" fill="#FFFFFF">10%</text>
+
+    <!-- Native Vector Legend Swatches + Crisp Labels -->
+    <g font-size="16" font-weight="bold" fill="#D8EAFF">
+      <rect x="74" y="536" width="12" height="12" rx="2" fill="#FED961"/>
+      <text x="94" y="548">75% mAP@50:95</text>
+      <rect x="276" y="536" width="12" height="12" rx="2" fill="#38C6FF"/>
+      <text x="296" y="548">15% mAP@50</text>
+      <rect x="454" y="536" width="12" height="12" rx="2" fill="#FF785A"/>
+      <text x="474" y="548">10% 恶性 AP@50</text>
+    </g>
+
+    <!-- Template Signature Bottom Cyan Trapezoid Accent -->
+    <polygon points="244,570 250,564 466,564 472,570" fill="#75C1FF"/>
+  </g>
+
+  <!-- Right Panel: Two Core Technical Bottlenecks & Solution Bridge -->
+  <g id="panel-bottlenecks" data-pptx-bounds="704 164 540 408">
+    <rect x="704" y="176" width="540" height="392" rx="10" fill="#122752" fill-opacity="0.84" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <path d="M 704 164 L 1232 164 L 1244 176 L 1244 212 L 716 212 L 704 200 Z" fill="url(#cardHeaderGrad)"/>
+    <text x="726" y="196" font-size="21" font-weight="bold" fill="#FED961" letter-spacing="0.5">两大核心技术瓶颈</text>
+
+    <!-- Bottleneck 01 -->
+    <rect x="726" y="232" width="40" height="30" rx="6" fill="#1E75F7"/>
+    <text x="746" y="254" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFFFFF">01</text>
+    <text x="778" y="255" font-size="21" font-weight="bold" fill="#FED961">高阈值边界定位极度敏感</text>
+    <text x="726" y="294" font-size="18.5" fill="#F0F6FF"><tspan x="726" dy="0">左图后方声影与右图低对比度小结节极易致框偏移，</tspan><tspan x="726" dy="32">仅偏数像素即重挫占比 <tspan fill="#FED961" font-weight="bold">75%</tspan> 的 <tspan fill="#FED961" font-weight="bold">AP@90/95</tspan>。</tspan></text>
+
+    <line x1="726" y1="354" x2="1222" y2="354" stroke="#4DAEFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <!-- Bottleneck 02 -->
+    <rect x="726" y="374" width="40" height="30" rx="6" fill="#00A4E4"/>
+    <text x="746" y="396" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFFFFF">02</text>
+    <text x="778" y="397" font-size="21" font-weight="bold" fill="#FED961">局部裁剪诱发分类过自信</text>
+    <text x="726" y="436" font-size="18.5" fill="#F0F6FF"><tspan x="726" dy="0">常规二阶段仅看紧框裁剪，丢失瘤周与声影参照，</tspan><tspan x="726" dy="32">极端饱和高达 <tspan fill="#FED961" font-weight="bold">72.1%–93.4%</tspan>，放大 9 机型域偏移。</tspan></text>
+
+    <!-- Solution Preview Pill inside Right Panel (start-anchored with gold tick) -->
+    <rect x="726" y="502" width="496" height="46" rx="8" fill="#183A7A" stroke="#4DAEFF" stroke-opacity="0.72" stroke-width="1.2"/>
+    <rect x="742" y="514" width="4" height="22" rx="2" fill="#FED961"/>
+    <text x="758" y="532" font-size="18.5" font-weight="bold" fill="#FFFFFF">破局路径：<tspan fill="#FED961">四流认知稳框</tspan> ＋ <tspan fill="#FED961">全图四分区抗饱和</tspan></text>
+
+    <!-- Template Signature Bottom Cyan Trapezoid Accent -->
+    <polygon points="860,570 866,564 1082,564 1088,570" fill="#75C1FF"/>
+  </g>
+
+  <!-- Bottom Protocol Strip (Template Slide 9/10 Iconic Bottom Result Bar) -->
+  <g id="strip-protocol" data-pptx-bounds="36 592 1208 96">
+    <rect x="36" y="592" width="1208" height="96" rx="12" fill="#0E2046" fill-opacity="0.92" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <rect x="54" y="616" width="152" height="48" rx="24" fill="#FFFFFF"/>
+    <text x="130" y="648" text-anchor="middle" font-size="21" font-weight="bold" fill="#1B3668">零泄露协议</text>
+
+    <text x="232" y="630" font-size="19" font-weight="bold" fill="#FED961">625 组同源去重五折</text>
+    <text x="232" y="662" font-size="17" fill="#E6F2FF">637 图锁定 11 组同源图，按组分层</text>
+
+    <line x1="556" y1="612" x2="556" y2="668" stroke="#4DAEFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <text x="580" y="630" font-size="19" font-weight="bold" fill="#FED961">固定末轮与 EMA 权重</text>
+    <text x="580" y="662" font-size="17" fill="#E6F2FF">两阶段禁挑 best.pt，杜绝乐观偏倚</text>
+
+    <line x1="904" y1="612" x2="904" y2="668" stroke="#4DAEFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <text x="928" y="630" font-size="19" font-weight="bold" fill="#FED961">统计门禁与盲测隔离</text>
+    <text x="928" y="662" font-size="17" fill="#E6F2FF">5,000 次配对抽样把关，B 集零接触</text>
+  </g>
+</svg>

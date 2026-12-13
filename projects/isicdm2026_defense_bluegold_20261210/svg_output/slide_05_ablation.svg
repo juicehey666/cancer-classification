@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     lang="zh-CN"
+     viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, SimHei, sans-serif"
+     data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="cardHeaderGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#2268E6"/>
+      <stop offset="65%" stop-color="#1E82F5"/>
+      <stop offset="100%" stop-color="#00ADEA"/>
+    </linearGradient>
+    <linearGradient id="borderCyanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#75C1FF" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#00ADEA" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#75C1FF" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="bgAmbient" cx="0.5" cy="0.22" r="0.65">
+      <stop offset="0%" stop-color="#294F96" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1E386B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Native Slide Background -->
+  <rect id="bg-navy" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1E386B"/>
+  <rect id="deco-ambient" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#bgAmbient)"/>
+
+  <!-- Reusable Template Luminous Header Beams -->
+  <image id="deco-beam-top" data-pptx-role="decoration" href="../images/header_beam.png" x="28" y="62" width="1224" height="36" preserveAspectRatio="none"/>
+  <image id="deco-beam-bot" data-pptx-role="decoration" href="../images/header_beam.png" x="28" y="122" width="1224" height="36" preserveAspectRatio="none"/>
+
+  <!-- Section Header & Anonymous Page Number -->
+  <g id="header-section" data-pptx-bounds="40 16 1200 58" font-weight="bold">
+    <rect x="40" y="24" width="6" height="34" rx="3" fill="#00C8FF"/>
+    <text x="58" y="54" font-size="38" fill="#FFFFFF" letter-spacing="1">核心突破 2</text>
+    <rect x="1136" y="24" width="104" height="34" rx="17" fill="#122852" fill-opacity="0.78" stroke="#4DAEFF" stroke-opacity="0.75" stroke-width="1"/>
+    <text x="1188" y="47" text-anchor="middle" font-size="17" fill="#D8EAFF" letter-spacing="1">05 / 11</text>
+  </g>
+
+  <!-- Luminous Dual-Beam Claim Headline -->
+  <g id="claim-banner" data-pptx-bounds="40 84 1200 54" font-weight="bold">
+    <text x="276" y="119" font-size="27" fill="#FFFFFF" letter-spacing="0.5"><tspan fill="#FED961">四流独立分流与统计门禁：</tspan>解耦种子方差，仅留稳健增益</text>
+  </g>
+
+  <!-- Left Panel: Controlled Positive/Negative Ablation Forest Plot -->
+  <g id="panel-forest" data-pptx-bounds="36 164 632 408">
+    <rect x="36" y="176" width="632" height="392" rx="10" fill="#122752" fill-opacity="0.96" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <path d="M 36 164 L 656 164 L 668 176 L 668 212 L 48 212 L 36 200 Z" fill="url(#cardHeaderGrad)"/>
+    <text x="58" y="196" font-size="20.5" font-weight="bold" fill="#FED961" letter-spacing="0.5">统计门禁受控消融：95% CI 严格把关取舍</text>
+
+    <image href="../images/p05_ablation_forest_dark.png" x="48" y="220" width="608" height="314" preserveAspectRatio="none"/>
+
+    <!-- Reserved Clean Space (y=534..562) for User Custom Captions -->
+    <polygon points="238,570 244,564 460,564 466,570" fill="#75C1FF"/>
+  </g>
+
+  <!-- Right Panel: Four-Stream Independent Variance Voting Mechanism -->
+  <g id="panel-seed-split" data-pptx-bounds="692 164 552 408">
+    <rect x="692" y="176" width="552" height="392" rx="10" fill="#122752" fill-opacity="0.96" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <path d="M 692 164 L 1232 164 L 1244 176 L 1244 212 L 704 212 L 692 200 Z" fill="url(#cardHeaderGrad)"/>
+    <text x="714" y="196" font-size="20.5" font-weight="bold" fill="#FED961" letter-spacing="0.5">四流独立分流：避免跨种子偏移污染 τ²</text>
+
+    <!-- Two Native Hero KPI Callout Cards -->
+    <g font-weight="bold">
+      <rect x="710" y="222" width="250" height="66" rx="8" fill="#173875" stroke="#FED961" stroke-opacity="0.85" stroke-width="1.3"/>
+      <text x="726" y="246" font-size="15.5" fill="#DCEBFF">独立投票 vs 双种子合池</text>
+      <text x="726" y="276" font-size="23" fill="#FED961">+0.306 分<tspan font-size="15.5" fill="#FFFFFF">（含 q24）</tspan></text>
+
+      <rect x="976" y="222" width="250" height="66" rx="8" fill="#173875" stroke="#52D6FF" stroke-opacity="0.85" stroke-width="1.3"/>
+      <text x="992" y="246" font-size="15.5" fill="#DCEBFF">恶性 IoU ≥ 0.95 病例数</text>
+      <text x="992" y="276" font-size="23" fill="#52D6FF">39 / 138<tspan font-size="15.5" fill="#FFFFFF">（M1 的 2.17×）</tspan></text>
+    </g>
+
+    <!-- Regenerated Dark-Theme Controlled Seed-Split Chart -->
+    <image href="../images/p05_seed_split_dark.png" x="710" y="296" width="516" height="244" preserveAspectRatio="none"/>
+
+    <polygon points="854,570 860,564 1076,564 1082,570" fill="#75C1FF"/>
+  </g>
+
+  <!-- Bottom Mechanism Summary Strip -->
+  <g id="strip-mechanism" data-pptx-bounds="36 592 1208 96">
+    <rect x="36" y="592" width="1208" height="96" rx="12" fill="#0E2046" fill-opacity="0.92" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <rect x="54" y="616" width="152" height="48" rx="24" fill="#FFFFFF"/>
+    <text x="130" y="648" text-anchor="middle" font-size="21" font-weight="bold" fill="#1B3668">机理小结</text>
+
+    <text x="232" y="630" font-size="19" font-weight="bold" fill="#FED961">合池为何掉分</text>
+    <text x="232" y="662" font-size="17" fill="#E6F2FF">跨种子偏移混入 τ²，误降可靠流权重</text>
+
+    <line x1="556" y1="612" x2="556" y2="668" stroke="#4DAEFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <text x="580" y="630" font-size="19" font-weight="bold" fill="#FED961">独立分流收益</text>
+    <text x="580" y="662" font-size="17" fill="#E6F2FF">各流独算 6 视角方差，零参版达 85.52</text>
+
+    <line x1="904" y1="612" x2="904" y2="668" stroke="#4DAEFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <text x="928" y="630" font-size="19" font-weight="bold" fill="#FED961">严守统计门禁</text>
+    <text x="928" y="662" font-size="17" fill="#E6F2FF">二级回归、IoU 头与纯 ViT 均受控淘汰</text>
+  </g>
+</svg>

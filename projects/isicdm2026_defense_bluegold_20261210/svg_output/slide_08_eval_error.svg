@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     lang="zh-CN"
+     viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, SimHei, sans-serif"
+     data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="cardHeaderGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#2268E6"/>
+      <stop offset="65%" stop-color="#1E82F5"/>
+      <stop offset="100%" stop-color="#00ADEA"/>
+    </linearGradient>
+    <linearGradient id="borderCyanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#75C1FF" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#00ADEA" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#75C1FF" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="bgAmbient" cx="0.5" cy="0.22" r="0.65">
+      <stop offset="0%" stop-color="#294F96" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1E386B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect id="bg-navy" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1E386B"/>
+  <rect id="deco-ambient" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#bgAmbient)"/>
+
+  <image id="deco-beam-top" data-pptx-role="decoration" href="../images/header_beam.png" x="28" y="62" width="1224" height="36" preserveAspectRatio="none"/>
+  <image id="deco-beam-bot" data-pptx-role="decoration" href="../images/header_beam.png" x="28" y="122" width="1224" height="36" preserveAspectRatio="none"/>
+
+  <g id="header-section" data-pptx-bounds="40 16 1200 58" font-weight="bold">
+    <rect x="40" y="24" width="6" height="34" rx="3" fill="#00C8FF"/>
+    <text x="58" y="54" font-size="38" fill="#FFFFFF" letter-spacing="1">误差与泛化</text>
+    <rect x="1136" y="24" width="104" height="34" rx="17" fill="#122852" fill-opacity="0.78" stroke="#4DAEFF" stroke-opacity="0.75" stroke-width="1"/>
+    <text x="1188" y="47" text-anchor="middle" font-size="17" fill="#D8EAFF" letter-spacing="1">08 / 11</text>
+  </g>
+
+  <g id="claim-banner" data-pptx-bounds="40 84 1200 54" font-weight="bold">
+    <text x="236" y="119" font-size="27" fill="#FFFFFF" letter-spacing="0.5"><tspan fill="#FED961">工作点误差与跨机型泛化：</tspan>恶性仅 1 例漏定，全分辨率正增益</text>
+  </g>
+
+  <!-- Left Panel: Option A — Monochromatic Dark Blue-Cyan Seamless Confusion Matrix -->
+  <g id="panel-cm-optA" data-pptx-bounds="36 164 548 408">
+    <rect x="36" y="176" width="548" height="392" rx="10" fill="#122752" fill-opacity="0.96" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <path d="M 36 164 L 572 164 L 584 176 L 584 212 L 48 212 L 36 200 Z" fill="url(#cardHeaderGrad)"/>
+    <text x="56" y="196" font-size="20" font-weight="bold" fill="#FED961">Best-F1 混淆矩阵（τ = 0.372）</text>
+
+    <rect x="364" y="173" width="204" height="29" rx="14.5" fill="#0F244D" fill-opacity="0.90" stroke="#75C1FF" stroke-opacity="0.72" stroke-width="1"/>
+    <text x="466" y="193" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#E6F2FF">Macro P 0.935 · R 0.916</text>
+
+    <image href="../images/p08_cm_optA_dark.png" x="58" y="224" width="504" height="304" preserveAspectRatio="none"/>
+
+    <!-- Reserved Clean Space (y=528..562) for User Captions -->
+    <polygon points="198,570 204,564 416,564 422,570" fill="#75C1FF"/>
+  </g>
+
+  <!-- Right Panel: Cross-Resolution Generalization -->
+  <g id="panel-resolution" data-pptx-bounds="608 164 636 408">
+    <rect x="608" y="176" width="636" height="392" rx="10" fill="#122752" fill-opacity="0.96" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <path d="M 608 164 L 1232 164 L 1244 176 L 1244 212 L 620 212 L 608 200 Z" fill="url(#cardHeaderGrad)"/>
+    <text x="630" y="196" font-size="20" font-weight="bold" fill="#FED961">跨设备分辨率泛化：全机型正增益无塌陷</text>
+
+    <image href="../images/p08_resolution_dark.png" x="622" y="222" width="608" height="312" preserveAspectRatio="none"/>
+
+    <!-- Reserved Clean Space (y=534..562) for User Captions -->
+    <polygon points="814,570 820,564 1032,564 1038,570" fill="#75C1FF"/>
+  </g>
+
+  <!-- Bottom Diagnostic Summary Strip -->
+  <g id="strip-diagnosis" data-pptx-bounds="36 592 1208 96">
+    <rect x="36" y="592" width="1208" height="96" rx="12" fill="#0E2046" fill-opacity="0.92" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <rect x="54" y="616" width="152" height="48" rx="24" fill="#FFFFFF"/>
+    <text x="130" y="648" text-anchor="middle" font-size="21" font-weight="bold" fill="#1B3668">诊断结论</text>
+
+    <text x="232" y="630" font-size="19" font-weight="bold" fill="#FED961">定位几乎零漏检</text>
+    <text x="232" y="662" font-size="17" fill="#E6F2FF">138 例恶性仅 1 例漏定，背景误检归零</text>
+
+    <line x1="556" y1="612" x2="556" y2="668" stroke="#4DAEFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <text x="580" y="630" font-size="19" font-weight="bold" fill="#FED961">误差高度集中</text>
+    <text x="580" y="662" font-size="17" fill="#E6F2FF">未判对 19 恶中 18 例为框准但判良性</text>
+
+    <line x1="904" y1="612" x2="904" y2="668" stroke="#4DAEFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <text x="928" y="630" font-size="19" font-weight="bold" fill="#FED961">全机型稳健正增</text>
+    <text x="928" y="662" font-size="17" fill="#E6F2FF">覆盖 B 集 6 机型，1024×768 增 +4.81</text>
+  </g>
+</svg>

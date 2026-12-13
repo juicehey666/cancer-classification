@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     lang="zh-CN"
+     viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, SimHei, sans-serif"
+     data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="cardHeaderGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#2268E6"/>
+      <stop offset="65%" stop-color="#1E82F5"/>
+      <stop offset="100%" stop-color="#00ADEA"/>
+    </linearGradient>
+    <linearGradient id="borderCyanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#75C1FF" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#00ADEA" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#75C1FF" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="goldArrowGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#F6B91E"/>
+      <stop offset="100%" stop-color="#FFE68C"/>
+    </linearGradient>
+    <linearGradient id="heroScoreBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#173C82"/>
+      <stop offset="100%" stop-color="#0D224D"/>
+    </linearGradient>
+    <radialGradient id="bgAmbient" cx="0.5" cy="0.22" r="0.65">
+      <stop offset="0%" stop-color="#294F96" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1E386B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Native Slide Background -->
+  <rect id="bg-navy" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1E386B"/>
+  <rect id="deco-ambient" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#bgAmbient)"/>
+
+  <!-- Reusable Template Luminous Header Beams -->
+  <image id="deco-beam-top" data-pptx-role="decoration" href="../images/header_beam.png" x="28" y="62" width="1224" height="36" preserveAspectRatio="none"/>
+  <image id="deco-beam-bot" data-pptx-role="decoration" href="../images/header_beam.png" x="28" y="122" width="1224" height="36" preserveAspectRatio="none"/>
+
+  <!-- Inter-Stage Glowing Gold Chevrons (Decorative Connectors) -->
+  <polygon id="deco-arrow-1a" data-pptx-role="decoration" points="420,342 433,342 447,368 433,394 420,394 434,368" fill="url(#goldArrowGrad)"/>
+  <polygon id="deco-arrow-1b" data-pptx-role="decoration" points="436,348 445,348 455,368 445,388 436,388 446,368" fill="#FFE68C" fill-opacity="0.65"/>
+  <polygon id="deco-arrow-2a" data-pptx-role="decoration" points="862,342 875,342 889,368 875,394 862,394 876,368" fill="url(#goldArrowGrad)"/>
+  <polygon id="deco-arrow-2b" data-pptx-role="decoration" points="878,348 887,348 897,368 887,388 878,388 888,368" fill="#FFE68C" fill-opacity="0.65"/>
+
+  <!-- Section Header & Anonymous Page Number -->
+  <g id="header-section" data-pptx-bounds="40 16 1200 58" font-weight="bold">
+    <rect x="40" y="24" width="6" height="34" rx="3" fill="#00C8FF"/>
+    <text x="58" y="54" font-size="38" fill="#FFFFFF" letter-spacing="1">框架总览</text>
+    <rect x="1136" y="24" width="104" height="34" rx="17" fill="#122852" fill-opacity="0.78" stroke="#4DAEFF" stroke-opacity="0.75" stroke-width="1"/>
+    <text x="1188" y="47" text-anchor="middle" font-size="17" fill="#D8EAFF" letter-spacing="1">03 / 11</text>
+  </g>
+
+  <!-- Luminous Dual-Beam Claim Headline -->
+  <g id="claim-banner" data-pptx-bounds="40 84 1200 54" font-weight="bold">
+    <text x="254" y="119" font-size="27" fill="#FFFFFF" letter-spacing="0.5"><tspan fill="#FED961">M6 两阶段解耦框架：</tspan>四流认知稳定位，全图四分区抗饱和判别</text>
+  </g>
+
+  <!-- Stage 1 Panel: Four-Stream Epistemic Localization -->
+  <g id="panel-stage1" data-pptx-bounds="36 164 376 408">
+    <rect x="36" y="176" width="376" height="392" rx="10" fill="#122752" fill-opacity="0.86" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <path d="M 36 164 L 400 164 L 412 176 L 412 212 L 48 212 L 36 200 Z" fill="url(#cardHeaderGrad)"/>
+    <text x="56" y="196" font-size="21" font-weight="bold" fill="#FED961" letter-spacing="0.5">阶段一 · 四流认知定位</text>
+
+    <!-- 4 Independent Streams -->
+    <g font-weight="bold">
+      <rect x="54" y="224" width="340" height="33" rx="6" fill="#18366D" stroke="#48A9FF" stroke-opacity="0.6" stroke-width="1"/>
+      <rect x="60" y="229" width="48" height="23" rx="4" fill="#00A4E4"/>
+      <text x="84" y="246" text-anchor="middle" font-size="15" fill="#FFFFFF">流 1</text>
+      <text x="118" y="247" font-size="16.5" fill="#FFFFFF">YOLOv8m · 局部亚像素 CNN</text>
+
+      <rect x="54" y="263" width="340" height="33" rx="6" fill="#18366D" stroke="#48A9FF" stroke-opacity="0.6" stroke-width="1"/>
+      <rect x="60" y="268" width="48" height="23" rx="4" fill="#1E75F7"/>
+      <text x="84" y="285" text-anchor="middle" font-size="15" fill="#FFFFFF">流 2</text>
+      <text x="118" y="286" font-size="16.5" fill="#FFFFFF">RT-DETR-l · 全局注意定位</text>
+
+      <rect x="54" y="302" width="340" height="33" rx="6" fill="#18366D" stroke="#FED961" stroke-opacity="0.68" stroke-width="1"/>
+      <rect x="60" y="307" width="48" height="23" rx="4" fill="#F2B922"/>
+      <text x="84" y="324" text-anchor="middle" font-size="15" fill="#102448">流 3</text>
+      <text x="118" y="325" font-size="16.5" fill="#FFF4CC">D-FINE-L (S1) · 33-bin 细修</text>
+
+      <rect x="54" y="341" width="340" height="33" rx="6" fill="#18366D" stroke="#FED961" stroke-opacity="0.68" stroke-width="1"/>
+      <rect x="60" y="346" width="48" height="23" rx="4" fill="#F2B922"/>
+      <text x="84" y="363" text-anchor="middle" font-size="15" fill="#102448">流 4</text>
+      <text x="118" y="364" font-size="16.5" fill="#FFF4CC">D-FINE-L (S2) · 独立去相关</text>
+    </g>
+
+    <!-- Downward Flow Indicator -->
+    <polygon points="212,381 236,381 224,393" fill="#FED961"/>
+
+    <!-- Symmetric Inverse-Variance Voting Box -->
+    <rect x="54" y="399" width="340" height="94" rx="8" fill="#0D2047" stroke="#4DAEFF" stroke-opacity="0.78" stroke-width="1.2"/>
+    <text x="70" y="427" font-size="18.5" font-weight="bold" fill="#FED961">对称逆方差加权投票</text>
+    <text x="70" y="456" font-size="16.5" font-weight="bold" fill="#FFFFFF">各流独立估计视角方差 <tspan fill="#FED961">τ²</tspan>（抖动大降权）</text>
+    <text x="70" y="481" font-size="16" fill="#D8EAFF">同步计算 24 视角一致度代理 <tspan fill="#FED961" font-weight="bold">q24</tspan></text>
+
+    <!-- Stage 1 Output Highlight -->
+    <rect x="54" y="506" width="340" height="46" rx="7" fill="#183A7A" stroke="#4DAEFF" stroke-opacity="0.7" stroke-width="1.1"/>
+    <rect x="66" y="518" width="4" height="22" rx="2" fill="#FED961"/>
+    <text x="80" y="536" font-size="17" font-weight="bold" fill="#FFFFFF">精修框 b* · 恶性 IoU≥0.95 <tspan fill="#FED961">翻 2.17×</tspan></text>
+
+    <polygon points="154,570 160,564 288,564 294,570" fill="#75C1FF"/>
+  </g>
+
+  <!-- Stage 2 Panel: Full-Image 4-Zone Anti-Saturation Classification -->
+  <g id="panel-stage2" data-pptx-bounds="458 164 396 408">
+    <rect x="458" y="176" width="396" height="392" rx="10" fill="#122752" fill-opacity="0.86" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <path d="M 458 164 L 842 164 L 854 176 L 854 212 L 470 212 L 458 200 Z" fill="url(#cardHeaderGrad)"/>
+    <text x="478" y="196" font-size="21" font-weight="bold" fill="#FED961" letter-spacing="0.5">阶段二 · 全图抗饱和判别</text>
+
+    <!-- Local Dual-View Branch -->
+    <rect x="476" y="224" width="360" height="56" rx="7" fill="#18366D" stroke="#48A9FF" stroke-opacity="0.62" stroke-width="1"/>
+    <text x="492" y="248" font-size="17.5" font-weight="bold" fill="#FFFFFF">局部双视角分支<tspan fill="#B8DCFF" font-weight="normal">（保留局部微纹理）</tspan></text>
+    <text x="492" y="271" font-size="16" fill="#E0EEFF">ConvNeXt-S · 紧框 3ch ＋ 框掩码 4ch</text>
+
+    <!-- Full-Image 4-Zone Hero Branch with Real Ultrasound Visual -->
+    <rect x="476" y="289" width="360" height="207" rx="8" fill="#0D2047" stroke="#5CC8FF" stroke-opacity="0.85" stroke-width="1.3"/>
+    <text x="490" y="313" font-size="17.5" font-weight="bold" fill="#FED961">全图四分区双主干（ConvNeXt ＋ Swin）</text>
+
+    <!-- Clean Ultrasound Image (Zero Baked Captions) + Native Editable 4-Zone Overlays -->
+    <image href="../images/p03_anat4zone_clean.png" x="514" y="322" width="286" height="165" preserveAspectRatio="none"/>
+    <rect x="514" y="322" width="286" height="165" fill="none" stroke="#75C1FF" stroke-opacity="0.78" stroke-width="1.1"/>
+
+    <!-- Exact Mapped 4 Anatomical Zones (scale = 1.10 from 260x150) -->
+    <rect x="595.4" y="342.9" width="79.2" height="83.6" rx="3" fill="none" stroke="#38C6FF" stroke-width="2"/>
+    <rect x="585.5" y="333.0" width="99.0" height="103.4" rx="5" fill="none" stroke="#5EEAD4" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <rect x="602.0" y="432.0" width="63.8" height="49.5" rx="3" fill="#FF5A5F" fill-opacity="0.28" stroke="#FF8A8E" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <rect x="714.2" y="359.4" width="70.4" height="50.6" rx="4" fill="#FED961" fill-opacity="0.16" stroke="#FED961" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <line x1="686" y1="384.7" x2="712" y2="384.7" stroke="#FED961" stroke-width="1.6"/>
+
+    <!-- Native Editable 4-Zone Labels (Crisp 14.5px Bold Standard SC) -->
+    <g font-size="14.5" font-weight="bold" fill="#FFFFFF">
+      <line x1="566" y1="351" x2="595" y2="351" stroke="#38C6FF" stroke-width="1.4"/>
+      <rect x="490" y="339" width="76" height="24" rx="4" fill="#0B1E42" fill-opacity="0.92" stroke="#38C6FF" stroke-width="1.1"/>
+      <text x="528" y="356" text-anchor="middle">① 瘤内</text>
+
+      <line x1="566" y1="395" x2="585" y2="395" stroke="#5EEAD4" stroke-width="1.4"/>
+      <rect x="490" y="383" width="76" height="24" rx="4" fill="#0B1E42" fill-opacity="0.92" stroke="#5EEAD4" stroke-width="1.1"/>
+      <text x="528" y="400" text-anchor="middle">② 瘤周</text>
+
+      <line x1="588" y1="464" x2="602" y2="464" stroke="#FF8A8E" stroke-width="1.4"/>
+      <rect x="490" y="452" width="98" height="24" rx="4" fill="#0B1E42" fill-opacity="0.92" stroke="#FF8A8E" stroke-width="1.1"/>
+      <text x="539" y="469" text-anchor="middle">③ 后方声影</text>
+
+      <line x1="749" y1="350" x2="749" y2="359" stroke="#FED961" stroke-width="1.4"/>
+      <rect x="701" y="326" width="98" height="24" rx="4" fill="#0B1E42" fill-opacity="0.92" stroke="#FED961" stroke-width="1.1"/>
+      <text x="750" y="343" text-anchor="middle" fill="#FED961">④ 同深参考</text>
+    </g>
+
+    <!-- Stage 2 Output Highlight -->
+    <rect x="476" y="506" width="360" height="46" rx="7" fill="#183A7A" stroke="#4DAEFF" stroke-opacity="0.7" stroke-width="1.1"/>
+    <rect x="488" y="518" width="4" height="22" rx="2" fill="#FED961"/>
+    <text x="502" y="536" font-size="16.5" font-weight="bold" fill="#FFFFFF">饱和 <tspan fill="#FED961">72–93% → 0.8%</tspan> · AUC <tspan fill="#FED961">0.9769</tspan></text>
+
+    <polygon points="586,570 592,564 720,564 726,570" fill="#75C1FF"/>
+  </g>
+
+  <!-- Stage 3 Panel: Cross-Stage Fusion & Safe Calibration -->
+  <g id="panel-stage3" data-pptx-bounds="900 164 344 408">
+    <rect x="900" y="176" width="344" height="392" rx="10" fill="#122752" fill-opacity="0.86" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <path d="M 900 164 L 1232 164 L 1244 176 L 1244 212 L 912 212 L 900 200 Z" fill="url(#cardHeaderGrad)"/>
+    <text x="920" y="196" font-size="21" font-weight="bold" fill="#FED961" letter-spacing="0.5">融合输出 · 校准决策</text>
+
+    <!-- Cross-Stage Fusion -->
+    <rect x="918" y="224" width="308" height="84" rx="8" fill="#18366D" stroke="#48A9FF" stroke-opacity="0.68" stroke-width="1.1"/>
+    <text x="934" y="254" font-size="18.5" font-weight="bold" fill="#FFFFFF">60 : 40 跨阶段概率融合</text>
+    <text x="934" y="288" font-size="18.5" font-weight="bold" fill="#FED961">p<tspan baseline-shift="sub" font-size="13">f</tspan> = 0.60 p<tspan baseline-shift="sub" font-size="13">det</tspan> + 0.40 p<tspan baseline-shift="sub" font-size="13">s2</tspan></text>
+
+    <!-- Downward Flow Indicator -->
+    <polygon points="1060,315 1084,315 1072,327" fill="#FED961"/>
+
+    <!-- Working-Point Safe Tail Calibration -->
+    <rect x="918" y="333" width="308" height="100" rx="8" fill="#18366D" stroke="#48A9FF" stroke-opacity="0.68" stroke-width="1.1"/>
+    <text x="934" y="362" font-size="18.5" font-weight="bold" fill="#FFFFFF">工作点安全尾部校准</text>
+    <text x="934" y="392" font-size="16.5" fill="#E4F1FF">乘性融合 <tspan fill="#FED961" font-weight="bold">√q24</tspan> 几何一致度排序</text>
+    <text x="934" y="419" font-size="16.5" fill="#E4F1FF">次类封顶 <tspan fill="#FED961" font-weight="bold">&lt; 0.25</tspan>，工作点零误检</text>
+
+    <!-- Downward Flow Indicator -->
+    <polygon points="1060,440 1084,440 1072,452" fill="#FED961"/>
+
+    <!-- Hero Output Score Box -->
+    <rect x="918" y="458" width="308" height="94" rx="9" fill="url(#heroScoreBg)" stroke="#FED961" stroke-width="1.6"/>
+    <text x="1072" y="482" text-anchor="middle" font-size="16" font-weight="bold" fill="#D8EAFF">M6 完整方案 · 五折折外</text>
+    <text x="1072" y="520" text-anchor="middle" font-size="34" font-weight="bold" fill="#FED961">85.844 分</text>
+    <text x="1072" y="544" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#FFFFFF">mAP@50:95 82.57% · 单类 80.506</text>
+
+    <polygon points="1008,570 1014,564 1130,564 1136,570" fill="#75C1FF"/>
+  </g>
+
+  <!-- Bottom Core Benefits Strip -->
+  <g id="strip-benefits" data-pptx-bounds="36 592 1208 96">
+    <rect x="36" y="592" width="1208" height="96" rx="12" fill="#0E2046" fill-opacity="0.92" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <rect x="54" y="616" width="152" height="48" rx="24" fill="#FFFFFF"/>
+    <text x="130" y="648" text-anchor="middle" font-size="21" font-weight="bold" fill="#1B3668">三大收益</text>
+
+    <text x="232" y="630" font-size="19" font-weight="bold" fill="#FED961">定位更贴合</text>
+    <text x="232" y="662" font-size="17" fill="#E6F2FF">四流独立方差投票，恶性 AP@90 +11.9pp</text>
+
+    <line x1="556" y1="612" x2="556" y2="668" stroke="#4DAEFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <text x="580" y="630" font-size="19" font-weight="bold" fill="#FED961">判别抗饱和</text>
+    <text x="580" y="662" font-size="17" fill="#E6F2FF">全图四分区参照，极端过自信降至 0.8%</text>
+
+    <line x1="904" y1="612" x2="904" y2="668" stroke="#4DAEFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <text x="928" y="630" font-size="19" font-weight="bold" fill="#FED961">双口径领先</text>
+    <text x="928" y="662" font-size="17" fill="#E6F2FF">安全尾部保序，完整与单类均胜 M1</text>
+  </g>
+</svg>

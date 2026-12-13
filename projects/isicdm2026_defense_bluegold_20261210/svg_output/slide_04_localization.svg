@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     lang="zh-CN"
+     viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, SimHei, sans-serif"
+     data-pptx-page-role="content">
+  <defs>
+    <linearGradient id="cardHeaderGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#2268E6"/>
+      <stop offset="65%" stop-color="#1E82F5"/>
+      <stop offset="100%" stop-color="#00ADEA"/>
+    </linearGradient>
+    <linearGradient id="borderCyanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#75C1FF" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#00ADEA" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#75C1FF" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="bgAmbient" cx="0.5" cy="0.22" r="0.65">
+      <stop offset="0%" stop-color="#294F96" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1E386B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Native Slide Background -->
+  <rect id="bg-navy" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1E386B"/>
+  <rect id="deco-ambient" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#bgAmbient)"/>
+
+  <!-- Reusable Template Luminous Header Beams -->
+  <image id="deco-beam-top" data-pptx-role="decoration" href="../images/header_beam.png" x="28" y="62" width="1224" height="36" preserveAspectRatio="none"/>
+  <image id="deco-beam-bot" data-pptx-role="decoration" href="../images/header_beam.png" x="28" y="122" width="1224" height="36" preserveAspectRatio="none"/>
+
+  <!-- Section Header & Anonymous Page Number -->
+  <g id="header-section" data-pptx-bounds="40 16 1200 58" font-weight="bold">
+    <rect x="40" y="24" width="6" height="34" rx="3" fill="#00C8FF"/>
+    <text x="58" y="54" font-size="38" fill="#FFFFFF" letter-spacing="1">核心突破 1</text>
+    <rect x="1136" y="24" width="104" height="34" rx="17" fill="#122852" fill-opacity="0.78" stroke="#4DAEFF" stroke-opacity="0.75" stroke-width="1"/>
+    <text x="1188" y="47" text-anchor="middle" font-size="17" fill="#D8EAFF" letter-spacing="1">04 / 11</text>
+  </g>
+
+  <!-- Luminous Dual-Beam Claim Headline -->
+  <g id="claim-banner" data-pptx-bounds="40 84 1200 54" font-weight="bold">
+    <text x="248" y="119" font-size="27" fill="#FFFFFF" letter-spacing="0.5"><tspan fill="#FED961">三范式互补融合：</tspan>严格高 IoU 门槛下，恶性结节 AP 大幅跃升</text>
+  </g>
+
+  <!-- Left Panel: Progression B1-B4 -> M1-M6 (Regenerated Dark-Theme Chart, Zero Baked Captions) -->
+  <g id="panel-progression" data-pptx-bounds="36 164 644 408">
+    <rect x="36" y="176" width="644" height="392" rx="10" fill="#122752" fill-opacity="0.96" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <path d="M 36 164 L 668 164 L 680 176 L 680 212 L 48 212 L 36 200 Z" fill="url(#cardHeaderGrad)"/>
+    <text x="58" y="196" font-size="20.5" font-weight="bold" fill="#FED961" letter-spacing="0.5">从单阶段到四流完整：总分与定位同步跃升</text>
+
+    <image href="../images/p04_progression_dark.png" x="48" y="222" width="620" height="306" preserveAspectRatio="none"/>
+
+    <!-- Reserved Clean Space (y=528..562) for User Custom Captions -->
+    <polygon points="244,570 250,564 466,564 472,570" fill="#75C1FF"/>
+  </g>
+
+  <!-- Right Panel: High-IoU Threshold Breakthrough (M1 vs M6) -->
+  <g id="panel-high-iou" data-pptx-bounds="704 164 540 408">
+    <rect x="704" y="176" width="540" height="392" rx="10" fill="#122752" fill-opacity="0.96" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <path d="M 704 164 L 1232 164 L 1244 176 L 1244 212 L 716 212 L 704 200 Z" fill="url(#cardHeaderGrad)"/>
+    <text x="726" y="196" font-size="20.5" font-weight="bold" fill="#FED961" letter-spacing="0.5">严格高 IoU 门槛：恶性定位精度突破</text>
+
+    <!-- Top Two Native Hero Metric Badges -->
+    <g font-weight="bold">
+      <rect x="722" y="222" width="244" height="66" rx="8" fill="#173875" stroke="#FED961" stroke-opacity="0.85" stroke-width="1.3"/>
+      <text x="738" y="246" font-size="15.5" fill="#DCEBFF">恶性 AP@90（IoU ≥ 0.90）</text>
+      <text x="738" y="276" font-size="23" fill="#FED961">51.7%<tspan font-size="16" fill="#FFFFFF">（+11.9pp）</tspan></text>
+
+      <rect x="980" y="222" width="244" height="66" rx="8" fill="#173875" stroke="#52D6FF" stroke-opacity="0.85" stroke-width="1.3"/>
+      <text x="996" y="246" font-size="15.5" fill="#DCEBFF">恶性 AP@95（IoU ≥ 0.95）</text>
+      <text x="996" y="276" font-size="23" fill="#52D6FF">9.7%<tspan font-size="16" fill="#FFFFFF">（M1 的 4.39×）</tspan></text>
+    </g>
+
+    <!-- Regenerated Dark-Theme High-IoU Grouped Bar Chart (Zero Baked Captions) -->
+    <image href="../images/p04_high_iou_dark.png" x="722" y="296" width="502" height="243" preserveAspectRatio="none"/>
+
+    <polygon points="860,570 866,564 1082,564 1088,570" fill="#75C1FF"/>
+  </g>
+
+  <!-- Bottom Mechanism & Statistical Significance Strip -->
+  <g id="strip-insight" data-pptx-bounds="36 592 1208 96">
+    <rect x="36" y="592" width="1208" height="96" rx="12" fill="#0E2046" fill-opacity="0.92" stroke="url(#borderCyanGrad)" stroke-width="1.4"/>
+    <rect x="54" y="616" width="152" height="48" rx="24" fill="#FFFFFF"/>
+    <text x="130" y="648" text-anchor="middle" font-size="21" font-weight="bold" fill="#1B3668">突破归因</text>
+
+    <text x="232" y="630" font-size="19" font-weight="bold" fill="#FED961">三范式强互补</text>
+    <text x="232" y="662" font-size="17" fill="#E6F2FF">RT-DETR 稳分类，D-FINE 精贴边缘</text>
+
+    <line x1="556" y1="612" x2="556" y2="668" stroke="#4DAEFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <text x="580" y="630" font-size="19" font-weight="bold" fill="#FED961">高门槛显著放大</text>
+    <text x="580" y="662" font-size="17" fill="#E6F2FF">声影像素偏移在 0.90+ 门槛呈指数掉分</text>
+
+    <line x1="904" y1="612" x2="904" y2="668" stroke="#4DAEFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <text x="928" y="630" font-size="19" font-weight="bold" fill="#FED961">统计稳健无反转</text>
+    <text x="928" y="662" font-size="17" fill="#E6F2FF">五折全胜，5,000 次抽样零反向</text>
+  </g>
+</svg>

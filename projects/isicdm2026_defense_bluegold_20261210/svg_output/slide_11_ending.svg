@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     lang="zh-CN"
+     viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, SimHei, sans-serif"
+     data-pptx-page-role="ending">
+  <defs>
+    <linearGradient id="goldTitleGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFD859"/>
+      <stop offset="55%" stop-color="#FEE694"/>
+      <stop offset="100%" stop-color="#FFF2C6"/>
+    </linearGradient>
+    <linearGradient id="goldSubGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FED961"/>
+      <stop offset="100%" stop-color="#FEEFBD"/>
+    </linearGradient>
+    <linearGradient id="pillBlueGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#00B0F0" stop-opacity="0.52"/>
+      <stop offset="50%" stop-color="#0E88F6" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#186FFD" stop-opacity="0.90"/>
+    </linearGradient>
+    <linearGradient id="borderCyanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#75C1FF" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#00ADEA" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#75C1FF" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="topCenterGlow" cx="0.5" cy="0.34" r="0.54">
+      <stop offset="0%" stop-color="#2D56A3" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#1E386B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Native Slide Background -->
+  <rect id="bg-navy" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#1E386B"/>
+
+  <!-- Bookend Ambient Depth & Reusable Template Assets (Mirroring Slide 1) -->
+  <rect id="deco-ambient-glow" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#topCenterGlow)"/>
+  <image id="deco-bottom-glow" data-pptx-role="decoration" href="../images/bg_bottom_glow.png" x="0" y="477" width="1280" height="243" preserveAspectRatio="none" opacity="0.86"/>
+  <image id="deco-chevron-left" data-pptx-role="decoration" href="../images/chevron_left.png" x="0" y="166" width="157" height="192" preserveAspectRatio="none"/>
+  <image id="deco-chevron-right" data-pptx-role="decoration" href="../images/chevron_right.png" x="1123" y="166" width="157" height="192" preserveAspectRatio="none"/>
+
+  <!-- Top Eyebrow & Anonymous Page Pill -->
+  <g id="header-closing" data-pptx-bounds="48 24 1192 44" font-weight="bold">
+    <rect x="48" y="34" width="5" height="22" rx="2" fill="#00C8FF"/>
+    <text x="64" y="52" font-size="20" fill="#FFFFFF" letter-spacing="1">ISICDM 2026 挑战赛 · 赛道二</text>
+    <rect x="1136" y="28" width="104" height="34" rx="17" fill="#122852" fill-opacity="0.78" stroke="#4DAEFF" stroke-opacity="0.75" stroke-width="1"/>
+    <text x="1188" y="51" text-anchor="middle" font-size="17" fill="#D8EAFF" letter-spacing="1">11 / 11</text>
+  </g>
+
+  <!-- Hero Closing Title & Q&A Invitation -->
+  <g id="closing-hero" data-pptx-bounds="180 156 920 154" font-weight="bold" text-anchor="middle">
+    <text x="640" y="236" font-size="64" fill="url(#goldTitleGrad)" letter-spacing="4">感谢聆听 · 敬请指正</text>
+    <text x="640" y="298" font-size="25" fill="#DCEBFF" letter-spacing="1.2">欢迎就方法机理、统计验证与临床应用边界交流讨论（Q &amp; A）</text>
+  </g>
+
+  <!-- Signature Cyan-to-Blue Gradient Pill Banner -->
+  <g id="closing-method-pill" data-pptx-bounds="220 338 840 52">
+    <rect x="220" y="338" width="840" height="52" rx="26" fill="url(#pillBlueGrad)" stroke="#55C7FF" stroke-opacity="0.48" stroke-width="1"/>
+    <text x="640" y="372" text-anchor="middle" font-size="21.5" font-weight="bold" fill="url(#goldSubGrad)" letter-spacing="1">四流对称认知定位 × 全图四分区抗饱和判别（M6 框架）</text>
+  </g>
+
+  <!-- 3 Anchor Takeaway Cards for Q&A Screen -->
+  <g id="qa-card-1" data-pptx-bounds="170 426 296 142" text-anchor="middle">
+    <rect x="170" y="426" width="296" height="142" rx="10" fill="#0E2045" fill-opacity="0.86" stroke="url(#borderCyanGrad)" stroke-width="1.3"/>
+    <rect x="236" y="426" width="164" height="4" rx="2" fill="#FED961"/>
+    <text x="318" y="484" font-size="40" font-weight="bold" fill="#FED961">85.844</text>
+    <text x="318" y="519" font-size="18.5" font-weight="bold" fill="#FFFFFF">五折官方综合得分</text>
+    <text x="318" y="548" font-size="15.5" fill="#C4E0FF">单框单类 80.506 · 5/5 折全胜</text>
+  </g>
+
+  <g id="qa-card-2" data-pptx-bounds="492 426 296 142" text-anchor="middle">
+    <rect x="492" y="426" width="296" height="142" rx="10" fill="#0E2045" fill-opacity="0.86" stroke="url(#borderCyanGrad)" stroke-width="1.3"/>
+    <rect x="558" y="426" width="164" height="4" rx="2" fill="#00D2FF"/>
+    <text x="640" y="484" font-size="40" font-weight="bold" fill="#52D6FF">82.57%</text>
+    <text x="640" y="519" font-size="18.5" font-weight="bold" fill="#FFFFFF">高阈值定位 mAP@50:95</text>
+    <text x="640" y="548" font-size="15.5" fill="#C4E0FF">恶性 AP@90 51.7% · 饱和 0.8%</text>
+  </g>
+
+  <g id="qa-card-3" data-pptx-bounds="814 426 296 142" text-anchor="middle">
+    <rect x="814" y="426" width="296" height="142" rx="10" fill="#0E2045" fill-opacity="0.86" stroke="url(#borderCyanGrad)" stroke-width="1.3"/>
+    <rect x="880" y="426" width="164" height="4" rx="2" fill="#34E89E"/>
+    <text x="962" y="484" font-size="40" font-weight="bold" fill="#34E89E">160 / 160</text>
+    <text x="962" y="519" font-size="18.5" font-weight="bold" fill="#FFFFFF">盲测全检出与离线复现</text>
+    <text x="962" y="548" font-size="15.5" fill="#C4E0FF">FP16 仅差 0.004 · 零医学外数</text>
+  </g>
+
+  <!-- Subtle Anonymous Compliance Footer Capsule -->
+  <g id="closing-footer" data-pptx-bounds="410 606 460 38" text-anchor="middle">
+    <rect x="410" y="606" width="460" height="38" rx="19" fill="#0C1B3D" fill-opacity="0.78" stroke="#4DAEFF" stroke-opacity="0.60" stroke-width="1"/>
+    <text x="640" y="631" font-size="16" font-weight="bold" fill="#D8EAFF" letter-spacing="1.5">匿名评审答辩 · 全流程开源合规可复现</text>
+  </g>
+</svg>
